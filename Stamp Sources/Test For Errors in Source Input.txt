@@ -1,0 +1,12 @@
+
+BOOKLET test1
+    PRINTINGMETHOD:     LITHO
+    DOP:                UP
+END-OF-ENTRY
+
+BOOKLET test2
+    PAPER:              ACP
+    PHTYPE:             BLUE
+END-OF-ENTRY
+    
+END-OF STAMPS

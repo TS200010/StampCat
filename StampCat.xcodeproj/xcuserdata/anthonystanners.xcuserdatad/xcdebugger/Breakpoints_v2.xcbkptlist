@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bucket
+   uuid = "DEAADD23-EA8D-41F3-9823-47565BFBBE12"
+   type = "1"
+   version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "AC3C667C-DF57-4A4C-B9E9-BF75C0ECEEB0"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCatTests/Encode64.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "93"
+            endingLineNumber = "93"
+            landmarkName = "testEncode64()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "626F1A54-40B7-4A2F-9F4A-2A209BE6B76E"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatView/Navigators/NumberingSystem/EditStampCatNumberSheet.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "137"
+            endingLineNumber = "137"
+            landmarkName = "_validateSelection()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "F8A6BE0A-5DC1-4802-A0F6-48F5B5623AFC"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatView/Navigators/Taxonomy/EditPatternSheet.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "130"
+            endingLineNumber = "130"
+            landmarkName = "_validateSelection()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "F8A6BE0A-5DC1-4802-A0F6-48F5B5623AFC - edf64c0bb16beda6"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCat.EditPatternSheet._validateSelection() -&gt; ()"
+                  moduleName = "StampCat"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%2003Oct2023/StampCat/StampCat/StampCatView/Navigators/Taxonomy/EditPatternSheet.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "130"
+                  endingLineNumber = "130">
+               </Location>
+               <Location
+                  uuid = "F8A6BE0A-5DC1-4802-A0F6-48F5B5623AFC - edf64c0bb16bedc5"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCat.EditPatternSheet._validateSelection() -&gt; ()"
+                  moduleName = "StampCat"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%2003Oct2023/StampCat/StampCat/StampCatView/Navigators/Taxonomy/EditPatternSheet.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "131"
+                  endingLineNumber = "131">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "E54ADC17-1412-434A-8E24-11352CD279EB"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatModel/Taxonomy/TaxonomyProForma.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "54"
+            endingLineNumber = "54"
+            landmarkName = "init(featureStack:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "292D239A-11EA-452E-B592-80CBB14763E7"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatView/Navigators/DiscriminatorPolicyEditCreationSheet.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "77"
+            endingLineNumber = "77"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "4C3C5DDD-4517-44AF-8C93-6E0B51F73560"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatModel/SourceAndStampFields/FaceValue/FaceValueLsd.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "99"
+            endingLineNumber = "99"
+            landmarkName = "init(s:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "9F3624E3-221B-47E9-BA3E-D34A2863FC37"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatModel/SourceAndStampFields/SourceLayout/SourceLayout.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "111"
+            endingLineNumber = "111">
+            <Locations>
+               <Location
+                  uuid = "9F3624E3-221B-47E9-BA3E-D34A2863FC37 - 9dcbfd048694084d"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCat.SourceLayout.addSource(source: StampCat.SourceRecord, row: Swift.Int, column: Swift.Int) throws -&gt; ()"
+                  moduleName = "StampCat"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%20%207Jan2024%20b4%20Malta/StampCat/StampCat/StampCatModel/SourceAndStampFields/SourceLayout/SourceLayout.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "111"
+                  endingLineNumber = "111">
+               </Location>
+               <Location
+                  uuid = "9F3624E3-221B-47E9-BA3E-D34A2863FC37 - 9dcbfd048694084d"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCat.SourceLayout.addSource(source: StampCat.SourceRecord, row: Swift.Int, column: Swift.Int) throws -&gt; ()"
+                  moduleName = "StampCat"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%20%207Jan2024%20b4%20Malta/StampCat/StampCat/StampCatModel/SourceAndStampFields/SourceLayout/SourceLayout.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "111"
+                  endingLineNumber = "111">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "1BEC05CD-656E-4B74-9916-B39D98AD9BE7"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatModel/SourceAndStampFields/SourceLayout/SourceLayout.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "131"
+            endingLineNumber = "131">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "817C8284-A355-4260-8C11-04C0641142AF"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampSourceCompilerFIles/StampSourceCompilerSemantics.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "345"
+            endingLineNumber = "345"
+            landmarkName = "_semPushStringHack()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "E757C3BC-FFE8-4B8B-993A-2F4C46780073"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCat/StampCatModel/Selection/SelectorPolicy.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "251"
+            endingLineNumber = "251"
+            landmarkName = "SelectorPolicy"
+            landmarkType = "3">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "2429CC01-4B6F-47BB-B75C-2E47092C788D"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCatTests/TestPerfStyle.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "21"
+            endingLineNumber = "21"
+            landmarkName = "testPerfStyle()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "2429CC01-4B6F-47BB-B75C-2E47092C788D - 299ee77045474cdc"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCatTests.TestPerfStyle.testPerfStyle() -&gt; ()"
+                  moduleName = "StampCatTests"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%20%2012Jun24%20Malaga%20Trip/StampCat/StampCatTests/TestPerfStyle.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "20"
+                  endingLineNumber = "20">
+               </Location>
+               <Location
+                  uuid = "2429CC01-4B6F-47BB-B75C-2E47092C788D - 299ee77045474cf3"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCatTests.TestPerfStyle.testPerfStyle() -&gt; ()"
+                  moduleName = "StampCatTests"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%20%2012Jun24%20Malaga%20Trip/StampCat/StampCatTests/TestPerfStyle.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "21"
+                  endingLineNumber = "21">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "14443117-C319-43D3-89E9-7690DE08AE00"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCatTests/TestPerfStyle.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "19"
+            endingLineNumber = "19"
+            landmarkName = "testPerfStyle()"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "14443117-C319-43D3-89E9-7690DE08AE00 - 299ee77045474c9e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCatTests.TestPerfStyle.testPerfStyle() -&gt; ()"
+                  moduleName = "StampCatTests"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%20%2012Jun24%20Malaga%20Trip/StampCat/StampCatTests/TestPerfStyle.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "18"
+                  endingLineNumber = "18">
+               </Location>
+               <Location
+                  uuid = "14443117-C319-43D3-89E9-7690DE08AE00 - 299ee77045474cbd"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "StampCatTests.TestPerfStyle.testPerfStyle() -&gt; ()"
+                  moduleName = "StampCatTests"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/anthonystanners/Desktop/XCode%20%2012Jun24%20Malaga%20Trip/StampCat/StampCatTests/TestPerfStyle.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "19"
+                  endingLineNumber = "19">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "4DDF3044-2AED-4E4D-A0CB-8AAAC0EB5CA2"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCatTests/TestPortraits.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "67"
+            endingLineNumber = "67"
+            landmarkName = "testPortraits()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "2717CDB1-D8EC-46CC-B64B-4000E673012A"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "StampCatTests/TestSizes.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "79"
+            endingLineNumber = "79"
+            landmarkName = "testSizes()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
+</Bucket>

@@ -1,0 +1,395 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "   Add/Delete Stamp Selector Policies and Generate Stamp Lists   " : {
+
+    },
+    "   Create/Edit Taxonomies and add to Stamp Lists   " : {
+
+    },
+    "  %@" : {
+
+    },
+    " [ %@, %@ ]" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : " [ %1$@, %2$@ ]"
+          }
+        }
+      }
+    },
+    " Enter your Discriminator parameters:\n" : {
+
+    },
+    " Enter your Stamp Selector parameters:\n" : {
+
+    },
+    " of ... to implement" : {
+
+    },
+    " Test Navigator Temporarily unavailable " : {
+
+    },
+    "(Drag to change order)" : {
+
+    },
+    "%@" : {
+
+    },
+    "%lld" : {
+
+    },
+    "<-- Select Features" : {
+
+    },
+    "①" : {
+
+    },
+    "① Sort Order" : {
+
+    },
+    "② Edit the Patterns" : {
+
+    },
+    "Add Column" : {
+
+    },
+    "Add Sources and Generate Stamps Master" : {
+
+    },
+    "Add to selected Stamp List" : {
+
+    },
+    "Aliases" : {
+
+    },
+    "Anything" : {
+
+    },
+    "as" : {
+
+    },
+    "Ascending" : {
+
+    },
+    "asd" : {
+
+    },
+    "Average - For the majority of collectors" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Catalog Setup and Processing" : {
+
+    },
+    "CentralView Toolbar for %@ To Be Implemented" : {
+
+    },
+    "Choose the fields for your Selector" : {
+
+    },
+    "Comprehensive - For in depth collectors" : {
+
+    },
+    "Continue Undo" : {
+
+    },
+    "Create" : {
+
+    },
+    "Create a Taxonomy ProForma:" : {
+
+    },
+    "Custom - For collectors to roll their own" : {
+
+    },
+    "Date and Time Created: \t%@" : {
+
+    },
+    "Default" : {
+
+    },
+    "Defaults" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Descending" : {
+
+    },
+    "Directxxx Messages" : {
+
+    },
+    "Discriminator" : {
+
+    },
+    "Discriminator Policy" : {
+
+    },
+    "Discriminator Type:" : {
+
+    },
+    "Done" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit Fixed Integer" : {
+
+    },
+    "Edit Fixed String" : {
+
+    },
+    "Edit Short Description %@" : {
+
+    },
+    "Edit Taxonomy for this Stamp List" : {
+
+    },
+    "Empty Trash" : {
+
+    },
+    "Enter Pattern details:" : {
+
+    },
+    "Error" : {
+
+    },
+    "Error: nCols %lld xyGridContent.fieldsSelectionData.selectedFields.count %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Error: nCols %1$lld xyGridContent.fieldsSelectionData.selectedFields.count %2$lld"
+          }
+        }
+      }
+    },
+    "Exit" : {
+
+    },
+    "Expand" : {
+
+    },
+    "Fastest set of tests to identify a stamp" : {
+
+    },
+    "Fewest set of tests to identify a stamp" : {
+
+    },
+    "Field Detail" : {
+
+    },
+    "FieldMap has not been created yet." : {
+
+    },
+    "Fields" : {
+
+    },
+    "Fixed String" : {
+
+    },
+    "Generate Stamp List" : {
+
+    },
+    "Hello, World!" : {
+
+    },
+    "Large" : {
+
+    },
+    "Master Stamp List has no Discriminator Policy" : {
+
+    },
+    "Maximum - Covers everything" : {
+
+    },
+    "Medium" : {
+
+    },
+    "Mentions" : {
+
+    },
+    "Minimal - For starting a collection" : {
+
+    },
+    "Mint" : {
+
+    },
+    "Name:" : {
+
+    },
+    "No Detail Implemented yet - catalogView" : {
+
+    },
+    "No Detail Implemented yet - emptyView" : {
+
+    },
+    "No Detail Implemented yet - FieldMapView" : {
+
+    },
+    "No Detail Implemented yet - JSONView" : {
+
+    },
+    "No Detail Implemented yet - logView" : {
+
+    },
+    "No Detail Implemented yet - researchView" : {
+
+    },
+    "No Detail Implemented yet - taxonomiesView" : {
+
+    },
+    "No Detail Implemented yet - workflowView" : {
+
+    },
+    "No Discriminator Policy selected." : {
+
+    },
+    "No Master Stamp Store" : {
+
+    },
+    "No Selector Policy selected." : {
+
+    },
+    "Nothing to show" : {
+
+    },
+    "Notify Me About:" : {
+
+    },
+    "OK" : {
+
+    },
+    "Play notification sounds" : {
+
+    },
+    "Policy" : {
+
+    },
+    "Postally Mint/Used:" : {
+
+    },
+    "Print Both" : {
+
+    },
+    "Print Keys" : {
+
+    },
+    "Print Values" : {
+
+    },
+    "Profile Image Size:" : {
+
+    },
+    "Record Detail" : {
+
+    },
+    "Record No" : {
+
+    },
+    "Remove Column" : {
+
+    },
+    "Research View to be developed" : {
+
+    },
+    "Reset" : {
+
+    },
+    "Reset Fields" : {
+
+    },
+    "Reset Sort" : {
+
+    },
+    "ResetSort" : {
+
+    },
+    "Same stamps" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save as Default" : {
+
+    },
+    "Select Column %lld" : {
+
+    },
+    "Select Column To" : {
+
+    },
+    "Select Features" : {
+
+    },
+    "Select Fields" : {
+
+    },
+    "Selector Level:" : {
+
+    },
+    "Selector Policy Name:  \t\t%@" : {
+
+    },
+    "Send read receipts" : {
+
+    },
+    "Set Column Widths" : {
+
+    },
+    "Small" : {
+
+    },
+    "Source Records" : {
+
+    },
+    "Stamp Catalogs View to be developed" : {
+
+    },
+    "Stamp List Name:       \t\t%@" : {
+
+    },
+    "Stamp Lists: %lld lists" : {
+
+    },
+    "Stamps Count:          \t\t%lld" : {
+
+    },
+    "Start" : {
+
+    },
+    "Taxonomy Name:         \t\t%@" : {
+
+    },
+    "The Taxonomy ProForma identifier looks like this:" : {
+
+    },
+    "There is no Help for this item" : {
+
+    },
+    "This will erase all work after this point." : {
+
+    },
+    "Undo" : {
+
+    },
+    "Used" : {
+
+    },
+    "We are Here" : {
+
+    }
+  },
+  "version" : "1.0"
+}

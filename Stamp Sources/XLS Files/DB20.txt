@@ -1,0 +1,1814 @@
+DEFAULTS
+	BACKPRINT           	NOT-RELAVENT
+	COUNTRY             	GB
+	CURRENCY            	DECIMAL
+	DOP                 	NOT-RELAVENT
+	ELLIPTICALPERFTYPE  	NOT-RELAVENT
+	FONT                	MATTHEWS
+	PORTRAIT            	PRE-EME
+	PRINTING-METHOD     	LITHO
+	REGIONALSYMBOLTYPE  	NOT-RELAVENT
+	SCREENED-VALUE      	NOT-RELAVENT
+	# SECURITY-CUTS     	NOT-RELAVENT
+	SECURITY-CODES      	ABSENT
+	SIZE                	SZ20x24
+END-OF-ENTRY
+
+BOOKLET DB20(1)
+	PANEID:             DP119
+	MBPCPANECAT:        DP119
+	MBPCREF:            DB20pg1
+	# :                 £1.90 T3 M
+	NAME:               Window Bk. £1.90 T3 M. 19p. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 19p
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          11-Oct-88
+	DGCAT:              DP119
+	DGREF:              DG190-8
+	#:                  36A
+	NOTES:              DG has DEX gum.
+END-OF-ENTRY
+
+BOOKLET DB20(1)var
+	PANEID:             DP119var
+	MBPCPANECAT:        DP119var
+	MBPCREF:            Mentioned
+	# :                 £1.90 T3 M
+	NAME:               Window Bk. £1.90 T3 M. 19p. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 19p
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP CUT BOTTOM CUT
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          11-Oct-88
+	DGCAT:              NotListed
+	DGREF:              NotListed
+	#:                  36A
+	NOTES:              MBPC notes cut version exists. DG has DEX gum.
+END-OF-ENTRY
+
+BOOKLET DB20(2)
+	PANEID:             DP119
+	MBPCPANECAT:        DP119
+	MBPCREF:            DB20pg1
+	# :                 £1.90 T3 N
+	NAME:               Window Bk. £1.90 T3 N. 19p. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 19p
+	COLOUR:             Flame
+	ISSUEDATE:          11-Oct-88
+	#:                  36A
+END-OF-ENTRY
+
+BOOKLET DB20(2)var
+	PANEID:             DP119var
+	MBPCPANECAT:        DP119var
+	MBPCREF:            Mentioned
+	# :                 £1.90 T3 N
+	NAME:               Window Bk. £1.90 T3 N. 19p. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 19p
+	COLOUR:             Flame
+	ISSUEDATE:          11-Oct-88
+	#:                  36A
+END-OF-ENTRY
+
+BOOKLET DB20(3)
+	PANEID:             DP119
+	MBPCPANECAT:        DP119
+	MBPCREF:            DB20pg1
+	# :                 £1.90 T3
+	NAME:               Window Bk. £1.90 T3. 19p. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 19p
+	COLOUR:             Flame
+	ISSUEDATE:          11-Oct-88
+	#:                  36A
+END-OF-ENTRY
+
+BOOKLET DB20(3)var
+	PANEID:             DP119var
+	MBPCPANECAT:        DP119var
+	MBPCREF:            Mentioned
+	# :                 £1.90 T3
+	NAME:               Window Bk. £1.90 T3. 19p. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 19p
+	COLOUR:             Flame
+	ISSUEDATE:          11-Oct-88
+	#:                  36A
+END-OF-ENTRY
+
+BOOKLET DB20(4)
+	PANEID:             DP129
+	MBPCPANECAT:        DP129
+	MBPCREF:            DB20pg1
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Black. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Black
+	PRINTER:            WALSALL
+	PAPER:              FCP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT IMPERF TOP IMPERF BOTTOM IMPERF
+	PERF:               P14x14
+	PHLAYOUT:           PB2
+	PHINK:              SA
+	PHWIDTH:            9.5mm
+	ISSUEDATE:          22-Aug-89
+	SGSHEETCAT:         UIPW2
+	SGBOOKCAT:          HB1
+	DGCAT:              DP129
+	#:                  378
+END-OF-ENTRY
+
+BOOKLET DB20(5)
+	PANEID:             DP131
+	MBPCPANECAT:        DP131
+	MBPCREF:            DB20pg1
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Black. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Black
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          19-Sep-89
+	DGCAT:              DP131
+	DGREF:              DGN1-12
+	#:                  379
+	NOTES:              DG has white gum
+END-OF-ENTRY
+
+BOOKLET DB20(5).1
+	PANEID:             DP131A
+	MBPCPANECAT:        DP131A
+	MBPCREF:            DB20pg1
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Black. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Black
+	PRINTER:            QUESTA
+	PAPER:              LOWOBA
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          19-Sep-89
+	DGCAT:              DP131A
+	DGREF:              DGN1-12
+	#:                  379
+	NOTES:              DG has white gum and 27Jan90
+END-OF-ENTRY
+
+BOOKLET DB20(5).2
+	PANEID:             DP131B
+	MBPCPANECAT:        DP131B
+	MBPCREF:            DB20pg1
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Black. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Black
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAD
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          19-Sep-89
+	DGCAT:              DP131B
+	DGREF:              DGN1-12
+	#:                  379
+	NOTES:              DG has cream PVAI gum
+END-OF-ENTRY
+
+BOOKLET DB20(5).3
+	PANEID:             DP131C
+	MBPCPANECAT:        DP131C
+	MBPCREF:            DB20pg1
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Black. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Black
+	PRINTER:            QUESTA
+	PAPER:              LOWOBA
+	GUM:                PVAD
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          19-Sep-89
+	DGCAT:              DP131C
+	DGREF:              DGN1-12
+	#:                  379
+	NOTES:              DG has cream PVAI gum and 14Jan90
+END-OF-ENTRY
+
+BOOKLET DB20(6)
+	PANEID:             DP143
+	MBPCPANECAT:        DP143
+	MBPCREF:            DB20pg1
+	# :                 Penny Black Anniv
+	NAME:               Window Bk. Penny Black Anniv. 20p. Black&Cream. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              VI 20p
+	COLOUR:             Black&Cream
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         LARGE
+	VALUEPOSITION:      LOW LEFT
+	HEADTYPE:           TYPE-B3
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          30-Jan-90
+	SGSHEETCAT:         WP809
+	SGBOOKCAT:          JB1
+	DGCAT:              DP143
+	DGREF:              DGDH-5
+	#:                  381
+	#:                  MBPB Black
+END-OF-ENTRY
+
+BOOKLET DB20(7)
+	PANEID:             DP151
+	MBPCPANECAT:        DP151
+	MBPCREF:            DB20pg2
+	# :                 Penny Black Anniv
+	NAME:               Window Bk. Penny Black Anniv. 20p. Black&Cream. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 20p
+	COLOUR:             Black&Cream
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         LARGE
+	VALUEPOSITION:      LOW LEFT
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          17-Apr-90
+	SGBOOKCAT:          JD2
+	DGCAT:              DP151
+	DGREF:              DGDH-5
+	#:                  384
+END-OF-ENTRY
+
+BOOKLET DB20(7)A
+	PANEID:             DP151A
+	MBPCPANECAT:        DP151A
+	MBPCREF:            DB20pg2
+	# :                 Penny Black Anniv
+	NAME:               Window Bk. Penny Black Anniv. 20p. Black&Cream. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 20p
+	COLOUR:             Black&Cream
+	PRINTER:            QUESTA
+	PAPER:              LOWOBA
+	GUM:                PVAL
+	VALUESHAPE:         LARGE
+	VALUEPOSITION:      LOW LEFT
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          17-Apr-90
+	DGCAT:              DP151A
+	DGREF:              DGDH-5
+	#:                  384
+END-OF-ENTRY
+
+BOOKLET DB20(8)
+	PANEID:             DP153
+	MBPCPANECAT:        DP153
+	MBPCREF:            DB20pg2
+	# :                 Penny Black Anniv
+	NAME:               Window Bk. Penny Black Anniv. 20p. Black&Cream. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              VI 20p
+	COLOUR:             Black&Cream
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         LARGE
+	VALUEPOSITION:      LOW LEFT
+	HEADTYPE:           TYPE-B3
+	PERFEDGES:          LEFT TORN RIGHT IMPERF TOP IMPERF BOTTOM IMPERF
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          12-Jun-90
+	DGCAT:              DP153
+	DGREF:              DGDH-5
+	#:                  386
+END-OF-ENTRY
+
+BOOKLET DB20(9)
+	PANEID:             DP159
+	MBPCPANECAT:        DP159
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          07-Aug-90
+	SGSHEETCAT:         UIPW4
+	SGBOOKCAT:          HB3b-d HB4
+	DGCAT:              DP159
+	DGREF:              DGN1-14
+	#:                  388
+	#:                  DG Deep Red
+END-OF-ENTRY
+
+BOOKLET DB20(9)A
+	PANEID:             DP159A
+	MBPCPANECAT:        DP159A
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	PRINTER:            WALSALL
+	PAPER:              LOWOBA
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          07-Aug-90
+	SGSHEETCAT:         UIPW4
+	SGBOOKCAT:          HB3b-d HB5
+	DGCAT:              DP159A
+	DGREF:              DGN1-13
+	#:                  388
+	#:                  DG Deep Red
+END-OF-ENTRY
+
+BOOKLET DB20(9)B
+	PANEID:             DP159B
+	MBPCPANECAT:        DP159B
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P13x13
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          Oct-90
+	SGSHEETCAT:         UIPW5
+	SGBOOKCAT:          HB3a
+	DGCAT:              DP159B
+	DGREF:              DGN1-13
+	#:                  38A
+	#:                  DG Deep Red
+END-OF-ENTRY
+
+BOOKLET DB20(9)C
+	PANEID:             DP159C
+	MBPCPANECAT:        DP159C
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	PRINTER:            WALSALL
+	PAPER:              LOWOBA
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P13x13
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          Oct-90
+	SGSHEETCAT:         UIPW5
+	SGBOOKCAT:          HB3a
+	DGCAT:              DP159C
+	DGREF:              DGN1-13
+	#:                  38A
+	#:                  DG Deep Red
+END-OF-ENTRY
+
+BOOKLET DB20(9)D
+	PANEID:             DP159A
+	MBPCPANECAT:        DP159A
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	ISSUEDATE:          05-Mar-91
+	#:                  393
+END-OF-ENTRY
+
+BOOKLET DB20(10)
+	PANEID:             DP160
+	MBPCPANECAT:        DP160
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          07-Aug-90
+	SGSHEETCAT:         UIPW7
+	SGBOOKCAT:          HD5-c
+	DGCAT:              DP160
+	DGREF:              DGN1-13
+	#:                  388
+END-OF-ENTRY
+
+BOOKLET DB20(10)var
+	PANEID:             DP160var
+	MBPCPANECAT:        DP160var
+	MBPCREF:            NotListed
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          07-Aug-90
+	SGSHEETCAT:         UIPW7
+	SGBOOKCAT:          HD5-c
+	DGCAT:              DP160var
+	DGREF:              NotListed
+	#:                  388
+	NOTES:              Deeper Colour (per AJS)
+END-OF-ENTRY
+
+BOOKLET DB20(10)A
+	PANEID:             DP160A
+	MBPCPANECAT:        DP160A
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              LOWOBA
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          Sep-90
+	SGSHEETCAT:         UIPW7
+	SGBOOKCAT:          HD5-c
+	DGCAT:              DP160A
+	DGREF:              DGN1-13
+	#:                  389
+END-OF-ENTRY
+
+BOOKLET DB20(10)Avar
+	PANEID:             DP160Avar
+	MBPCPANECAT:        DP160Avar
+	MBPCREF:            NotListed
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	PRINTER:            WALSALL
+	PAPER:              LOWOBA
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          07-Aug-90
+	SGSHEETCAT:         UIPW7
+	SGBOOKCAT:          HD5-c
+	DGCAT:              DP160Avar
+	DGREF:              NotListed
+	#:                  388
+	NOTES:              Deeper Colour (per AJS)
+END-OF-ENTRY
+
+BOOKLET DB20(10)B
+	PANEID:             DP160
+	MBPCPANECAT:        DP160
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	ISSUEDATE:          1991
+	#:                  391
+END-OF-ENTRY
+
+BOOKLET DB20(10)C
+	PANEID:             DP160A
+	MBPCPANECAT:        DP160A
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             DeepFlame
+	ISSUEDATE:          13-Mar-91
+	#:                  393
+END-OF-ENTRY
+
+BOOKLET DB20(11)
+	PANEID:             DP161
+	MBPCPANECAT:        DP161
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAD
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP CUT BOTTOM CUT
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          07-Aug-90
+	SGSHEETCAT:         UIPQ4
+	SGBOOKCAT:          HD4
+	DGCAT:              DP161
+	DGREF:              DGN1-14
+	#:                  388
+END-OF-ENTRY
+
+BOOKLET DB20(11)var
+	PANEID:             DP161var
+	MBPCPANECAT:        DP161var
+	MBPCREF:            NotListed
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAD
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          07-Aug-90
+	SGSHEETCAT:         UIPQ4var
+	DGCAT:              DP161var
+	DGREF:              NotListed
+	#:                  388
+	NOTES:              SG: Perfs torn not guilotined
+END-OF-ENTRY
+
+BOOKLET DB20(12)
+	PANEID:             DP159A
+	MBPCPANECAT:        DP159A
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          06-Aug-91
+	#:                  398
+END-OF-ENTRY
+
+BOOKLET DB20(13)
+	PANEID:             DP160A
+	MBPCPANECAT:        DP160A
+	MBPCREF:            DB20pg2
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          06-Aug-91
+	#:                  398
+END-OF-ENTRY
+
+BOOKLET DB20(14)
+	PANEID:             DP161A
+	MBPCPANECAT:        DP161A
+	MBPCREF:            DB20pg3
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP CUT BOTTOM CUT
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          06-Aug-91
+	SGSHEETCAT:         UIPQ5
+	SGBOOKCAT:          HD4a
+	DGCAT:              DP161A
+	DGREF:              DGN1-14
+	#:                  398
+END-OF-ENTRY
+
+BOOKLET DB20(15)
+	PANEID:             DP159A
+	MBPCPANECAT:        DP159A
+	MBPCREF:            DB20pg3
+	# :                 Olympic. NVI
+	NAME:               Window Bk. Olympic. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          21-Jan-92
+	#:                  401
+END-OF-ENTRY
+
+BOOKLET DB20(16)
+	PANEID:             DP160A
+	MBPCPANECAT:        DP160A
+	MBPCREF:            DB20pg3
+	# :                 Olympic. NVI
+	NAME:               Window Bk. Olympic. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          21-Jan-92
+	#:                  401
+END-OF-ENTRY
+
+BOOKLET DB20(17)
+	PANEID:             DP159A
+	MBPCPANECAT:        DP159A
+	MBPCREF:            DB20pg3
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          22-Sep-92
+	#:                  409
+END-OF-ENTRY
+
+BOOKLET DB20(17)A
+	PANEID:             DP159A
+	MBPCPANECAT:        DP159A
+	MBPCREF:            DB20pg3
+	# :                 Black BC. NVI
+	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          11-Dec-92
+	#:                  40C
+END-OF-ENTRY
+
+BOOKLET DB20(17)B
+	PANEID:             DP159D
+	MBPCPANECAT:        DP159D
+	MBPCREF:            DB20pg3
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAD
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP CUT BOTTOM CUT
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          09-Feb-93
+	SGSHEETCAT:         UIPW11
+	SGBOOKCAT:          HB3e
+	DGCAT:              DP159D
+	DGREF:              DGN1-14
+	NOTES:              MBPC: 6Feb93 was early availability date
+END-OF-ENTRY
+
+BOOKLET DB20(17)C
+	PANEID:             DP159D
+	MBPCPANECAT:        DP159D
+	MBPCREF:            DB20pg3
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          31-Mar-93
+	#:                  413
+END-OF-ENTRY
+
+BOOKLET DB20(18)
+	PANEID:             DP160A
+	MBPCPANECAT:        DP160A
+	MBPCREF:            DB20pg3
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          22-Sep-92
+	#:                  409
+END-OF-ENTRY
+
+BOOKLET DB20(18)A
+	PANEID:             DP160A
+	MBPCPANECAT:        DP160A
+	MBPCREF:            DB20pg3
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          19-Dec-92
+	#:                  40C
+END-OF-ENTRY
+
+BOOKLET DB20(19)
+	PANEID:             DP161A
+	MBPCPANECAT:        DP161A
+	MBPCREF:            DB20pg3
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          22-Sep-92
+	#:                  409
+END-OF-ENTRY
+
+BOOKLET DB20(19)var
+	PANEID:             DP161Avar
+	MBPCPANECAT:        DP161Avar
+	MBPCREF:            NotListed
+	# :                 Blue BC. NVI
+	NAME:               Window Booklet. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              ACP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP TORN BOTTOM TORN
+	PERF:               P15x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          Aug-90
+	SGSHEETCAT:         UIPQ5var
+	DGCAT:              DP161Avar
+	DGREF:              NotListed
+	#:                  388
+	NOTES:              SG: Perfs torn not guilotined 
+END-OF-ENTRY
+
+BOOKLET DB20(20)
+	PANEID:             DP160B
+	MBPCPANECAT:        DP160B
+	MBPCREF:            DB20pg3
+	# :                 Rupert. NVI
+	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              ACP
+	GUM:                PVAD
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P14x14
+	PHLAYOUT:           NO-BANDS
+	PHINK:              NOT-RELAVENT
+	PHWIDTH:            0mm
+	PHSCREEN:           NOT-RELAVENT
+	ISSUEDATE:          09-Feb-93
+	SGSHEETCAT:         UIPW10
+	SGBOOKCAT:          HD8
+	DGCAT:              DP160B
+	DGREF:              DGN1-14
+	#:                  412
+	NOTES:              DeepFlame as printed from 3 cylinders
+END-OF-ENTRY
+
+BOOKLET DB20(21)
+	PANEID:             DP195
+	MBPCPANECAT:        DP195
+	MBPCREF:            DB20pg3
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP-CREAM
+	GUM:                PVAD
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2-SPLIT
+	PHINK:              AY
+	PHWIDTH:            8mm
+	ISSUEDATE:          06-Apr-93
+	DGCAT:              DP195
+	DGREF:              DGN1-15
+	#:                  414
+END-OF-ENTRY
+
+BOOKLET DB20(22)
+	PANEID:             DP200
+	MBPCPANECAT:        DP200
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2-SPLIT-INSETLR
+	PHINK:              AY
+	PHWIDTH:            8mm
+	ISSUEDATE:          17-Aug-93
+	SGSHEETCAT:         UIPW15
+	SGBOOKCAT:          HB6 HB6a
+	DGCAT:              DP200
+	DGREF:              DGN1-15
+	#:                  418
+	NOTES:              DG/MBPC Inconsistent Dates
+END-OF-ENTRY
+
+BOOKLET DB20(23)
+	PANEID:             DP200
+	MBPCPANECAT:        DP200
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          17-Aug-93
+	#:                  418
+END-OF-ENTRY
+
+BOOKLET DB20(23)A
+	PANEID:             DP200
+	MBPCPANECAT:        DP200
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          22-Dec-93
+	#:                  41C
+END-OF-ENTRY
+
+BOOKLET DB20(23)B
+	PANEID:             DP200A
+	MBPCPANECAT:        DP200A
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2-INSETLR
+	PHINK:              AY
+	PHWIDTH:            8mm
+	ISSUEDATE:          22-Apr-94
+	SGSHEETCAT:         UIPW17
+	SGBOOKCAT:          HB6b
+	DGCAT:              DP200A
+	DGREF:              DGN1-16
+	#:                  424
+END-OF-ENTRY
+
+BOOKLET DB20(23)C
+	PANEID:             DP200B
+	MBPCPANECAT:        DP200B
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AY
+	PHWIDTH:            8mm 
+	ISSUEDATE:          07-Oct-94
+	SGSHEETCAT:         UIPW19
+	SGBOOKCAT:          HB8 HB6c
+	DGCAT:              DP200B
+	DGREF:              DGN1-16
+	#:                  42A
+	#:                  MissingPh
+END-OF-ENTRY
+
+BOOKLET DB20(24)
+	PANEID:             DP195
+	MBPCPANECAT:        DP195
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          17-Aug-93
+	#:                  418
+END-OF-ENTRY
+
+BOOKLET DB20(25)
+	PANEID:             DP195
+	MBPCPANECAT:        DP195
+	MBPCREF:            DB20pg4
+	# :                 Rupert. NVI
+	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          01-Nov-93
+	#:                  41B
+END-OF-ENTRY
+
+BOOKLET DB20(25)A
+	PANEID:             DP195
+	MBPCPANECAT:        DP195
+	MBPCREF:            DB20pg4
+	# :                 Rupert. NVI
+	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          27-Jan-94
+	#:                  421
+END-OF-ENTRY
+
+BOOKLET DB20(25)B
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AY
+	PHWIDTH:            8mm 
+	ISSUEDATE:          04-Jul-94
+	DGCAT:              DP195A
+	DGREF:              DGN1-16
+	#:                  427
+	#:                  "PhMissing
+	NOTES:               PhShifts"
+END-OF-ENTRY
+
+BOOKLET DB20(26)
+	PANEID:             DP208
+	MBPCPANECAT:        DP208
+	MBPCREF:            DB20pg4
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              OFNP-CREAM
+	GUM:                PVAL
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AY
+	PHWIDTH:            7.5mm
+	ISSUEDATE:          01-Nov-93
+	DGCAT:              DP208
+	DGREF:              DGN1-17
+	#:                  41B
+END-OF-ENTRY
+
+BOOKLET DB20(27)
+	PANEID:             DP195
+	MBPCPANECAT:        DP195
+	MBPCREF:            DB20pg4
+	# :                 Free Postcards. NVI
+	NAME:               Window Bk. Free Postcards. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          22-Feb-94
+	#:                  422
+END-OF-ENTRY
+
+BOOKLET DB20(28)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg4
+	# :                 Rupert. NVI
+	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          01-Jul-94
+	#:                  427
+END-OF-ENTRY
+
+BOOKLET DB20(28)A
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg4
+	# :                 Rupert. NVI
+	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          01-Jul-94
+	#:                  427
+END-OF-ENTRY
+
+BOOKLET DB20(29)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 Stampers Padlock. NVI
+	NAME:               Window Bk. Stampers Padlock. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          20-Sep-94
+	#:                  429
+END-OF-ENTRY
+
+BOOKLET DB20(30)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 Stampers Globe. NVI
+	NAME:               Window Bk. Stampers Globe. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          20-Sep-94
+	#:                  429
+END-OF-ENTRY
+
+BOOKLET DB20(31)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 Stampers Birthday. NVI
+	NAME:               Window Bk. Stampers Birthday. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          20-Sep-94
+	#:                  429
+END-OF-ENTRY
+
+BOOKLET DB20(32)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 Stampers Whats Happening. NVI
+	NAME:               Window Bk. Stampers Whats Happening. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          20-Sep-94
+	#:                  429
+END-OF-ENTRY
+
+BOOKLET DB20(33)
+	PANEID:             DP208
+	MBPCPANECAT:        DP208
+	MBPCREF:            DB20pg5
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          02-Sep-94
+	#:                  429
+END-OF-ENTRY
+
+BOOKLET DB20(33)A
+	PANEID:             DP208A
+	MBPCPANECAT:        DP208A
+	MBPCREF:            DB20pg5
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              OFNP  
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AY
+	PHWIDTH:            7.5mm
+	ISSUEDATE:          04-Oct-94
+	SGSHEETCAT:         UIPQ13
+	SGBOOKCAT:          HD11b HD21 HD26
+	DGCAT:              DP208A
+	DGREF:              DGN1-17
+	#:                  42A
+	#:                  PhShifts
+END-OF-ENTRY
+
+BOOKLET DB20(33)B
+	PANEID:             DP208B
+	MBPCPANECAT:        DP208B
+	MBPCREF:            DB20pg5
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              OFNP  
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AY2
+	PHWIDTH:            7.5mm
+	ISSUEDATE:          26-Jun-95
+	SGSHEETCAT:         SGNotListed
+	DGCAT:              DP208B
+	DGREF:              DGN1-17
+	#:                  436
+END-OF-ENTRY
+
+BOOKLET DB20(34)
+	PANEID:             DP200B
+	MBPCPANECAT:        DP200B
+	MBPCREF:            DB20pg5
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          10-Jan-95
+	#:                  431
+END-OF-ENTRY
+
+BOOKLET DB20(34)A
+	PANEID:             DP200B
+	MBPCPANECAT:        DP200B
+	MBPCREF:            DB20pg5
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          21-Jun-95
+	#:                  436
+END-OF-ENTRY
+
+BOOKLET DB20(35)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          10-Jan-95
+	#:                  431
+END-OF-ENTRY
+
+BOOKLET DB20(35)A
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          09-Aug-95
+	#:                  438
+END-OF-ENTRY
+
+BOOKLET DB20(36)
+	PANEID:             DP208A
+	MBPCPANECAT:        DP208A
+	MBPCREF:            DB20pg5
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          10-Jan-95
+	#:                  431
+END-OF-ENTRY
+
+BOOKLET DB20(36)A
+	PANEID:             DP208B
+	MBPCPANECAT:        DP208B
+	MBPCREF:            DB20pg5
+	# :                 Blue BC. NVI
+	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          26-Jun-95
+	#:                  436
+END-OF-ENTRY
+
+BOOKLET DB20(37)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 Thorntons Promo. NVI
+	NAME:               Window Bk. Thorntons Promo. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          14-Feb-95
+	#:                  432
+END-OF-ENTRY
+
+BOOKLET DB20(38)
+	PANEID:             DP195A
+	MBPCPANECAT:        DP195A
+	MBPCREF:            DB20pg5
+	# :                 WH Smith Promo. NVI
+	NAME:               Window Bk. WH Smith Promo. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          24-Apr-95
+	#:                  434
+END-OF-ENTRY
+
+BOOKLET DB20(39)
+	PANEID:             DP200B
+	MBPCPANECAT:        DP200B
+	MBPCREF:            DB20pg5
+	# :                 Sainsburys Promo. NVI
+	NAME:               Window Bk. Sainsburys Promo. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          26-Jun-95
+	#:                  436
+END-OF-ENTRY
+
+BOOKLET DB20(40)
+	PANEID:             DP200C
+	MBPCPANECAT:        DP200C
+	MBPCREF:            DB20pg6
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AB
+	PHWIDTH:            8mm
+	ISSUEDATE:          18-Jul-95
+	SGSHEETCAT:         UIPW21
+	SGBOOKCAT:          HB8a
+	DGCAT:              DP200C
+	DGREF:              DGN1-19
+	#:                  437
+END-OF-ENTRY
+
+BOOKLET DB20(40)A
+	PANEID:             DP200D
+	MBPCPANECAT:        DP200D
+	MBPCREF:            DB20pg6
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P15x14E
+	PHLAYOUT:           PB2-INSETLR
+	PHINK:              AB
+	PHWIDTH:            8mm
+	ISSUEDATE:          01-Dec-95
+	SGSHEETCAT:         UIPW24
+	SGBOOKCAT:          HB10 HB10a
+	DGCAT:              DP200D
+	DGREF:              DGN1-19
+	#:                  43C
+	NOTES:              DG: 13Dec95
+END-OF-ENTRY
+
+BOOKLET DB20(41)
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg7
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AB
+	PHWIDTH:            8mm
+	ISSUEDATE:          19-Aug-95
+	DGCAT:              DP195B
+	DGREF:              DGN1-19
+	#:                  438
+	#:                  PhShifts
+END-OF-ENTRY
+
+BOOKLET DB20(42)
+	PANEID:             DP208C
+	MBPCPANECAT:        DP208C
+	MBPCREF:            DB20pg7
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              OFNP  
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              AB
+	PHWIDTH:            7.5mm
+	ISSUEDATE:          18-Jul-95
+	SGSHEETCAT:         UIPQ15
+	SGBOOKCAT:          HD21a
+	DGCAT:              DP208C
+	DGREF:              DGN1-20
+	#:                  437
+	NOTES:              DG calls out white paper…why?
+END-OF-ENTRY
+
+BOOKLET DB20(43)
+	PANEID:             DP200D
+	MBPCPANECAT:        DP200D
+	MBPCREF:            DB20pg7
+	# :                 Olympics. NVI
+	NAME:               Window Bk. Olympics. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          Feb-92
+	#:                  402
+END-OF-ENTRY
+
+BOOKLET DB20(43)A
+	PANEID:             DP200D
+	MBPCPANECAT:        DP200D
+	MBPCREF:            DB20pg7
+	# :                 Olympics. No Bars. NVI
+	NAME:               Window Bk. Olympics. No Bars. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          Aug-96
+	#:                  448
+END-OF-ENTRY
+
+BOOKLET DB20(44)
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg7
+	# :                 Olympics. No Initial. NVI
+	NAME:               Window Bk. Olympics. No Initial. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          06-Feb-96
+	#:                  442
+END-OF-ENTRY
+
+BOOKLET DB20(45)
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg7
+	# :                 Olympics/WH Smith. No Initial. NVI
+	NAME:               Window Bk. Olympics/WH Smith. No Initial. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          15-Jul-96
+	#:                  447
+END-OF-ENTRY
+
+BOOKLET DB20(46)
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg7
+	# :                 Olympics. w/Initial. NVI
+	NAME:               Window Bk. Olympics. w/Initial. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          06-Aug-96
+	#:                  448
+END-OF-ENTRY
+
+BOOKLET DB20(47)
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg7
+	# :                 Cake Promo. NVI
+	NAME:               Window Bk. Cake Promo. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          09-Sep-96
+	#:                  449
+END-OF-ENTRY
+
+BOOKLET DB20(47)A
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg7
+	# :                 Cake Promo w/Black Square. NVI
+	NAME:               Window Bk. Cake Promo w/Black Square. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          09-Sep-96
+	#:                  449
+END-OF-ENTRY
+
+BOOKLET DB20(48)
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg8
+	# :                 ASDA Promo. NVI
+	NAME:               Window Bk. ASDA Promo. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          07-Oct-96
+	#:                  44A
+END-OF-ENTRY
+
+BOOKLET DB20(49)
+	PANEID:             DP200D
+	MBPCPANECAT:        DP200D
+	MBPCREF:            DB20pg8
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          04-Feb-97
+	#:                  452
+END-OF-ENTRY
+
+BOOKLET DB20(49)A
+	PANEID:             DP200E
+	MBPCPANECAT:        DP200E
+	MBPCREF:            DB20pg8
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P15x14E
+	PHLAYOUT:           PB2-INSETLR
+	PHINK:              A2B
+	PHWIDTH:            8mm
+	ISSUEDATE:          14-Jan-97
+	SGSHEETCAT:         UIPW24a
+	DGCAT:              DP200E
+	DGREF:              DGN1-20
+	#:                  451
+	NOTES:              MBPC has 4Feb97
+END-OF-ENTRY
+
+BOOKLET DB20(49)B
+	PANEID:             DP200F
+	MBPCPANECAT:        DP200F
+	MBPCREF:            DB20pg8
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
+	LAYOUT:             ROWS 2 COLUMNS 2
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT CUT TOP IMPERF BOTTOM IMPERF
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              A2B
+	PHWIDTH:            8mm
+	ISSUEDATE:          08-Jan-97
+	SGSHEETCAT:         UIPW24b
+	SGBOOKCAT:          HB12
+	DGCAT:              DP200F
+	DGREF:              DGN1-20
+	#:                  451
+	NOTES:              MBPC has 4Feb98
+END-OF-ENTRY
+
+BOOKLET DB20(50)
+	PANEID:             DP195B
+	MBPCPANECAT:        DP195B
+	MBPCREF:            DB20pg8
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	ISSUEDATE:          04-Feb-97
+	#:                  452
+END-OF-ENTRY
+
+BOOKLET DB20(50)A
+	PANEID:             DP195C
+	MBPCPANECAT:        DP195C
+	MBPCREF:            DB20pg8
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            WALSALL
+	PAPER:              OFNP
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              A2B
+	PHWIDTH:            8mm
+	ISSUEDATE:          19-Dec-96
+	DGCAT:              DP195C
+	DGREF:              DGN1-20
+	#:                  44C
+	#:                  PhShifts
+END-OF-ENTRY
+
+BOOKLET DB20(51)
+	PANEID:             DP208D
+	MBPCPANECAT:        DP208D
+	MBPCREF:            DB20pg8
+	# :                 Block Illus. NVI
+	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
+	LAYOUT:             ROWS 2 COLUMNS 5
+	VALUE:              NVI FIRST
+	COLOUR:             Flame
+	PRINTER:            QUESTA
+	PAPER:              OFNP  
+	GUM:                PVAL
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      MIDDLE MIDDLE
+	HEADTYPE:           TYPE-A2
+	PERFEDGES:          LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+	PERF:               P15x14E
+	PHLAYOUT:           PB2
+	PHINK:              A2B
+	PHWIDTH:            8mm
+	ISSUEDATE:          07-Sep-98
+	DGCAT:              DP208D
+	DGREF:              DGN1-25
+	#:                  469
+END-OF-ENTRY
+
+END-OF-STAMPS
+

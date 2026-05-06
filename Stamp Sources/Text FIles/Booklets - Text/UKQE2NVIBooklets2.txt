@@ -1,0 +1,197 @@
+
+# Decimal NVI Barcode Booklets
+
+# Perforated top and bottom series 2x2 and 2x5 format
+
+# Colour: PO and Wiki use Flame as does Deegam. Gibbons uses Bright Orange Red
+  
+DEFAULTS
+    BACKPRINT:          NOT-RELAVENT
+    COUNTRY:            GB
+    CURRENCY:           DECIMAL
+    ELLIPTICALPERFTYPE: NOT-RELAVENT
+    FONT:               MATTHEWS
+    PERFEDGES:          LEFT: TORN, RIGHT: CUT, TOP: CUT, BOTTOM: CUT
+    REGIONALSYMBOLTYPE: NOT-RELAVENT
+    SCREENED-VALUE:     NOT-RELAVENT
+    SECURITYCODES:      NOT-RELAVENT
+    SIZE:               SZ20x24
+    VALUE:              NVI FIRST
+    VALUE-POSITION:     MIDDLE MIDDLE
+END-OF-ENTRY
+
+
+# ------------- DP161
+
+BOOKLET bcb-nvi2-1	# /DP161/ .UIPQ4.
+    NAME:               "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:             Flame		# Gibbons: Bright Orange Red
+    GUM:                PVAD
+    ISSUE-DATE:         1990-08-07
+    LAYOUT:             ROWS 2 COLUMNS 5
+    PAPER:              ACP
+    PERF:               P15x14
+    PORTRAIT:           PRE-EME
+    PRINTER:            QUESTA
+    PRINTING-METHOD:    LITHOGRAPHY
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-1 TOCREATE bcb-nvi2-1a 	# /../ .UIPQ4.
+# Only Gibbons lists this variant
+    PERFEDGES:          LEFT: TORN, RIGHT: TORN, TOP: TORN, BOTTOM: TORN
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-1 TOCREATE bcb-nvi2-1b 	# /DP161A/ .UIPQ5.
+    GUM:				PVAL
+    ISSUE-DATE:			1991-08-06
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-1 TOCREATE bcb-nvi2-1c 	# /../ .UIPQ5.
+# Only Gibbons lists this variant
+    GUM:                PVAL
+    ISSUE-DATE:			1991-08-06
+    PERFEDGES:			LEFT: TORN, RIGHT: CUT, TOP: TORN, BOTTOM: TORN
+END-OF-ENTRY
+
+
+# ------------- DP191
+
+BOOKLET bcb-nvi2-2  	# /DP191/ .UIPH7.
+    NAME:               "1st Class NVI 2x4 Barcode Booklet"
+    COLOUR:             Flame		# Gibbons: Bright Orange Red
+    GUM:                PVAD
+    ISSUE-DATE:         1993-04-06
+    LAYOUT:             ROWS 2 COLUMNS 2
+    PAPER:              OFPP
+    PERF:               P15x14E
+    PORTRAIT:           PRE-EME
+    PRINTER:            HARRISON
+    PRINTING-METHOD:    PHOTOGRAVURE
+END-OF-ENTRY
+
+# ------------- DP192
+
+BOOKLET bcb-nvi2-3	                    # /DP192/ .UIPH8.
+    NAME:		        "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:		        Flame		    # Gibbons: Bright Orange Red
+    DOP:                UP
+    GUM:		        PVAD
+    ISSUE-DATE		    1993-02-09
+    LAYOUT:		        ROWS 2 COLUMNS 5
+    PAPER:              OFPP
+    PERF:               P14x14
+    PORTRAIT:           PRE-EME
+    PRINTER:            HARRISON
+    PRINTING-METHOD:    PHOTOGRAVURE
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-3 TOCREATE bcb-nvi2-3a # /DP192A/ .UIPH10.
+    PAPER:              OFNP
+    PHBAND:             PB2 9mm
+    PHTYPE:             YELLOW
+    PHSCREEN:           DPI-150
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-3 TOCREATE bcb-nvi2-3b # /DP192B/ .UIPH12.
+    PAPER:              OFNP
+    PHBAND:             PB2 9mm
+    PHTYPE:             LIGHT-BLUE      
+    PHSCREEN:           DPI-150
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-3 TOCREATE bcb-nvi2-3c # /DP192C/ .dontKnow.
+    GUM:                PVAL
+    PAPER:              OFNP
+    PHBAND:             PB2 9mm
+    PHTYPE:             LIGHT-BLUE      
+    PHSCREEN:           DPI-150
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-3 TOCREATE bcb-nvi2-3d # /DP192D/ .dontKnow.
+    GUM:                PVAL
+    PAPER:              OFNP
+    PHBAND:             PB2 9mm
+    PHTYPE:             LIGHT-BLUE      
+    PHSCREEN:           DPI-150
+    PORTRAIT:           EME
+END-OF-ENTRY
+
+# ------------- DP195
+
+BOOKLET bcb-nvi2-4	                    # /DP195/ .UIPW14.
+    NAME:		        "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:		        Flame		    # Gibbons: Bright Orange Red
+    GUM:		        PVAL
+    ISSUE-DATE		    1993-04-06
+    LAYOUT:		        ROWS 2 COLUMNS 5
+    PAPER:              OFNP
+    PERF:               P15x14E
+    PHBAND:             PB2-SPLIT 8mm
+    PHTYPE:             YELLOW
+    PHSCREEN:           DPI-150
+#   PORTRAIT:           PRE-EME
+    PRINTER:            WALSALL
+    PRINTING-METHOD:    LITHOGRAPHY
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-4 TOCREATE bcb-nvi2-4a # /DP195A/ .---.
+    ISSUE-DATE		    1994-07-04
+    PHBAND:             PB2 8mm
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-4 TOCREATE bcb-nvi2-4b # /DP195B/ .---.
+    ISSUE-DATE		    1995-08-19
+    PHBAND:             PB2 8mm
+    PHTYPE:             BLUE
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-4 TOCREATE bcb-nvi2-4c # /DP195C/ .---.
+    ISSUE-DATE		    1995-08-19      # Deegam date. MBPC has no date
+    PHBAND:             PB2 8mm
+    PHTYPE:             A2B
+END-OF-ENTRY
+
+
+# ------------- DP208
+
+BOOKLET bcb-nvi2-5	                    # /DP208/ .UIPH8.
+    NAME:		        "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:		        Flame		    # Gibbons: Bright Orange Red
+    GUM:		        PVAL
+    ISSUE-DATE		    1993-11-01
+    LAYOUT:		        ROWS 2 COLUMNS 5
+    PAPER:              OFNP
+    PERF:               P14x14E
+    PHBAND:             PB2 7.5mm
+    PHTYPE:             YELLOW
+    PHSCREEN:           DPI-150
+    PORTRAIT:           PRE-EME
+    PRINTER:            QUESTA
+    PRINTING-METHOD:    LITHOGRAPHY
+    VALUE-SHAPE:    THICK
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-5 TOCREATE bcb-nvi2-5a # /DP208A/ .UIPQ13.
+    ISSUE-DATE		    1994-10-04
+    VALUE-SHAPE:    THIN
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-5 TOCREATE bcb-nvi2-5b # /DP208B/ .---.
+    ISSUE-DATE		    1995-06-00
+    PHTYPE:             YELLOW-GREEN
+    VALUE-SHAPE:    THIN
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-5 TOCREATE bcb-nvi2-5c # /DP208C/ .UIPQ15.
+    ISSUE-DATE		    1995-07-18
+    PHTYPE:             BLUE
+    VALUE-SHAPE:    THIN
+END-OF-ENTRY
+
+VARIANT bcb-nvi2-5 TOCREATE bcb-nvi2-5d # /DP208D/ .dk.
+    ISSUE-DATE		    1998-09-07
+    PHTYPE:             BLUE2
+    VALUE-SHAPE:    THIN
+END-OF-ENTRY
+
+END-OF-STAMPS

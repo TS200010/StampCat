@@ -1,0 +1,1643 @@
+DEFAULTS
+	BACKPRINT           	NOT-RELAVENT
+	COUNTRY             	GB
+	CURRENCY            	DECIMAL
+	VALUE               	NVI FIRST
+END-OF-ENTRY
+
+BOOKLET SB1(1)
+	PANEID:             SB1(1)
+	MBPCPANECAT:        SB1(1)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI Self Adhesive Trial
+	NAME:               1st NVI Self Adhesive Trial
+	LAYOUT:             ROWS 3 COLUMNS 7
+	COLOUR:             Flame
+	SIZE:               SZ24x20
+	PRINTER:            WALSALL
+	PRINTMETHOD:        LITHO
+	DOP:                NOT-RELAVENT
+	VALUESHAPE:         LARGE
+	VALUEPOSITION:      LOW RIGHT
+	HEADTYPE:           TYPE-A3
+	PHINK:              AY
+	PHWIDTH:            13.5mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          19-Oct-93
+	SGSHEETREF:         UJPW1
+	SGBOOKREF:          MG1
+	DGCAT:              SAP1
+	DGREF:              N1-18
+	DJBREF:             pg73
+END-OF-ENTRY
+
+BOOKLET SB1(2)
+	PANEID:             SB1(2)
+	MBPCPANECAT:        SB1(2)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Flame. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Flame
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                LEFT
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      HIGH LEFT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          29-Jan-01
+	SGSHEETREF:         UJPW3
+	SGBOOKREF:          MB1
+	DGCAT:              SAP12
+	DGREF:              N1-24
+	NOTES:              Has small image. Does not look like DoP Left.
+	VARIANTS:           PhShift Imperf
+END-OF-ENTRY
+
+BOOKLET SB1(2)A
+	PANEID:             SB1(2)
+	MBPCPANECAT:        SB1(2)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI Revised address
+	NAME:               Barcode Booklet. 1st NVI Revised address. Flame. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Flame
+	ISSUEDATE:          01-Aug-01
+END-OF-ENTRY
+
+BOOKLET SB1(3)
+	PANEID:             SB1(3)
+	MBPCPANECAT:        SB1(3)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Flame. 2x5
+	LAYOUT:             2x5
+	COLOUR:             Flame
+	SIZE:               SZ20x24
+	PRINTER:            QUESTA
+	PRINTMETHOD:        GRAVURE
+	DOP:                UP
+	VALUESHAPE:         THICK
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          29-Jan-01
+	SGSHEETREF:         UJPQ3
+	SGBOOKREF:          MD1
+	DGCAT:              SAP16
+	DGREF:              N1-29
+	VARIANTS:           FlorShades
+END-OF-ENTRY
+
+BOOKLET SB1(4)
+	PANEID:             SB1(4)
+	MBPCPANECAT:        SB1(4)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Flame. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Flame
+	SIZE:               SZ20x24
+	PRINTER:            QUESTA
+	PRINTMETHOD:        GRAVURE
+	DOP:                UP
+	VALUESHAPE:         THICK
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          29-Jan-01
+	SGSHEETREF:         UJPQ4
+	SGBOOKREF:          MF1
+	DGCAT:              SAP17
+	DGREF:              N1-29
+	VARIANTS:           FlorShades
+END-OF-ENTRY
+
+BOOKLET SB1(4)A
+	PANEID:             SB1(4)
+	MBPCPANECAT:        SB1(4)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI Revised address
+	NAME:               Barcode Booklet. 1st NVI Revised address. Flame. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Flame
+	ISSUEDATE:          01-Aug-01
+END-OF-ENTRY
+
+BOOKLET SB1(5)
+	PANEID:             SB1(5)
+	MBPCPANECAT:        SB1(5)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Flame. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Flame
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                LEFT
+	VALUESHAPE:         NORMAL
+	VALUEPOSITION:      HIGH LEFT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          29-Jan-01
+	SGSHEETREF:         UJPW5
+	SGBOOKREF:          MF2
+	DGCAT:              SAP18
+	DGREF:              N1-24
+	VARIANTS:           PhShift Imperf
+END-OF-ENTRY
+
+BOOKLET SB1(5)A
+	PANEID:             SB1(5)
+	MBPCPANECAT:        SB1(5)
+	MBPCREF:            SB1pg1
+	# :                 1st NVI Revised address
+	NAME:               Barcode Booklet. 1st NVI Revised address. Flame. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Flame
+	ISSUEDATE:          01-Aug-01
+END-OF-ENTRY
+
+BOOKLET SB1(6)
+	PANEID:             SB1(6)
+	MBPCPANECAT:        SB1(6)
+	MBPCREF:            SB1pg2
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Gold. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            QUESTA
+	PRINTMETHOD:        GRAVURE
+	DOP:                UP
+	VALUESHAPE:         THICK
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          05-Jun-02
+	SGSHEETREF:         UJPQ5
+	SGBOOKREF:          MB3
+	DGCAT:              SAP27
+	DGREF:              N1-29
+	VARIANTS:           PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(7)
+	PANEID:             SB1(7)
+	MBPCPANECAT:        SB1(7)
+	MBPCREF:            SB1pg2
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Gold. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          05-Jun-02
+	SGSHEETREF:         UJPW6
+	SGBOOKREF:          MB4
+	DGCAT:              SAP28
+	DGREF:              N1-30
+	VARIANTS:           FlorShades WiderGap
+END-OF-ENTRY
+
+BOOKLET SB1(7)A
+	PANEID:             SB1(7)
+	MBPCPANECAT:        SB1(7)
+	MBPCREF:            SB1pg2
+	# :                 1st NVI TM Added
+	NAME:               Barcode Booklet. 1st NVI TM Added. Gold. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Gold
+	ISSUEDATE:          27-Mar-03
+END-OF-ENTRY
+
+BOOKLET SB1(7)B
+	PANEID:             SB1(7)
+	MBPCPANECAT:        SB1(7)
+	MBPCREF:            SB1pg2
+	# :                 1st NVI Short Printers Imprint
+	NAME:               Barcode Booklet. 1st NVI Short Printers Imprint. Gold. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Gold
+	ISSUEDATE:          27-Apr-04
+END-OF-ENTRY
+
+BOOKLET SB1(8)
+	PANEID:             SB1(8)
+	MBPCPANECAT:        SB1(8)
+	MBPCREF:            SB1pg2
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          05-Jun-02
+	SGSHEETREF:         UJPW7
+	SGBOOKREF:          MF3
+	DGCAT:              SAP29
+	DGREF:              N1-30
+	VARIANTS:           FlorShades PhMissing
+END-OF-ENTRY
+
+BOOKLET SB1(8)A
+	PANEID:             SB1(8)
+	MBPCPANECAT:        SB1(8)
+	MBPCREF:            SB1pg2
+	# :                 1st NVI TM Added
+	NAME:               Barcode Booklet. 1st NVI TM Added. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	ISSUEDATE:          27-Mar-03
+	DGCAT:              SAP28
+	DGREF:              N1-30
+END-OF-ENTRY
+
+BOOKLET SB1(8)B
+	PANEID:             SB1(8)
+	MBPCPANECAT:        SB1(8)
+	MBPCREF:            SB1pg2
+	# :                 1st NVI Short Printers Imprint
+	NAME:               Barcode Booklet. 1st NVI Short Printers Imprint. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	ISSUEDATE:          27-Apr-04
+	DGCAT:              SAP28
+	DGREF:              N1-30
+END-OF-ENTRY
+
+BOOKLET SB1(9)
+	PANEID:             SB1(9)
+	MBPCPANECAT:        SB1(9)
+	MBPCREF:            SB1pg3
+	# :                 1st NVI Questa
+	NAME:               Barcode Booklet. 1st NVI Questa. Flame. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Flame
+	SIZE:               SZ20x24
+	PRINTER:            QUESTA
+	PRINTMETHOD:        GRAVURE
+	DOP:                UP
+	VALUESHAPE:         THICK
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          04-Jul-02
+	SGSHEETREF:         UJPQ6
+	SGBOOKREF:          MF5
+	DGCAT:              SAP30
+	DGREF:              N1-29
+END-OF-ENTRY
+
+BOOKLET SB1(10)
+	PANEID:             SB1(7)
+	MBPCPANECAT:        SB1(7)
+	MBPCREF:            SB1pg3
+	# :                 1st NVI PIP
+	NAME:               Barcode Booklet. 1st NVI PIP. Gold. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Gold
+	ISSUEDATE:          25-Apr-06
+END-OF-ENTRY
+
+BOOKLET SB1(11)
+	PANEID:             SB1(7)
+	MBPCPANECAT:        SB1(7)
+	MBPCREF:            SB1pg3
+	# :                 1st NVI PIP
+	NAME:               Barcode Booklet. 1st NVI PIP. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	ISSUEDATE:          25-Apr-06
+END-OF-ENTRY
+
+BOOKLET SB1(12)
+	PANEID:             SB1(12)
+	MBPCPANECAT:        SB1(12)
+	MBPCREF:            SB1pg3
+	# :                 1st Large NVI
+	NAME:               Barcode Booklet. 1st Large NVI. Gold. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Gold
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          15-Aug-06
+	SGSHEETREF:         UJPW16
+	SGBOOKREF:          RB1
+	DGCAT:              SAP53
+	DGREF:              LN1-3
+END-OF-ENTRY
+
+BOOKLET SB1(13)
+	PANEID:             SB1(13)
+	MBPCPANECAT:        SB1(13)
+	MBPCREF:            SB1pg3
+	# :                 1st NVI (Large Letters)
+	NAME:               Barcode Booklet. 1st NVI (Large Letters). Gold. 2x3
+	LAYOUT:             ROWS 2 COLUMNS 3
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          12-Sep-06
+	SGSHEETREF:         UJPW13
+	SGBOOKREF:          RC1
+	DGCAT:              SAP55
+	DGREF:              PN1-2
+END-OF-ENTRY
+
+BOOKLET SB1(14)
+	PANEID:             SB1(14)
+	MBPCPANECAT:        SB1(14)
+	MBPCREF:            SB1pg3
+	# :                 1st NVI (Large Letters)
+	NAME:               Barcode Booklet. 1st NVI (Large Letters). Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  NONE
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          12-Sep-06
+	SGSHEETREF:         UJPW14
+	SGBOOKREF:          RE1
+	DGCAT:              SAP56
+	DGREF:              PN1-2
+	VARIANTS:           PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(15)
+	PANEID:             SB1(15)
+	MBPCPANECAT:        SB1(15)
+	MBPCREF:            SB1pg4
+	# :                 1st NVI
+	NAME:               Barcode Booklet. 1st NVI. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	ISSUEDATE:          05-Jun-02
+	DGCAT:              SAP29
+	DGREF:              N1-30
+	VARIANTS:           FlorShades PhMissing
+END-OF-ENTRY
+
+BOOKLET SB1(16)
+	PANEID:             SB1(16)
+	MBPCPANECAT:        SB1(16)
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/-
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          31-Mar-09
+	SGSHEETREF:         UJPW28
+	SGBOOKREF:          MF5
+	DGCAT:              SAP81
+	DGREF:              N1-34
+	VARIANTS:           SecurityCuts
+END-OF-ENTRY
+
+BOOKLET SB1(16)A
+	PANEID:             SB1(16)
+	MBPCPANECAT:        SB1(16)
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	ISSUEDATE:          Sep-2009
+END-OF-ENTRY
+
+BOOKLET SB1(16)B
+	PANEID:             SB1(16)
+	MBPCPANECAT:        SB1(16)
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	ISSUEDATE:          12-Dec-09
+END-OF-ENTRY
+
+BOOKLET SB1(16)C
+	PANEID:             SB1(16)
+	MBPCPANECAT:        SB1(16)
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	ISSUEDATE:          2010
+END-OF-ENTRY
+
+BOOKLET SB1(16)D
+	PANEID:             SB1(16)D
+	MBPCPANECAT:        SB1(16)D
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/MA10
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          24-Feb-10
+	SGSHEETREF:         UJPW28a
+	SGBOOKREF:          MF5a
+	DGCAT:              SAP99
+	DGREF:              N1-34
+	VARIANTS:           PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(16)E
+	PANEID:             SB1(16)E
+	MBPCPANECAT:        SB1(16)E
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M11L
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          24-Mar-11
+	SGSHEETREF:         UJPW28b
+	SGBOOKREF:          ? MF5b
+	DGCAT:              SAP99
+	DGREF:              N1-34
+	VARIANTS:           IrShift PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(17)
+	PANEID:             SB1(17)
+	MBPCPANECAT:        SB1(17)
+	MBPCREF:            SB1pg4
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Gold. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  FOYA/-
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          31-Mar-09
+	SGSHEETREF:         UJPW30
+	SGBOOKREF:          RB2
+	DGCAT:              SAP83
+	DGREF:              LN1-3
+END-OF-ENTRY
+
+BOOKLET SB1(17)A
+	PANEID:             SB1(17)A
+	MBPCPANECAT:        SB1(17)A
+	MBPCREF:            SB1pg4
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Gold. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA10
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          24-Feb-10
+	SGSHEETREF:         UJPW30a
+	SGBOOKREF:          RB2a
+	DGCAT:              SAP106
+	DGREF:              LN1-3
+END-OF-ENTRY
+
+BOOKLET SB1(17)B
+	PANEID:             SB1(17)B
+	MBPCPANECAT:        SB1(17)B
+	MBPCREF:            SB1pg4
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Gold. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA11
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          22-Mar-11
+	SGSHEETREF:         UJPW30b
+	SGBOOKREF:          RB2b
+	DGCAT:              SAP106
+	DGREF:              LN1-3
+END-OF-ENTRY
+
+BOOKLET SB1(17)C
+	PANEID:             SB1(17)B
+	MBPCPANECAT:        SB1(17)B
+	MBPCREF:            SB1pg4
+	# :                 "1st Large NVI. Security
+	NAME:                7.5mm Strip"
+	LAYOUT:             "Barcode Booklet. 1st Large NVI. Security
+	COLOUR:              7.5mm Strip. Gold. 2x2"
+	SIZE:               2x2
+	PRINTER:            Gold
+	SGBOOKREF:          2011
+END-OF-ENTRY
+
+BOOKLET SB1(18)
+	PANEID:             SB1(18)
+	MBPCPANECAT:        SB1(18)
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M11L
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          25-Oct-11
+	SGSHEETREF:         UJPW28b
+	SGBOOKREF:          MF5c
+	DGCAT:              SAP99
+	DGREF:              N1-34
+	VARIANTS:           IrShift PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(18)A
+	PANEID:             SB1(18)A
+	MBPCPANECAT:        SB1(18)A
+	MBPCREF:            SB1pg4
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Gold. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Gold
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M12L
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          14-Apr-12
+	DGCAT:              SAP99
+	DGREF:              N1-34
+END-OF-ENTRY
+
+BOOKLET SB1(19)
+	PANEID:             SB1(19)
+	MBPCPANECAT:        SB1(19)
+	MBPCREF:            SB1pg5
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Gold. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Gold
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA11
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          25-Oct-11
+	DGCAT:              SAP106
+	DGREF:              LN1-3
+END-OF-ENTRY
+
+BOOKLET SB1(20)
+	PANEID:             SB1(20)
+	MBPCPANECAT:        SB1(20)
+	MBPCREF:            SB1pg5
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Diamond Blue. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Diamond Blue
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         T7
+	VALUEPOSITION:      b
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTND/-
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          06-Feb-12
+	SGBOOKREF:          MF6
+	DGCAT:              SAP145
+	DGREF:              N1-36
+	VARIANTS:           FluorShades IRShift PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(21)
+	PANEID:             SB1(21)
+	MBPCPANECAT:        SB1(21)
+	MBPCREF:            SB1pg5
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Diamond Blue. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Diamond Blue
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  ILFE/-
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          25-Apr-12
+	SGBOOKREF:          RB3
+	DGCAT:              SAP150
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(22)
+	PANEID:             SB1(22)
+	MBPCPANECAT:        SB1(22)
+	MBPCREF:            SB1pg5
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M12L
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          03-Jan-13
+	SGBOOKREF:          MF7
+	DGCAT:              SAP170
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(22)A
+	PANEID:             SB1(22)A
+	MBPCPANECAT:        SB1(22)A
+	MBPCREF:            SB1pg5
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M13L
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          02-Mar-13
+	SGBOOKREF:          ?MF7a
+	DGCAT:              SAP170
+	DGREF:              N1-37
+	VARIANTS:           PhShift IROmitted IRShift
+END-OF-ENTRY
+
+BOOKLET SB1(22)B
+	PANEID:             SB1(22)B
+	MBPCPANECAT:        SB1(22)B
+	MBPCREF:            SB1pg5
+	# :                 1st NVI. Security
+	NAME:               Barcode Booklet. 1st NVI. Security. Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M14L
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          25-Mar-14
+	SGBOOKREF:          MF7b
+	DGCAT:              SAP170
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(22)C
+	PANEID:             SB1(22)B
+	MBPCPANECAT:        SB1(22)B
+	MBPCREF:            SB1pg5
+	# :                 1st NVI. Security. New Phone No
+	NAME:               Barcode Booklet. 1st NVI. Security. Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Red
+	ISSUEDATE:          31-Jul-14
+	SGBOOKREF:          ? MF7c
+END-OF-ENTRY
+
+BOOKLET SB1(22)D
+	PANEID:             SB1(22)D
+	MBPCPANECAT:        SB1(22)D
+	MBPCREF:            SB1pg5
+	# :                 1st NVI. Security. New Phone No
+	NAME:               Barcode Booklet. 1st NVI. Security. New Phone No. Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M15L
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          01-Aug-15
+	SGBOOKREF:          MF7d
+	DGCAT:              SAP170
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(23)
+	PANEID:             SB1(23)
+	MBPCPANECAT:        SB1(23)
+	MBPCREF:            SB1pg5
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA12
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          03-Jan-13
+	SGSHEETREF:         UJPW38
+	SGBOOKREF:          RB4
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(23)A
+	PANEID:             SB1(23)A
+	MBPCPANECAT:        SB1(23)A
+	MBPCREF:            SB1pg5
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA13
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          12-Aug-13
+	SGBOOKREF:          ?RB4a
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(23)B
+	PANEID:             SB1(23)B
+	MBPCPANECAT:        SB1(23)B
+	MBPCREF:            SB1pg5
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA14
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          11-Sep-14
+	SGBOOKREF:          ?RB4b
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(23)C
+	PANEID:             SB1(23)B
+	MBPCPANECAT:        SB1(23)B
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. Security. New Phone No
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Red
+	ISSUEDATE:          31-Jul-14
+END-OF-ENTRY
+
+BOOKLET SB1(23)D
+	PANEID:             SB1(23)D
+	MBPCPANECAT:        SB1(23)D
+	MBPCREF:            SB1pg6
+	# :                 1st Large NVI. Security
+	NAME:               Barcode Booklet. 1st Large NVI. Security. Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA15
+	#:                  NOT-RELAVENT
+	#:                  NONE
+	ISSUEDATE:          20-Mar-15
+	SGBOOKREF:          ?RB4d
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(24)
+	PANEID:             SB1(24)
+	MBPCPANECAT:        SB1(24)
+	MBPCREF:            SB1pg6
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA15
+	#:                  NOT-RELAVENT
+	#:                  SBP1u
+	ISSUEDATE:          06-Feb-16
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(24)A
+	PANEID:             SB1(24)A
+	MBPCPANECAT:        SB1(24)A
+	MBPCREF:            SB1pg6
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/MA16
+	#:                  NOT-RELAVENT
+	#:                  SBP1u
+	ISSUEDATE:          14-May-16
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(25)
+	PANEID:             SB1(25)
+	MBPCPANECAT:        SB1(25)
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M15L
+	#:                  NOT-RELAVENT
+	#:                  SBP1u
+	ISSUEDATE:          13-Feb-16
+	DGCAT:              SAP170
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(25)A
+	PANEID:             SB1(25)A
+	MBPCPANECAT:        SB1(25)A
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M16L
+	#:                  NOT-RELAVENT
+	#:                  SBP1u
+	ISSUEDATE:          05-Mar-16
+	DGCAT:              SAP170
+	DGREF:              N1-37
+	VARIANTS:           BackingPapers
+END-OF-ENTRY
+
+BOOKLET SB1(26)
+	PANEID:             SB1(26)
+	MBPCPANECAT:        SB1(26)
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Deep Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M16L
+	#:                  NOT-RELAVENT
+	#:                  SBP1u
+	ISSUEDATE:          20-Oct-16
+	DGCAT:              SAP170
+	DGREF:              N1-37
+	VARIANTS:           PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(26)A
+	PANEID:             SB1(26)A
+	MBPCPANECAT:        SB1(26)A
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Deep Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M16L
+	#:                  NOT-RELAVENT
+	#:                  SBP2ui
+	ISSUEDATE:          01-Feb-17
+	DGCAT:              SAP170
+	DGREF:              N1-37
+	VARIANTS:           PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(26)B
+	PANEID:             SB1(26)B
+	MBPCPANECAT:        SB1(26)B
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Deep Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M17L
+	#:                  NOT-RELAVENT
+	#:                  SBP2ui
+	ISSUEDATE:          28-Apr-17
+	DGCAT:              SAP170
+	DGREF:              N1-37
+	VARIANTS:           PhShift
+END-OF-ENTRY
+
+BOOKLET SB1(26)C
+	PANEID:             SB1(26)C
+	MBPCPANECAT:        SB1(26)C
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Deep Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M18L
+	#:                  NOT-RELAVENT
+	#:                  SBP2ui
+	ISSUEDATE:          09-Jun-18
+	DGCAT:              SAP170
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(26)D
+	PANEID:             SB1(26)D
+	MBPCPANECAT:        SB1(26)D
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Deep Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M19L
+	#:                  NOT-RELAVENT
+	#:                  SBP2ui
+	ISSUEDATE:          15-Jul-19
+	DGCAT:              SAP170
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(26)E
+	PANEID:             SB1(26)E
+	MBPCPANECAT:        SB1(26)E
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Deep Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M20L
+	#:                  NOT-RELAVENT
+	#:                  SBP2ui
+	ISSUEDATE:          08-Jul-20
+	SGBOOKREF:          MF9 MF9a
+	DGCAT:              SAP170
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(26)F
+	PANEID:             SB1(26)F
+	MBPCPANECAT:        SB1(26)F
+	MBPCREF:            SB1pg6
+	# :                 1st NVI. SBP
+	NAME:               Barcode Booklet. 1st NVI. SBP. Deep Red. 2x6
+	LAYOUT:             ROWS 2 COLUMNS 6
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         THICK
+	VALUEPOSITION:      RIGHT
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MTIL/M21L
+	#:                  NOT-RELAVENT
+	#:                  SBP2i
+	ISSUEDATE:          26-Mar-21
+END-OF-ENTRY
+
+BOOKLET SB1(27)
+	PANEID:             SB1(27)
+	MBPCPANECAT:        SB1(27)
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Deep Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M16L
+	#:                  NOT-RELAVENT
+	#:                  SBP1u
+	ISSUEDATE:          20-Oct-16
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(27)A
+	PANEID:             SB1(27)A
+	MBPCPANECAT:        SB1(27)A
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Deep Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Deep Red
+	SIZE:               SZ20x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M17L
+	#:                  NOT-RELAVENT
+	#:                  SBP2ui
+	ISSUEDATE:          23-May-17
+	DGCAT:              SAP168
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(27)B
+	PANEID:             SB1(27)B
+	MBPCPANECAT:        SB1(27)B
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Deep Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Deep Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M18L
+	#:                  NOT-RELAVENT
+	#:                  SBP2ui
+	ISSUEDATE:          24-Apr-18
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(27)C
+	PANEID:             SB1(27)C
+	MBPCPANECAT:        SB1(27)C
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Deep Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Deep Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M19L
+	#:                  NOT-RELAVENT
+	#:                  SBP2u
+	ISSUEDATE:          02-Jul-19
+	DGCAT:              SAP168
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SP1(27)D
+	PANEID:             SP1(27)D
+	MBPCPANECAT:        SP1(27)D
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Deep Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Deep Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M20L
+	#:                  NOT-RELAVENT
+	#:                  SBP2i
+	ISSUEDATE:          17-Aug-20
+	DGCAT:              SAP168
+	DGREF:              LN1-4
+END-OF-ENTRY
+
+BOOKLET SB1(27)E
+	PANEID:             SB1(27)E
+	MBPCPANECAT:        SB1(27)E
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. SBP
+	NAME:               Barcode Booklet. 1st Large NVI. SBP. Deep Red. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Deep Red
+	SIZE:               SZ29x24
+	PRINTER:            WALSALL
+	PRINTMETHOD:        GRAVURE
+	DOP:                DOWN
+	VALUESHAPE:         NORMAL
+	HEADTYPE:           B4
+	PHINK:              A2B
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M21L
+	#:                  NOT-RELAVENT
+	#:                  SBP2i
+	ISSUEDATE:          05-Jul-21
+	DGCAT:              SAP168
+	DGREF:              N1-37
+END-OF-ENTRY
+
+BOOKLET SB1(28)
+	PANEID:             SB1(28)
+	MBPCPANECAT:        SB1(28)
+	MBPCREF:            SB1pg7
+	# :                 1st NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. DataMatrix. Plum Purple. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M22L
+	#:                  15-Nov-21
+	#:                  SPB2ui
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(28).1
+	PANEID:             SB1(28)
+	MBPCPANECAT:        SB1(28)
+	MBPCREF:            SB1pg7
+	# :                 1st NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. DataMatrix. Plum Purple. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M22L
+	#:                  14-Mar-22
+	#:                  SBP2i
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(28).2
+	PANEID:             SB1(28)
+	MBPCPANECAT:        SB1(28)
+	MBPCREF:            SB1pg7
+	# :                 1st NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. DataMatrix. Plum Purple. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M22L
+	#:                  15-Mar-22
+	#:                  SBP2i
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(29)
+	PANEID:             SB1(29)
+	MBPCPANECAT:        SB1(29)
+	MBPCREF:            SB1pg7
+	# :                 1st NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. DataMatrix. Plum Purple. 2x4
+	LAYOUT:             2x4
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MEIL/M22L
+	#:                  17-Nov-21
+	#:                  SBP2i
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(29).1
+	PANEID:             SB1(29)
+	MBPCPANECAT:        SB1(29)
+	MBPCREF:            SB1pg7
+	# :                 1st NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. DataMatrix. Plum Purple. 2x4
+	LAYOUT:             2x4
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MEIL/M22L
+	#:                  16-Mar-22
+	#:                  SPB2ui
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(29).2
+	PANEID:             SB1(29)
+	MBPCPANECAT:        SB1(29)
+	MBPCREF:            SB1pg7
+	# :                 1st NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. DataMatrix. Plum Purple. 2x4
+	LAYOUT:             2x4
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MEIL/M22L
+	#:                  17-Mar-22
+	#:                  SBP2i
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(30)
+	PANEID:             SB1(30)
+	MBPCPANECAT:        SB1(30)
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st Large NVI. DataMatrix. Marine Turquoise. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Marine Turquoise
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M22L
+	#:                  03-Nov-21
+	#:                  SBP2i
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(30).1
+	PANEID:             SB1(30)
+	MBPCPANECAT:        SB1(30)
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st Large NVI. DataMatrix. Marine Turquoise. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Marine Turquoise
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M22L
+	#:                  06-Mar-22
+	#:                  SPB2ui
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(30).2
+	PANEID:             SB1(30)
+	MBPCPANECAT:        SB1(30)
+	MBPCREF:            SB1pg7
+	# :                 1st Large NVI. DataMatrix
+	NAME:               Barcode Booklet. 1st Large NVI. DataMatrix. Marine Turquoise. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Marine Turquoise
+	SIZE:               SZ39x30
+	PRINTER:            WALSALL
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M22L
+	#:                  19-Sep-22
+	#:                  SBP2i
+	ISSUEDATE:          01-Feb-22
+END-OF-ENTRY
+
+BOOKLET SB1(31)
+	PANEID:             SB1(31)
+	MBPCPANECAT:        SB1(31)
+	MBPCREF:            SB1pg9
+	# :                 1st NVI. KCIII. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. KCIII. DataMatrix. Plum Purple. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            CUK
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M23L
+	#:                  05-Jan-23
+	#:                  SBP2i
+	ISSUEDATE:          04-Apr-23
+END-OF-ENTRY
+
+BOOKLET SB1(32)
+	PANEID:             SB1(32)
+	MBPCPANECAT:        SB1(32)
+	MBPCREF:            SB1pg9
+	# :                 1st NVI. KCIII. DataMatrix
+	NAME:               Barcode Booklet. 1st NVI. KCIII. DataMatrix. Plum Purple. 2x4
+	LAYOUT:             2x4
+	COLOUR:             Plum Purple
+	SIZE:               SZ39x30
+	PRINTER:            CUK
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MEIL/M23L
+	#:                  26-Jan-23
+	#:                  SBP2i
+	ISSUEDATE:          05-Apr-23
+END-OF-ENTRY
+
+BOOKLET SB1(33)
+	PANEID:             SB1(33)
+	MBPCPANECAT:        SB1(33)
+	MBPCREF:            SB1pg9
+	# :                 1st Large NVI. KCIII. DataMatrix
+	NAME:               Barcode Booklet. 1st Large NVI. KCIII. DataMatrix. Marine Turquoise. 2x2
+	LAYOUT:             2x2
+	COLOUR:             Marine Turquoise
+	SIZE:               SZ39x30
+	PRINTER:            CUK
+	PHWIDTH:            9mm
+	 # SECURITY-CODES:  MFIL/M23L
+	#:                  03-Jan-23
+	#:                  SBP2i
+	ISSUEDATE:          06-Apr-23
+END-OF-ENTRY
+
+END-OF-STAMPS
+

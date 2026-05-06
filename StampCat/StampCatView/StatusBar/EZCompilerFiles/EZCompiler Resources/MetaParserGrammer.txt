@@ -1,0 +1,35 @@
+﻿[MetaParserGrammer] [MetaParserRoot]
+
+<MetaParserRoot>              ::= [StringInSquareBrackets] [StringInSquareBrackets] 
+       {SemGrammerStart} <ProductionRuleListOpt>	:
+END-OF-RULE	  
+
+<ProductionRuleListOpt>	      ::= END-OF-GRAMMER {SemGrammerEnd} :
+    <ProductionRule> <ProductionRuleListOpt> :
+					     
+       END-OF-RULE
+
+<ProductionRule>			::= <DoNotChangeThisStringOrParserWillBreak> {SemRuleStart} ::= 
+       {SemProductionListStart} <ProductionList> :
+       END-OF-RULE
+
+<ProductionList>			::= <Production> <ProductionListOpt> :
+       END-OF-RULE
+			
+<ProductionListOpt>		::= END-OF-RULE {SemProductionListEnd} {SemRuleEnd} :
+     <Production> <ProductionListOpt> :
+       END-OF-RULE
+						
+<Production>			::= {SemProductionStart} <Element> <ElementListOpt> :
+       END-OF-RULE
+
+
+<ElementListOpt>			::= : {SemProductionEnd} :
+                  <Element>  <ElementListOpt> :					     
+       END-OF-RULE
+       
+
+<Element>				::= *INJECT-SYMBOLS* :
+       END-OF-RULE
+
+END-OF-GRAMMER

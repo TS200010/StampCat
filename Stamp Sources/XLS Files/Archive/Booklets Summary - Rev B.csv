@@ -1,0 +1,101 @@
+﻿*CONTENTS,BOOKLETS,,,,,,,,,,,,,,,,,,,,,
+*DEFAULTS,,,,,,,,,,,,,,,,,,,,,,
+BACKPRINT,NOT-RELAVENT,,,,,,,,,,,,,,,,,,,,,
+COUNTRY,GB,,,,,,,,,,,,,,,,,,,,,
+*END-DEFAULTS,,,,,,,,,,,,,,,,,,,,,,
+*HEADERS,,,,,,,,,,,,,,,,,,,,,,
+MBPCRef,Layout,Printer,PrintingMethod,DOP,Colour,Paper,Gum,Value,Head,FirstIssue,Cyls,Perfs,PhBands,PhInk,PhWidth,SecCod,SGSheetRef,SGBookRef,DGRef,MyRef,,
+,,,,,,,,,,,,,,,,,,,,,,
+Self-Adhesive Booklets,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+Trial,,,,,,,,,,,,,,,,,,,,,,
+SB1(1),7x3,W,,,,,SA,,,19-Oct-93,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1si Class NVI Flame,,,,,,,,,,,,,,,,,,,,,,
+SB1(2),3x2,W,Grav,L,Flame,n/a,SA,T1ac,B4,29-Jan-01,,dk,2PB,A2B,4.5mm,NoCodes,UJPW3,MB1,SAP12,,Has small image,"Var: PhShift, Imperf"
+SB1(3),5x2,Q,Grav,U,Flame,n/a,SA,T2,B4,29-Jan-01,,dk,2PB,A2B,4.5mm,NoCodes,UJPQ3,MD1,SAP16,,,Var: FluorShades
+SB1(4),6x2,Q,Grav,U,Flame,n/a,SA,T2,B4,29-Jan-01,,dk,2PB,A2B,4.5mm,NoCodes,UJPQ4,MF1,SAP17,,,Var: FluorShades
+SB1(5),6x2,W,Grav,L,Flame,n/a,SA,T1ac,B4,29-Jan-01,,dk,2PB,A2B,4.5mm,NoCodes,UJPW5,MF2,SAP18,,,"Var: PhShift, Imperf"
+SB1(9),3x2,Q,Grav,U,Flame,n/a,SA,T2,B4,04-Jul-02,,dk,2PB,A2B,4.5mm,NoCodes,UJPQ6,MF5,SAP30,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Gold,,,,,,,,,,,,,,,,,,,,,,
+SB1(6),3x2,Q,Grav,U,Gold,n/a,SA,T2,B4,05-Jun-02,,dk,2PB,A2B,9mm,NoCodes,UJPQ5,MB3,SAP27,,,Var: PhShift
+SB1(7),3x2,W,Grav,,Gold,n/a,SA,T2d,B4,05-Jun-02,,dk,2PB,A2B,9mm,NoCodes,UJPW6,MB4,SAP28,,,"Var: FlorShades, WiderGap"
+SB1(8),6x2,W,Grav,,Gold,n/a,SA,T2d,B4,05-Jun-02,,dk,2PB,A2B,9mm,NoCodes,UJPW7,MF3,SAP29,,,"Var: FluorShades, PhMissing"
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class Large NVI Gold,,,,,,,,,,,,,,,,,,,,,,
+SB1(12),2x2,W,Grav,D,Gold,n/a,SA,T1,B4,15-Aug-06,,dk,2PB,A2B,9mm,NoCodes,dk SG No,RB1,SAP53,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Gold (Large VI),,,,,,,,,,,,,,,,,,,,,,
+SB1(13),3x2,W,Grav,D,Gold,n/a,SA,T1,B4,12-Sep-06,,dk,2PB,A2B,9mm,NoCodes,dk SG No,RC1,SAP55,,,
+SB1(14),6x2,W,Grav,D,Gold,n/a,SA,T1,B4,12-Sep-06,,dk,2PB,A2B,9mm,NoCodes,dk SG No,RE1,SAP56,,,Var: PhShift
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class Large NVI Gold Security,,,,,,,,,,,,,,,,,,,,,,
+SB1(17),2x2,W,Grav,D,Gold,n/a,SA,T1,B4,31-Mar-08,,dk,2PB,A2B,9mm,FOYAL/-,dk SG No,RB2,SAP83,,,
+SB1(17)A,2x2,W,Grav,D,Gold,n/a,SA,T1,B4,24-Feb-10,,dk,2PB,A2B,9mm,MFIL/MA10,dk SG No,RB2a,SAP106,,,
+SB1(17)B,2x2,W,Grav,D,Gold,n/a,SA,T1,B4,22-Mar-11,,dk,2PB,A2B,9mm,MFIL/MA11,dk SG No,RB2b,SAP106,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Gold Security ,,,,,,,,,,,,,,,,,,,,,,
+SB5(18),6x2,W,Grav,D,Gold,n/a,SA,T2d,B4,31-Mar-09,,dk,2PB,A2B,9mm,MSIL/-,dk SG No,MB8,SAP80,,,"Var: PhShift, MissingOverprint"
+SB5(18)A,6x2,W,Grav,D,Gold,n/a,SA,T2d,B4,26-Jan-10,,dk,2PB,A2B,9mm,MSIL/MA10,dk SG No,MB8a,SAP98,,,
+SB5(18)D,6x2,W,Grav,D,Gold,n/a,SA,T2d,B4,08-Mar-11,,dk,2PB,A2B,9mm,MSIL/M11L,dk SG No,MB8c,SAP98,,,Var:IrShift
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Gold Security,,,,,,,,,,,,,,,,,,,,,,
+SB1(16),6x2,W,Grav,D,Gold,n/a,SA,T2d,B4,31-Mar-09,,dk,2PB,A2B,9mm,MTIL/-,dk SG No,"MF5, MF5a",SAP81,,,Var: SecurityCuts
+SB1(16)D,6x2,W,Grav,D,Gold,n/a,SA,T2d,B4,26-Jan-10,,dk,2PB,A2B,9mm,MTIL/MA10,dk SG No, ,SAP99,,,Var: PhShift
+SB1(16)E,6x2,W,Grav,D,Gold,n/a,SA,T2d,B4,24-Mar-11,,dk,2PB,A2B,9mm,MTIL/M11L,dk SG No,,SAP99,,,"Var: IrShift, PhShift"
+,,,,,,,,,,,,,,,,,,,,,,
+SB1(18),6x2,W,Grav,D,Gold,n/a,SA,T2d,B4,14-Apr-12,,dk,2PB,A2B,9mm,MTIL/M12L,dk SG No,,SAP99,,,"Var: IrShift, PhShift"
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Diamond Blue,,,,,,,,,,,,,,,,,,,,,,
+SB1(20),6x2,W,Grav,D,Diamond Blue,n/a,SA,T7b,B4,06-Feb-12,,dk,2PB,A2B,4.5mm,MTND/-,dk SG No,MF6,SAP145,,,"Var: FluorShades, IRShift, PhShift"
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class Large NVI Diamond Blue,,,,,,,,,,,,,,,,,,,,,,
+SB1(21),2x2,W,Grav,D,Diamond Blue,n/a,SA,T1,B4,25-Apr-12,,dk,2PB,A2B,9mm,ILFE/-,dk SG No,RB3,SAP150,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Red,,,,,,,,,,,,,,,,,,,,,,
+SB1(22),6x2,W,Grav,D,Red,n/a,SA,T2d,B4,03-Jan-13,,dk,2PB,A2B,9mm,MTIL/M12L,,MF7,SAP170,,,
+SB1(22)A,6x2,W,Grav,D,Red,n/a,SA,T2d,B4,02-Mar-13,,dk,2PB,A2B,9mm,MTIL/M13L,,,SAP170,,,"var: PhShift, IROmitted, IRShift"
+SB1(22)B,6x2,W,Grav,D,Red,n/a,SA,T2d,B4,25-Mar-14,,dk,2PB,A2B,9mm,MTIL/M14L,,,SAP170,,,
+SB1(22)D,6x2,W,Grav,D,Red,n/a,SA,T2d,B4,Aug-15,,dk,2PB,A2B,9mm,MTIL/M15L,,RB4,SAP170,,,
+,,,,,,,,,,,,,,,,,,,,,,
+SB1(25),6x2,W,Grav,D,Red,n/a,SA,T2d,B4,13-Feb-16,,dk,2PB,A2B,9mm,MTIL/M15L,,,SAP170,,,
+SB1(25)A,6x2,W,Grav,D,Red,n/a,SA,T2d,B4,14-May-16,,dk,2PB,A2B,9mm,MTIL/M16L,,,SAP170,,,var: BackingPapers
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Deep Red,,,,,,,,,,,,,,,,,,,,,,
+SB1(26)B,6x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,28-Apr-17,,dk,2PB,A2B,9mm,MTIL/M17L,,,SAP170,,,var: PhShift
+SB1(26)C,6x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,Jun-18,,dk,2PB,A2B,9mm,MTIL/M18L,,,SAP170,,,
+SB1(26)D,6x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,15-Jul-19,,dk,2PB,A2B,9mm,MTIL/M19L,,,SAP170,,,
+SB1(26)E,6x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,08-Jul-20,,dk,2PB,A2B,9mm,MTIL/M20L,,"MF9, MF9a",SAP170,,,
+SB1(26)F,6x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,26-Mar-21,,dk,2PB,A2B,9mm,MTIL/M21L,,,DGnotListed,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Red,,,,,,,,,,,,,,,,,,,,,,
+SB5(24),3x2,W,Grav,D,Red,n/a,SA,T2d,B4,03-Jan-13,,dk,2PB,A2B,9mm,MSIL/M12L,,,SAP169,,,var: PhShift
+SB5(24)A,3x2,W,Grav,D,Red,n/a,SA,T2d,B4,10-Feb-13,,dk,2PB,A2B,9mm,MSIL/M13L,,,SAP169,,,"var: PhShift, IROmitted, SnowyPrint"
+SB5(24)B,3x2,W,Grav,D,Red,n/a,SA,T2d,B4,29-Jun-14,,dk,2PB,A2B,9mm,MSIL/M14L,,,SAP169,,,
+SB5(24)D,3x2,W,Grav,D,Red,n/a,SA,T2d,B4,19-Jun-15,,dk,2PB,A2B,9mm,MSIL/M15L,,,SAP169,,,
+,,,,,,,,,,,,,,,,,,,,,,
+SB5(30),3x2,W,Grav,D,Red,n/a,SA,T2d,B4,20-Jul-16,,dk,2PB,A2B,9mm,MSIL/M16L,,,SAP169,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Deep Red,,,,,,,,,,,,,,,,,,,,,,
+SB5(31),3x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,20-Jul-16,,dk,2PB,A2B,9mm,MSIL/M16L,,,SAP169,,,
+SB5(31)B,3x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,05-Jun-17,,dk,2PB,A2B,9mm,MSIL/M17L,,,SAP169,,,
+SB5(31)C,3x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,24-May-18,,dk,2PB,A2B,9mm,MSIL/M18L,,,SAP169,,,
+SB5(31)E,3x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,17-Aug-19,,dk,2PB,A2B,9mm,MSIL/M19L,,,SAP169,,,
+SB5(31)E,3x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,01-Oct-20,,dk,2PB,A2B,9mm,MSIL/M20L,,,SAP169,,,
+SB5(31)E,3x2,W,Grav,D,Deep Red,n/a,SA,T2d,B4,13-Jul-21,,dk,2PB,A2B,9mm,MSIL/M21L,,,SAP169,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Large Red,,,,,,,,,,,,,,,,,,,,,,
+SB1(23),2x2,W,Grav,D,Red,n/a,SA,T1,B4,03-Jan-13,,dk,2PB,A2B,9mm,MFIL/MA12,,,SAP168,,,
+SB1(23)A,2x2,W,Grav,D,Red,n/a,SA,T1,B4,12-Aug-13,,dk,2PB,A2B,9mm,MFIL/MA13,,,SAP168,,,Var: IrShirt
+SB1(23)B,2x2,W,Grav,D,Red,n/a,SA,T1,B4,31-Jul-14,,dk,2PB,A2B,9mm,MFIL/MA14,,,SAP168,,,
+SB1(23)D,2x2,W,Grav,D,Red,n/a,SA,T1,B4,20-Mar-15,,dk,2PB,A2B,9mm,MFIL/MA15,,,SAP168,,,
+SB1(24)A,2x2,W,Grav,D,Red,n/a,SA,T1,B4,14-May-16,,dk,2PB,A2B,9mm,MFIL/M16L,,,SAP168,,,
+,,,,,,,,,,,,,,,,,,,,,,
+1st Class NVI Large Deep Red,,,,,,,,,,,,,,,,,,,,,,
+SB1(27),2x2,W,Grav,D,Deep Red,n/a,SA,T1,B4,20-Oct-16,,dk,2PB,A2B,9mm,MFIL/M16L,,,SAP168,,,
+SB1(27)A,2x2,W,Grav,D,Deep Red,n/a,SA,T1,B4,23-May-17,,dk,2PB,A2B,9mm,MFIL/M17L,,,SAP168,,,
+SB1(27)B,2x2,W,Grav,D,Deep Red,n/a,SA,T1,B4,24-Apr-18,,dk,2PB,A2B,9mm,MFIL/M18L,,,SAP168,,,
+SB1(27)C,2x2,W,Grav,D,Deep Red,n/a,SA,T1,B4,02-Jul-19,,dk,2PB,A2B,9mm,MFIL/M19L,,,SAP168,,,
+SB1(27)D,2x2,W,Grav,D,Deep Red,n/a,SA,T1,B4,17-Aug-20,,dk,2PB,A2B,9mm,MFIL/M20L,,,SAP168,,,
+SB1(27)E,2x2,W,Grav,D,Deep Red,n/a,SA,T1,B4,05-Jul-21,,dk,2PB,A2B,9mm,MFIL/M21L,,,SAP168,,,

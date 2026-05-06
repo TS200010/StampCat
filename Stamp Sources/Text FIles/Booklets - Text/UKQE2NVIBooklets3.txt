@@ -1,0 +1,38 @@
+
+# Decimal NVI Barcode Booklets
+
+# Perforated top and bottom series 2x2 and 2x5 format
+
+# Colour: PO and Wiki use Flame and Gibbons uses Bright Orange Red
+  
+
+DEFAULTS
+    BACKPRINT:          NOT-RELAVENT
+    COUNTRY:            GB
+    CURRENCY:           DECIMAL
+    FONT:               MATTHEWS
+    PERFEDGES:          LEFT: TORN, RIGHT: CUT, TOP: CUT, BOTTOM: CUT
+    PORTRAIT:           PRE-EME
+    REGIONALSYMBOLTYPE: NOT-RELAVENT
+    SCREENED-VALUE:     NOT-RELAVENT
+    SECURITYCODES:      NOT-RELAVENT
+    SIZE:               SZ20x24
+    VALUE:              NVI FIRST
+    VALUE-POSITION:     MIDDLE MIDDLE
+END-OF-ENTRY
+
+# ------------- DP192
+
+BOOKLET bcb-nvi3-1  	# /DP192/ .UIPH7.
+    NAME:               "1st Class NVI 2x4 Barcode Booklet"
+    COLOUR:             Flame		# Gibbons: Bright Orange Red
+    GUM:                PVAD
+    ISSUE-DATE:         1993-04-06
+    LAYOUT:             ROWS 2 COLUMNS 2
+    PAPER:              OFPP
+    PERF:               P15x14E
+    PRINTER:            HARRISON
+    PRINTING-METHOD:    PHOTOGRAVURE
+END-OF-ENTRY
+
+END-OF-STAMPS

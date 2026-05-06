@@ -1,0 +1,146 @@
+
+# Decimal NVI Badcode Booklets
+
+# Guillotined (Imperf top and bottom) series 2x2 and 2x5 formats
+
+# Colour: PO and Wiki use Flame and Gibbons Bright Orange Red
+  
+
+DEFAULTS
+    BACKPRINT:          NOT-RELAVENT
+    COUNTRY:            GB
+    CURRENCY:           DECIMAL
+    ELLIPTICALPERFTYPE: NOT-RELAVENT
+    FONT:               MATTHEWS
+    PERFEDGES:			LEFT: TORN, RIGHT: CUT, TOP: IMPERF, BOTTOM: IMPERF 
+    PORTRAIT:           PRE-EME
+    REGIONALSYMBOLTYPE: NOT-RELAVENT
+    SCREENED-VALUE:     NOT-RELAVENT
+    SECURITYCODES:      NOT-RELAVENT
+    SIZE:               SZ20x24
+    VALUE:		      	NVI FIRST
+    VALUE-POSITION:     MIDDLE MIDDLE
+END-OF-ENTRY
+
+
+# ------------- DP155
+
+BOOKLET bcb-nvi1-1	# /DP155/ .UIPH6.
+    NAME:				"1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:				Flame		# Gibbons: Bright Orange Red
+    DOP:				UP
+    GUM:				PVAD
+    HEADTYPE:			TYPE-A
+    ISSUE-DATE:			1990-08-07
+    LAYOUT:				ROWS 2 COLUMNS 5
+    PAPER:              ACP
+    PERF:               P15x14
+    PRINTER:            HARRISON
+    PRINTING-METHOD:    PHOTOGRAVURE
+END-OF-ENTRY
+
+
+# ------------- DP159
+
+# It is not clear if the MissingCornerPin variant appears on the Low OBA panes or not
+
+BOOKLET bcb-nvi1-2	    # /DP159/ .UIPW4.
+    NAME:		        "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:		        DeepFlame	# Deegam: Deep Red Gibbons: Bright Orange Red
+    GUM:		        PVAL
+    ISSUE-DATE:		    1990-08-07
+    LAYOUT:		        ROWS 2 COLUMNS 2
+    PRINTER:            WALSALL
+    PRINTING-METHOD:    LITHOGRAPHY
+    PAPER:            	ACP
+    PERF:               P14x14
+    # VARIANTS:		    MissingCornerPin
+END-OF-ENTRY
+
+VARIANT bcb-nvi1-2 TOCREATE bcb-nvi1-2a	# /DP159A/ .UIPW4.
+    PAPER		        LOWOBA
+    # VARIANTS		    None
+END-OF-ENTRY
+
+VARIANT bcb-nvi1-2 TOCREATE bcb-nvi1-2b	# /DP159B/ .UIPW5.
+    ISSUE-DATE		    1990-10-00
+    PERF		        P13x13
+    # VARIANTS		    None
+END-OF-ENTRY
+
+VARIANT bcb-nvi1-2 TOCREATE bcb-nvi1-2c	# /DP159C/ .-.
+    PAPER		        LOWOBA
+    PERF		        P13x13
+    ISSUE-DATE		    1990-11-00
+    # VARIANTS		    None
+END-OF-ENTRY
+
+VARIANT bcb-nvi1-2 TOCREATE bcb-nvi1-2d	# /DP159D/ .UIPW11.
+    GUM:		        PVAD
+    ISSUE-DATE		    1993-03-16
+    # VARIANTS		    MissingCornerPin
+END-OF-ENTRY
+
+
+# ------------- DP160
+
+# Two panes coloured Flame one with Low OBA
+
+BOOKLET bcb-nvi1-3	# /DP160/ .UIPW7.
+    NAME:		        "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:		        Flame		# Gibbons: Bright Orange Red
+    GUM:		        PVAL
+    ISSUE-DATE:		    1990-08-07
+    LAYOUT:		        ROWS 2 COLUMNS 5
+    PAPER:              ACP
+    PERF:               P14x14
+    PRINTER:            WALSALL
+    PRINTING-METHOD:    LITHOGRAPHY
+    # VARIANTS:		    MissingCornerPin
+END-OF-ENTRY
+
+VARIANT bcb-nvi1-3 TOCREATE bcb-nvi1-3a   # /DP160A/ .UIPW7.
+    PAPER		        LOWOBA
+    # VARIANTS		    None
+END-OF-ENTRY
+
+# Two panes coloured DeepFlame one with Low OBA
+
+BOOKLET bcb-nvi1-4	# /DP160/ .UIPW7.
+    NAME:		        "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:		        DeepFlame		# Gibbons: Bright Orange Red
+    GUM:		        PVAL
+    ISSUE-DATE:		    1990-08-07
+    LAYOUT:		        ROWS 2 COLUMNS 5
+    PAPER:              ACP
+    PERF:               P14x14
+    PRINTER:            WALSALL
+    PRINTING-METHOD:    LITHOGRAPHY
+    # VARIANTS:		    MissingCornerPin
+END-OF-ENTRY
+
+VARIANT bcb-nvi1-4 TOCREATE bcb-nvi1-4a # /DP160A/ .UIPW7.
+    PAPER		        LOWOBA
+    # VARIANTS		    None
+END-OF-ENTRY
+
+# One pane DeepFlame with PVAD gum
+
+BOOKLET bcb-nvi1-5	                    # /DP160B/ .UIPW10.
+    NAME:		        "1st Class NVI 2x5 Barcode Booklet"
+    COLOUR:		        DeepFlame		# Gibbons: Bright Orange Red
+    GUM:		        PVAD
+    ISSUE-DATE		    1993-02-09
+    LAYOUT:		        ROWS 2 COLUMNS 5
+    PAPER:              ACP
+    PERF:               P14x14
+    PRINTER:            WALSALL
+    PRINTING-METHOD:    LITHOGRAPHY
+    # VARIANTS:		    MissingCornerPin
+END-OF-ENTRY
+
+END-OF-STAMPS
+
+
+
+
