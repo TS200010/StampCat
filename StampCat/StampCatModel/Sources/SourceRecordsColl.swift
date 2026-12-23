@@ -357,8 +357,10 @@ final class SourceRecordsCollection: CompilerConstructable, Equatable, EnumAcces
         var rows = data.components( separatedBy: "\r\n" )
         var currRow: Int = 0
         
-        // Removes a mystery null (or something) first character in the file
-        rows[0].removeFirst()
+        // Remove UTF-8 BOM if present
+        if rows[0].first == "\u{FEFF}" {
+            rows[0].removeFirst()
+        }
         
         // Search for and process Preprocessor Directives (Starred)
         while rows[ currRow ].first == "*" {
