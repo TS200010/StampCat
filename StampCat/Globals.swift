@@ -16,7 +16,7 @@ var gIgnoreCanUseXXX = false
 var gPrintAlertsToConsole = true
 // #endif
 
-var gViewCheck = true
+var gViewCheck = false
 
 var gRunningTests = false // Needs to be in live build for SemEntryChecks to work
 
