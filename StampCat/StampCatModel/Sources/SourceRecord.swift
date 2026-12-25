@@ -158,7 +158,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
                 if backPrint == .unset { backPrint = from.backPrint }
                 
             case .barCodeDate:
-                if barCodeDate == .unset("") { barCodeDate = from.barCodeDate }
+                if !barCodeDate.isSet() { barCodeDate = from.barCodeDate }
                 
             case .catalogueEntry:
                 if !catalogueEntry.isSet() { catalogueEntry = from.catalogueEntry }

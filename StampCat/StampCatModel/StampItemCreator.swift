@@ -325,7 +325,7 @@ struct StampItemCreator {
     fileprivate func _copyCommonFieldsFromSource(source: SourceRecord, destination: inout StampRecord ) -> Void {
         
         if source.backPrint                 != .unset       { destination.backPrint = source.backPrint }
-        if source.barCodeDate               != .unset("")   { destination.barCodeDate = source.barCodeDate }
+        if source.barCodeDate.isSet()                         { destination.barCodeDate = source.barCodeDate }
         // FIXME: Why are we overwriting the Catalog Entry
                                                               destination.catalogueEntry = source.catalogueEntry
         if source.country                   != .unset       { destination.country = source.country }

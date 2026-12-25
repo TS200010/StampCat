@@ -243,6 +243,7 @@ extension EnumAccessibleFieldID {
         .recordKey,
         .faceValue,
         .colour,
+        .barCodeDate,
         .font,
         .phInk,
         .phWidth,

@@ -44,6 +44,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
     init( ){
         self.myCompiler = nil
         semActions["SemAddBackPrint"]                   = { ()->() in self._semAddBackPrint( ) }
+        semActions["SemAddBarCodeDate"]                 = { ()->() in self._semAddBarCodeDate( ) }
         semActions["SemAddCatalogueEntry"]              = { ()->() in self._semAddCatalogueEntry( ) }
         semActions["SemAddColour"]                      = { ()->() in self._semAddColour( ) }
         semActions["SemAddCountry"]                     = { ()->() in self._semAddCountry( ) }
@@ -546,6 +547,13 @@ class StampSourceCompilerSemantics : SemAnalyser {
         myCompiler!.semStack.discardTop() // VALUETHICKNESS token
     }
     
+
+    func _semAddBarCodeDate() -> Void {
+        semanticsTrace( s:"SEM:------------------------ \(#function)" )
+        let s = myCompiler!.semStack.popAsString()
+        _itemWIP.barCodeDate.setBarCodeDateFromString( from: s )
+        myCompiler!.semStack.discardTop() // BARCODEDATE or BARCODE-DATE token
+    }
 
     func _semAddIssueDate() -> Void {
         

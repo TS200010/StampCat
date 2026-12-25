@@ -12,6 +12,7 @@ enum StampCatDate: Equatable /*, HasMask, EnumAccessible, CompactCodeable*/, Cod
     case issueDate(BaseDate)
     case withdrawalDate(BaseDate)
     case barCodeDate(BaseDate)
+    case notRelavent
 }
 
 // MARK: *** Initialiser
@@ -24,7 +25,8 @@ extension StampCatDate {
 // MARK: *** IsSet()Bool
 extension StampCatDate {
     func isSet() -> Bool {
-        return self != .unset( gUnset )
+        if case .unset = self { return false }
+        return true
     }
 }
 
@@ -39,8 +41,8 @@ extension StampCatDate {
             return StampCatDate.issueDateMask
         case .withdrawalDate(_):
             return StampCatDate.withdrawalDateMask
-        case .barCodeDate(_):
-            assert(false)
+        case .barCodeDate(_), .notRelavent:
+            assert(false) // Barcode date compact coding is not implemented.
             return 0
         }
     }}
@@ -58,6 +60,8 @@ extension StampCatDate: CustomStringConvertible{
             return v.description
         case .barCodeDate( let v ):
             return v.description
+        case .notRelavent:
+            return "Not Relavent"
         }
     }}
     
@@ -96,11 +100,9 @@ extension StampCatDate {
             y.setBits(mask: Self.withdrawalDateMask, newValue: v.compactCodedDate )
             // Set it in the correct position for
             return y
-        case .barCodeDate( let v ):
-            let y: UInt64 = 0
-            var x = v
-            assert( false )
-            return y
+        case .barCodeDate(_), .notRelavent:
+            assert(false) // Barcode date compact coding is not implemented.
+            return 0
                 
         }
     }}
@@ -137,6 +139,14 @@ extension StampCatDate {
         self = .withdrawalDate( BaseDate.createDateFromString( from ) )
     }
     mutating func setBarCodeDateFromString( from: String ) -> Void {
-        self = .barCodeDate( BaseDate.createDateFromString( from ))
+        let value = from.trimmingCharacters(in: .whitespacesAndNewlines)
+        switch value.uppercased() {
+        case "NOT-RELAVENT", "NOTRELAVENT", "NOT RELAVENT":
+            self = .notRelavent
+        case "", gUnset.uppercased():
+            self = .unset(gUnset)
+        default:
+            self = .barCodeDate(BaseDate.createDateFromString(value))
+        }
     }
 }
