@@ -11,26 +11,25 @@ import XCTest
 
 final class TestSizes: XCTestCase {
     
-    func testSizes() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+    func testSizes() throws -> Void {
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
-        func t(s:String, errorExpected:Bool){
-            do {
-                try ssDBFactory.initStampSourcesFactory()
-                try ssDB = SourceStore( recordsCollection: ssDBFactory.createSourceRecordsCollection(input: s, type: inputType.string) )
-            } catch {
-                print("\(error)")
-                if !errorExpected {
-                    XCTAssert(false)
-                }
+        func t(s: String, errorExpected: Bool) throws {
+            ssDBref = SourceStore()
+            let result = try compileStampTestDSL(s)
+            XCTAssertEqual(result.rejected, errorExpected, result.diagnosticText)
+            if errorExpected {
+                ssDB = SourceStore()
+            } else {
+                let records = try XCTUnwrap(result.records, result.diagnosticText)
+                _ = try XCTUnwrap(records.records.first, result.diagnosticText)
+                ssDB = SourceStore(recordsCollection: records)
             }
-            ssDBref = SourceStore(/*name: ""*/)
         }
         
         var ssDBrec = SourceRecord(sourceType: .bookletPane)
-        let ssDBFactory = StampSourcesFactory()
         var ssDB = SourceStore(/*name: ""*/)
         var ssDBref = SourceStore(/*name: ""*/)
         var testStr: String = ""
@@ -44,7 +43,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz20x24
         ssDBrec.recordKey  = "bref"
@@ -60,7 +59,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz20x24
         ssDBrec.recordKey  = "bref"
@@ -76,7 +75,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz24x20
         ssDBrec.recordKey  = "bref"
@@ -93,7 +92,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz29x34
         ssDBrec.recordKey  = "bref"
@@ -109,7 +108,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz29x34
         ssDBrec.recordKey  = "bref"
@@ -125,7 +124,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz29x40
         ssDBrec.recordKey  = "bref"
@@ -141,7 +140,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz29x40
         ssDBrec.recordKey  = "bref"
@@ -157,7 +156,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz24x24
         ssDBrec.recordKey  = "bref"
@@ -173,7 +172,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz24x24
         ssDBrec.recordKey  = "bref"
@@ -189,7 +188,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz29x24
         ssDBrec.recordKey  = "bref"
@@ -205,7 +204,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz29x24
         ssDBrec.recordKey  = "bref"
@@ -221,7 +220,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz38x30
         ssDBrec.recordKey  = "bref"
@@ -237,7 +236,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz38x30
         ssDBrec.recordKey  = "bref"
@@ -253,7 +252,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz30x35
         ssDBrec.recordKey  = "bref"
@@ -269,7 +268,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz30x35
         ssDBrec.recordKey  = "bref"
@@ -285,7 +284,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz59x65
         ssDBrec.recordKey  = "bref"
@@ -301,7 +300,7 @@ gRunningTests = true
     END-OF-ENTRY
     END-OF-STAMPS
     """
-        t(s: testStr, errorExpected: false)
+        try t(s: testStr, errorExpected: false)
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.size = .sz59x65
         ssDBrec.recordKey  = "bref"

@@ -11,9 +11,9 @@ import XCTest
 final class TestPrinters: XCTestCase {
 
     func testPrinters() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

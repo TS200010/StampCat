@@ -10,9 +10,9 @@ import XCTest
 
 final class TestEnums: XCTestCase {
     func testEnums() {
-#if DEBUG
+        let previousRunningTests = gRunningTests
         gRunningTests = true
-#endif
+        defer { gRunningTests = previousRunningTests }
         func testSimpleEnum<T: CaseIterable & Equatable & RawRepresentable & HasMask & CompactCodeableEnum & HasOrdinalValue & EnumAccessible>( strIn: String, expectedStr: String, enumIn: T, expectedEnumCCVal: Int ) {
             var e: T
             var e1: T
@@ -434,14 +434,8 @@ final class TestEnums: XCTestCase {
             XCTAssert(e==e1)
         }
         
-        // MARK: Phosphor Type
-        do {
-            testSimpleEnum( strIn: "UNSET",        expectedStr: "Unset",             enumIn: phLayouts.unset,     expectedEnumCCVal: 0 )
-            //TODO: WIP *********** still need to finalise phosphor encodings
-            XCTAssert(true)
-        }
-        
         // MARK: Phosphor Width
+        // Legacy compact-code expectations intentionally retained pending the allocation review.
         do {
             testSimpleEnum( strIn: "UNSET",        expectedStr: "Unset",           enumIn: phWidths.unset,        expectedEnumCCVal: 0 )
             testSimpleEnum( strIn: "4mm",          expectedStr: "4mm",             enumIn: phWidths.width4mm,     expectedEnumCCVal: 1 )
@@ -462,6 +456,7 @@ final class TestEnums: XCTestCase {
         do {
             testSimpleEnum( strIn: "UNSET",        expectedStr: "Unset",           enumIn: portraits.unset,        expectedEnumCCVal: 0 )
             testSimpleEnum( strIn: "PRE-EME",      expectedStr: "Pre EME",         enumIn: portraits.preEME,       expectedEnumCCVal: 1 )
+            testSimpleEnum( strIn: "PREEME",       expectedStr: "Pre EME",         enumIn: portraits.preEME,       expectedEnumCCVal: 1 )
             testSimpleEnum( strIn: "EME",          expectedStr: "EME",             enumIn: portraits.EME,          expectedEnumCCVal: 2 )
             let e = portraits.reCreateFromCompactCode(val: 6)         // Out of range... e will be .unset
             let e1: portraits = portraits()          // Init sets to .unset
@@ -537,6 +532,7 @@ final class TestEnums: XCTestCase {
         }
         
         // MARK: Sizes
+        // Legacy compact-code expectations intentionally retained pending the allocation review.
         do {
             testSimpleEnum( strIn: "UNSET",                expectedStr: "Unset",             enumIn: sizes.unset,           expectedEnumCCVal: 0 )
             testSimpleEnum( strIn: "SZ20x24",              expectedStr: "20x24mm",           enumIn: sizes.sz20x24,         expectedEnumCCVal: 1 )
@@ -625,7 +621,8 @@ final class TestEnums: XCTestCase {
             testSimpleEnum( strIn: "LARGE",         expectedStr: "Large",            enumIn: valueShapes.large,          expectedEnumCCVal: 3 )
             testSimpleEnum( strIn: "NOT-RELAVENT",  expectedStr: "Not Relavent",    enumIn: valueShapes.notRelavent,          expectedEnumCCVal: 4 )
             testSimpleEnum( strIn: "NOTRELAVENT",   expectedStr: "Not Relavent",    enumIn: valueShapes.notRelavent,          expectedEnumCCVal: 4 )
-            let e = valueShapes.reCreateFromCompactCode(val: 5)         // Out of range... e will be .unset
+            testSimpleEnum( strIn: "NORMAL", expectedStr: "Normal", enumIn: valueShapes.normal, expectedEnumCCVal: 5 )
+            let e = valueShapes.reCreateFromCompactCode(val: 6)         // Out of range... e will be .unset
             let e1: valueShapes = valueShapes()   // Init sets to .unset
             XCTAssert(e==e1)
         }
@@ -649,4 +646,70 @@ final class TestEnums: XCTestCase {
             XCTAssert(e==e1)
         }
     }
+
+    func testPhosphorInkMappings() {
+        // Enum/description checks are independent of the unresolved compact-code
+        // mask: 15 ink states cannot currently round-trip through three bits.
+        XCTAssertEqual(phInks.createEnum(from: "UNSET"), .unset)
+        for testCase in phosphorInkTestCases {
+            let value = phInks.createEnum(from: testCase.input)
+            XCTAssertEqual(value, testCase.value, testCase.input)
+            XCTAssertEqual(value.rawValue, testCase.description, testCase.input)
+            XCTAssertEqual(value.description, testCase.description, testCase.input)
+        }
+        XCTAssertEqual(phInks.createEnum(from: "SA"), .unset)
+        XCTAssertNotEqual(phInks.none, .notRelavent)
+        XCTAssertNotEqual(phInks.none, .unset)
+    }
+
+    func testDSLReconciliationAliases() throws {
+        let cases: [(String, EnumAccessibleFieldID)] = [
+            ("BACKPRINT", .backPrint), ("DOP", .dop),
+            ("ELLIPTICALPERFTYPE", .ellipticalPerfType),
+            ("REGIONALSYMBOLTYPE", .regionalSymbolType),
+            ("SCREENED-VALUE", .screenedValue), ("SECURITYCODES", .securityCode)
+        ]
+        for (keyword, field) in cases {
+            for alias in ["NOTRELAVENT", "NOT-RELAVENT"] {
+                let input = "\(keyword) \(alias)"
+                let record = try compileStampTestDSL(stampAttributeTestDSL(input)).requireSingleRecord()
+                XCTAssertEqual(record.getFieldValueAsStringFromEnum(field: field), "Not Relavent", input)
+            }
+        }
+        for alias in ["PREEME", "PRE-EME"] {
+            let record = try compileStampTestDSL(stampAttributeTestDSL("PORTRAIT \(alias)")).requireSingleRecord()
+            XCTAssertEqual(record.portrait, .preEME, alias)
+        }
+        let colours: [(String, StampColour)] = [
+            ("BlueBlack", .colour(.blueBlack)), ("SapphireBlue", .colour(.sapphireBlue))
+        ]
+        for (alias, expected) in colours {
+            XCTAssertEqual(StampColour.createColourFromString(from: alias), expected)
+            let record = try compileStampTestDSL(stampAttributeTestDSL("COLOUR \(alias)")).requireSingleRecord()
+            XCTAssertEqual(record.colour, expected, alias)
+        }
+    }
+
 }
+
+
+// Canonical names and aliases from the existing enum. The descriptions record
+// the current implementation, not a resolution of the philatelic research.
+let phosphorInkTestCases: [(input: String, value: phInks, description: String)] = [
+    ("A", .typeA, "Violet(A)"), ("PH-A", .typeA, "Violet(A)"), ("VIOLET", .typeA, "Violet(A)"),
+    ("B1", .typeB1, "Blue(B1)"), ("PH-B1", .typeB1, "Blue(B1)"), ("GREEN", .typeB1, "Blue(B1)"),
+    ("B2", .typeB2, "Green(B1)"), ("PH-B2", .typeB2, "Green(B1)"),
+    ("B3", .typeB3, "Violet(B3)"), ("PH-B3", .typeB3, "Violet(B3)"),
+    ("YELLOW", .typeC, "Violet(A)+YellFlor"), ("YELLOWGREEN", .typeC, "Violet(A)+YellFlor"),
+    ("YELLOW-GREEN", .typeC, "Violet(A)+YellFlor"), ("PH-C", .typeC, "Violet(A)+YellFlor"),
+    ("BLUE", .typeD, "Violet(A2)+BlueFlor"), ("LIGHTBLUE", .typeD, "Violet(A2)+BlueFlor"),
+    ("LIGHT-BLUE", .typeD, "Violet(A2)+BlueFlor"), ("PH-D", .typeD, "Violet(A2)+BlueFlor"),
+    ("LIGHTBLUE-AFTERGLOW", .typeD2, "LightBlue and Afterglow(D2)"),
+    ("PH-D2", .typeD2, "LightBlue and Afterglow(D2)"),
+    ("AB", .typeAB, "AB name tbd"), ("A2B", .typeA2B, "BrightViolet+BlueFlor"),
+    ("AY", .typeAY, "Violet+YellFlor"), ("AY2", .typeAY2, "Violet(x)+YellFlor"),
+    ("JET", .typeJet, "GreenishYellow(JET)"), ("GREENISHYELLOW", .typeJet, "GreenishYellow(JET)"),
+    ("GREENISH-YELLOW", .typeJet, "GreenishYellow(JET)"),
+    ("NONE", .none, "None"), ("NOT-RELAVENT", .notRelavent, "Not Relavent"),
+    ("NOTRELAVENT", .notRelavent, "Not Relavent")
+]

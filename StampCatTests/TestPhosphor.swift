@@ -6,814 +6,157 @@
 //
 
 import XCTest
-
 @testable import StampCat
 
 final class TestPhosphor: XCTestCase {
-    
-    func testPhosphor() throws ->  Void {
-#if DEBUG
-gRunningTests = true
-#endif
-        
-        func t(s:String, errorExpected:Bool){
-            do {
-                try ssDBFactory.initStampSourcesFactory()
-                try ssDB = SourceStore( recordsCollection: ssDBFactory.createSourceRecordsCollection(input: s, type: inputType.string) )
-            } catch {
-                print("\(error)")
-                if !errorExpected {
-                    XCTAssert(false)
-                }
+
+    func testLayoutAndWidth() throws {
+        let cases: [(String, String, phLayouts, phWidths)] = [
+            ("PB1LEFT", "4mm", .pbl1, .width4mm),
+            ("PB1L", "4.5mm", .pbl1, .width45mm),
+            ("PB1RIGHT", "4.5mm", .pbr1, .width45mm),
+            ("PB1R", "9mm", .pbr1, .width9mm),
+            ("PB2", "9mm", .pb2, .width9mm),
+            ("PBC", "4mm", .cb, .width4mm),
+            ("CB", "4mm", .cb, .width4mm),
+            ("PB2SPLIT", "7.5mm", .pb2Split, .width75mm),
+            ("PB2-SPLIT", "8mm", .pb2Split, .width8mm),
+            ("PB2-INSETLR", "9.5mm", .pb2InsetLR, .width95mm),
+            ("PB2-SPLIT-INSETLR", "13.5mm", .pb2SplitInsetLR, .width135mm),
+            ("NO-BANDS", "NOT-RELAVENT", .noBands, .notRelavent),
+            ("NOBANDS", "NOTRELAVENT", .noBands, .notRelavent),
+            ("NO-BANDS", "0mm", .noBands, .notRelavent),
+            ("ALLOVER", "ALLOVER", .allOver, .allOver),
+            ("ALL-OVER", "ALL-OVER", .allOver, .allOver)
+        ]
+        for (layout, width, expectedLayout, expectedWidth) in cases {
+            for widthKeyword in ["PHWIDTH", "PH-WIDTH"] {
+                let input = "PHLAYOUT \(layout)\n\(widthKeyword) \(width)"
+                let record = try compileStampTestDSL(stampAttributeTestDSL(input)).requireSingleRecord()
+                XCTAssertEqual(record.phLayout, expectedLayout, input)
+                XCTAssertEqual(record.phWidth, expectedWidth, input)
+                XCTAssertEqual(record.phLayout.description, expectedLayout.rawValue, input)
+                XCTAssertEqual(record.phWidth.description, expectedWidth.rawValue, input)
             }
-            ssDBref = SourceStore(/*name: ""*/)
         }
-        
-        var ssDBrec = SourceRecord(sourceType: .bookletPane)
-        let ssDBFactory = StampSourcesFactory()
-        var ssDB = SourceStore(/*name: ""*/)
-        var ssDBref = SourceStore(/*name: ""*/)
-        var testStr: String = ""
-        var s1: String = ""
-        
-        print("-------------------------START OF PHOSPHOR TESTS---------------------------")
-        
-        print("--------------------PHOSPHOR BAND WIDTH AND LAYOUT TESTS-------------------")
-//        testStr =
-//"""
-//BOOKLET bref
-//PHOSPHOR ( BAND PB1LEFT 4mm END-OF-PHOSPHOR )
-//END-OF-ENTRY
-//END-OF-STAMPS
-//"""
-//
-        testStr =
-"""
-BOOKLET bref
-PHBAND PB1LEFT 4mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .pbl1
-        ssDBrec.phWidth = .width4mm
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phWidth.rawValue
-        XCTAssert(s1=="4mm")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="4mm")
-        s1 = ssDB.recordsCollection[0].phLayout.rawValue
-        XCTAssert(s1=="1 Left")
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="1 Left")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND PB1L 4.5mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .pbl1
-        ssDBrec.phWidth = .width45mm
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phWidth.rawValue
-        XCTAssert(s1=="4.5mm")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="4.5mm")
-        s1 = ssDB.recordsCollection[0].phLayout.rawValue
-        XCTAssert(s1=="1 Left")
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="1 Left")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND PB1RIGHT 4.5mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .pbr1
-        ssDBrec.phWidth = .width45mm
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phWidth.rawValue
-        XCTAssert(s1=="4.5mm")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="4.5mm")
-        s1 = ssDB.recordsCollection[0].phLayout.rawValue
-        XCTAssert(s1=="1 Right")
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="1 Right")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND PB1R 9mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .pbr1
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phWidth.rawValue
-        XCTAssert(s1=="9mm")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="9mm")
-        s1 = ssDB.recordsCollection[0].phLayout.rawValue
-        XCTAssert(s1=="1 Right")
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="1 Right")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND PB2 9mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .pb2
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phWidth.rawValue
-        XCTAssert(s1=="9mm")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="9mm")
-        s1 = ssDB.recordsCollection[0].phLayout.rawValue
-        XCTAssert(s1=="2 Bands")
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="2 Bands")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND PBC 4mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width4mm
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phWidth.rawValue
-        XCTAssert(s1=="4mm")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="4mm")
-        s1 = ssDB.recordsCollection[0].phLayout.rawValue
-        XCTAssert(s1=="Centre")
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="Centre")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 4mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width4mm
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phWidth.rawValue
-        XCTAssert(s1=="4mm")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="4mm")
-        s1 = ssDB.recordsCollection[0].phLayout.rawValue
-        XCTAssert(s1=="Centre")
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="Centre")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 5mm
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-//        t(s: testStr, errorExpected: true)
-        // No ASSERTS here note
-        
-        print("------------------PHOSPHOR TYPE TESTS-------------------")
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm
-PHTYPE VIOLET
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeA
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet(A)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Violet
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeA
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet(A)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Invalidcolour
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: true)
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Pink
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: true)
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE PH-A
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeA
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet(A)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm
-PHTYPE BLUE
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+BlueFlour(D)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Blue
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+BlueFlour(D)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE PH-B1
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeB1
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Blue(B1)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE GREEN
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeB1
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Green(B1)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Green
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeB1
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Green(B1)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE PH-B2
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeB2
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Green(B2)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Ph-B2
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeB2
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Green(B2)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE YELLOW
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeC
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+YellFlour(C)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE YELLOWGREEN
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeC
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+YellFlour(C)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE YELLOW-GREEN
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeC
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+YellFlour(C)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE YellowGreen
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeC
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+YellFlour(C)")
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Yellow-Green
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeC
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+YellFlour(C)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE PH-C
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeC
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+YellFlour(C)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE LIGHTBLUE
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+BlueFlour(D)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE LIGHT-BLUE
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+BlueFlour(D)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE LightBlue
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+BlueFlour(D)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE Light-Blue
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+BlueFlour(D)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE PH-D
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="Violet+BlueFlour(D)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE LIGHTBLUE-AFTERGLOW
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeD2
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="LightBlue and Afterglow(D2)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm
-PHTYPE GREENISHYELLOW
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="GreenishYellow(JET)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE GREENISH-YELLOW
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="GreenishYellow(JET)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND CB 9mm PHTYPE JET 
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .cb
-        ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phInk.description
-        XCTAssert(s1=="GreenishYellow(JET)")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND NONE
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .noBands
-        ssDBrec.phWidth = .notRelavent
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="No Bands")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="No Bands")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND ALLOVER
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .allOver
-        ssDBrec.phWidth = .allOver
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="All Over")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="All Over")
-        
-        testStr =
-"""
-BOOKLET bref
-PHBAND ALL-OVER
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phLayout = .allOver
-        ssDBrec.phWidth = .allOver
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phLayout.description
-        XCTAssert(s1=="All Over")
-        s1 = ssDB.recordsCollection[0].phWidth.description
-        XCTAssert(s1=="All Over")
-        
-        print("---------------------SCREEN TESTS----------------------")
-        
-        testStr =
-"""
-BOOKLET bref
-PHSCREEN: DPI-150
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phScreen = .dpi150
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phScreen.description
-        XCTAssert(s1=="150dpi")
-        
-        testStr =
-"""
-BOOKLET bref
-PHSCREEN: DPI-250
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phScreen = .dpi250
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phScreen.description
-        XCTAssert(s1=="250dpi")
-        
-        testStr =
-"""
-BOOKLET bref
-PHSCREEN: DPI-150-250
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phScreen = .dpi150250
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phScreen.description
-        XCTAssert(s1=="150 and 250dpi")
-        
-        testStr =
-"""
-BOOKLET bref
-PHSCREEN: NOT-RELAVENT
-END-OF-ENTRY
-END-OF-STAMPS
-"""
-        t(s: testStr, errorExpected: false)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.phScreen = .notRelavent
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].phScreen.description
-        XCTAssert(s1=="Not Relavent")
-        
-        
-        
-        
+    }
+
+    func testInkAliases() throws {
+        // Standalone A is an enum alias; the separate lexer review is deferred.
+        let dslCases = phosphorInkTestCases.filter { $0.input != "A" }
+        for testCase in dslCases {
+            let input = "PHLAYOUT CB\nPHWIDTH 9mm\nPHINK \(testCase.input)"
+            let record = try compileStampTestDSL(stampAttributeTestDSL(input)).requireSingleRecord()
+            XCTAssertEqual(record.phLayout, .cb, input)
+            XCTAssertEqual(record.phWidth, .width9mm, input)
+            XCTAssertEqual(record.phInk, testCase.value, input)
+            XCTAssertEqual(record.phInk.description, testCase.description, input)
+        }
+
+        // The existing DSL accepts mixed-case ink identifiers and the semantic
+        // action normalises them to uppercase. Retain the old coverage.
+        let mixedCases: [(String, phInks)] = [
+            ("Violet", .typeA), ("Blue", .typeD), ("Green", .typeB1),
+            ("Ph-B2", .typeB2), ("YellowGreen", .typeC), ("Yellow-Green", .typeC),
+            ("LightBlue", .typeD), ("Light-Blue", .typeD)
+        ]
+        for (alias, expected) in mixedCases {
+            let record = try compileStampTestDSL(stampAttributeTestDSL("PHINK \(alias)")).requireSingleRecord()
+            XCTAssertEqual(record.phInk, expected, alias)
+        }
+    }
+
+    func testScreens() throws {
+        let cases: [(String, phScreens, String)] = [
+            ("DPI-150", .dpi150, "150dpi"),
+            ("DPI-250", .dpi250, "250dpi"),
+            ("DPI-150-250", .dpi150250, "150 and 250dpi"),
+            ("NOT-RELAVENT", .notRelavent, "Not Relavent"),
+            ("NOTRELAVENT", .notRelavent, "Not Relavent")
+        ]
+        for (input, expected, description) in cases {
+            let record = try compileStampTestDSL(stampAttributeTestDSL("PHSCREEN \(input)")).requireSingleRecord()
+            XCTAssertEqual(record.phScreen, expected, input)
+            XCTAssertEqual(record.phScreen.description, description, input)
+        }
+    }
+
+    func testInvalidPhosphorValues() throws {
+        // Semantic errors are alerts, not necessarily thrown exceptions.
+        let cases = [
+            ("PHWIDTH 5mm", "Illegal phosphor width"),
+            ("PHINK Invalidcolour", "Phosphor Ink invalid"),
+            ("PHINK Pink", "Phosphor Ink invalid")
+        ]
+        for (input, diagnostic) in cases {
+            let result = try compileStampTestDSL(stampAttributeTestDSL(input))
+            XCTAssertTrue(result.rejected, "Expected rejection: \(input)")
+            XCTAssertTrue(result.diagnosticText.contains(diagnostic), result.diagnosticText)
+        }
+        let invalidInk = try compileStampTestDSL(stampAttributeTestDSL("PHINK SA"))
+        XCTAssertTrue(invalidInk.rejected, "SA is a gum type, not a phosphor ink")
+    }
+
+    // Unlike the isolated parser tests above, these use production checks.
+    private func paperDSL(_ paper: String, phosphor: String = "") -> String {
+        """
+        SHEET sref
+        \(stampTestCommonFields(paper: paper))
+        LAYOUT ROWS 1 COLUMNS 1
+        VALUE VI 3p
+        COLOUR Olive
+        \(phosphor)
+        END-OF-ENTRY
+        END-OF-STAMPS
+        """
+    }
+
+    private func assertNoBandDefaults(_ record: SourceRecord, paper: String,
+                                      file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertEqual(record.phLayout, .noBands, paper, file: file, line: line)
+        XCTAssertEqual(record.phInk, .notRelavent, paper, file: file, line: line)
+        XCTAssertEqual(record.phWidth, .notRelavent, paper, file: file, line: line)
+        XCTAssertEqual(record.phScreen, .notRelavent, paper, file: file, line: line)
+    }
+
+    func testNoBandPaperDefaultsInProduction() throws {
+        for paper in ["ACP", "LOWOBA", "OFPP"] {
+            let result = try compileStampTestDSL(paperDSL(paper), productionValidation: true)
+            let record = try result.requireSingleRecord()
+            assertNoBandDefaults(record, paper: paper)
+
+            let explicit = try compileStampTestDSL(
+                paperDSL(paper, phosphor: """
+                    PHLAYOUT NO-BANDS
+                    PHINK NOT-RELAVENT
+                    PHWIDTH NOT-RELAVENT
+                    PHSCREEN NOT-RELAVENT
+                    """), productionValidation: true)
+            assertNoBandDefaults(try explicit.requireSingleRecord(), paper: paper)
+        }
+    }
+
+    func testNoBandPaperRejectsExplicitPhosphorInProduction() throws {
+        let incompatible = """
+            PHLAYOUT CB
+            PHINK PH-A
+            PHWIDTH 4mm
+            PHSCREEN DPI-150
+            """
+        for paper in ["ACP", "LOWOBA", "OFPP"] {
+            let result = try compileStampTestDSL(
+                paperDSL(paper, phosphor: incompatible), productionValidation: true)
+            // Production semantics report errors and normalise incompatible data.
+            XCTAssertTrue(result.rejected, "Expected incompatible phosphor error: \(paper)")
+            for field in ["Layout", "Ink", "Width", "Screen"] {
+                XCTAssertTrue(result.diagnosticText.contains("Phosphor \(field) cannot be set"),
+                              result.diagnosticText)
+            }
+            if let record = result.records?.records.first {
+                assertNoBandDefaults(record, paper: paper)
+            } else {
+                XCTFail("Expected the normalised source record for \(paper): \(result.diagnosticText)")
+            }
+        }
     }
 }

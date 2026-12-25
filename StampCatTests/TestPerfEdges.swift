@@ -12,9 +12,9 @@ import XCTest
 final class TestPerfEdges: XCTestCase {
 
     func testFonts() -> Void {
-#if DEBUG
+        let previousRunningTests = gRunningTests
         gRunningTests = true
-#endif
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

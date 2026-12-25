@@ -11,9 +11,9 @@ final class EnumAccessibleToAndFrom: XCTestCase {
 
     func testEnumAccessibleToAndFrom() throws {
 
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

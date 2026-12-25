@@ -10,9 +10,9 @@ import XCTest
 final class TestPortraits: XCTestCase {
 
     func testPortraits() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

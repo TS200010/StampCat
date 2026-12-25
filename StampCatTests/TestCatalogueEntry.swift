@@ -12,9 +12,9 @@ final class TestCatalogueEntry: XCTestCase {
 
     func testCAtalogueEntry() throws {
 
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

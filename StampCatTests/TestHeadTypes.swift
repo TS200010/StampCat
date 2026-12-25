@@ -10,9 +10,9 @@ import XCTest
 final class TestHeadTypes: XCTestCase {
 
     func testHeadTypes() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

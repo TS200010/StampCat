@@ -12,9 +12,9 @@ import XCTest
 final class TestGums: XCTestCase {
 
     func testGums() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

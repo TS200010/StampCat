@@ -6,306 +6,82 @@
 //
 
 import XCTest
+@testable import StampCat
 
 final class TestSourceLayouts: XCTestCase {
 
-    func testSourceLayouts() throws -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
-        
-        // FIXME: Need to rewrite for SubSource implementation
-/*
-        func t(s:String){
-            do {
-                try ssDBFactory.initStampSourcesFactory()
-                try ssDB = SourceStore( recordsCollection: ssDBFactory.createSourceRecordsCollection(input: s, type: inputType.string) )
-            } catch {
-                print("\(error)")
-                XCTAssert(false)
+    func testSubSourceStoreCoordinates() throws {
+        for (rows, columns) in [(1, 1), (2, 1), (3, 3)] {
+            var layout = SubSourceStore()
+            layout.createSourceLayout(rows: rows, columns: columns)
+            XCTAssertEqual(layout.rows, rows)
+            XCTAssertEqual(layout.columns, columns)
+            XCTAssertEqual(layout.isOneByOne(), rows == 1 && columns == 1)
+
+            for row in 1...rows {
+                for column in 1...columns {
+                    var record = SourceRecord()
+                    record.recordKey = "r\(row)c\(column)"
+                    record.faceValue = FaceValue.constructFaceValue(
+                        from: "\(row * 10 + column)p", currency: .decimal, denomination: .vi)
+                    record.colour = .colour(.olive)
+                    XCTAssertNil(layout.getSubSource(row: row - 1, column: column - 1))
+                    // Insertion takes one-based coordinates; retrieval takes zero-based ones.
+                    try layout.addSubSource(subSource: record, row: row, column: column)
+                    let stored = try XCTUnwrap(layout.getSubSource(row: row - 1, column: column - 1))
+                    XCTAssertEqual(stored.recordKey, record.recordKey)
+                    XCTAssertEqual(stored.faceValue, record.faceValue)
+                    XCTAssertEqual(stored.colour, record.colour)
+                }
             }
-            ssDBref = SourceStore(/*name: ""*/)
+            XCTAssertEqual(layout.getSubSourceRecords().count, rows * columns)
         }
-        
-        var ssDBrec = SourceRecord(sourceType: .bookletPane)
-        let ssDBFactory = StampSourcesFactory()
-        var ssDB = SourceStore(/*name: ""*/)
-        var ssDBref = SourceStore(/*name: ""*/)
-        var testStr: String = ""
-        
-        print("-------------------------START OF SOURCE LAYOUTS TESTS---------------------------")
-        
-        
-        testStr =
-    """
-    BOOKLET bref
-        CURRENCY DECIMAL
-        LAYOUT ROWS 1 COLUMNS 1
-            STAMP ROW 1 COLUMN 1 VI 3p Sepia
-    END-OF-ENTRY
-    END-OF-STAMPS
-    """
-        t(s: testStr)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.recordKey  = "bref"
-        ssDBrec.denomination = .vi
-        ssDBrec.currency = .decimal
-        var sl = SourceLayout( )
-        sl.createSourceLayout(rows: 1, columns: 1)
-        var v = "3p"
-        var fv = FaceValue()
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-    //        do { try fv = FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) ) } catch { XCTAssert(false) }
-        var ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .sepia )
-        do { try sl.addStamp( stamp: ss, row: 1, column: 1) } catch { XCTAssert(false) }
-        ssDBrec.subSources = sl
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        
-        testStr =
-    """
-    BOOKLET bref
-        CURRENCY DECIMAL
-        LAYOUT ROWS 2 COLUMNS 1
-            STAMP ROW 1 COLUMN 1 VI 3p Sepia
-            STAMP ROW 2 COLUMN 1 VI 5p Olive
-    END-OF-ENTRY
-    END-OF-STAMPS
-    """
-        t(s: testStr)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.recordKey  = "bref"
-        ssDBrec.denomination = .vi
-        ssDBrec.currency = .decimal
-        sl = SourceLayout( )
-        sl.createSourceLayout(rows: 2, columns: 1)
-//        sl.rows = 2
-//        sl.columns = 1
+    }
 
-        v = "3p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .sepia  )
-        try sl.addStamp( stamp: ss, row: 1, column: 1)
-        
-        v = "5p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive )
-        try sl.addStamp( stamp: ss, row: 2, column: 1)
-        
-        ssDBrec.sourceLayout = sl
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        
-        testStr =
-    """
-    BOOKLET bref
-        CURRENCY DECIMAL
-        LAYOUT ROWS 1 COLUMNS 2
+    func testIdenticalSubSources() throws {
+        var layout = SubSourceStore()
+        layout.createSourceLayout(rows: 2, columns: 2)
+        var record = SourceRecord()
+        record.faceValue = FaceValue.constructFaceValue(from: "3p", currency: .decimal, denomination: .vi)
+        record.colour = .colour(.olive)
+        try layout.addIdenticalSubSources(subSource: record)
+        XCTAssertEqual(layout.getSubSourceRecords().count, 4)
+        for stamp in layout.getSubSourceRecords() {
+            XCTAssertEqual(stamp.faceValue, record.faceValue)
+            XCTAssertEqual(stamp.colour, record.colour)
+        }
+    }
+
+    func testDSLSubSourceFields() throws {
+        let input = stampTestMultiValuePane(columns: 2, stamps: """
             STAMP ROW 1 COLUMN 1 VI 3p Olive
+            PHLAYOUT CB
+            PH-WIDTH 4mm
+            PHINK PH-A
+            VARNISH ALL-OVER
+            PORTRAIT PREEME
+            VALUESHAPE NORMAL
+            END
             STAMP ROW 1 COLUMN 2 VI 5p Sepia
-    END-OF-ENTRY
-    END-OF-STAMPS
-    """
-        t(s: testStr)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.recordKey  = "bref"
-        ssDBrec.denomination = .vi
-        ssDBrec.currency = .decimal
-        sl = SourceLayout( )
-        sl.createSourceLayout(rows: 1, columns: 2)
-//        sl.rows = 1
-//        sl.columns = 2
-        
-        v = "3p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 1, column: 1)
-        
-        v = "5p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .sepia  )
-        try sl.addStamp( stamp: ss, row: 1, column: 2)
-        
-        ssDBrec.sourceLayout = sl
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        
-        testStr =
-    """
-    BOOKLET bref
-        CURRENCY DECIMAL
-        LAYOUT ROWS 2 COLUMNS 2
-            STAMP ROW 1 COLUMN 1 VI 11p Olive
-            STAMP ROW 1 COLUMN 2 VI 12p Olive
-            STAMP ROW 2 COLUMN 1 VI 21p Olive
-            STAMP ROW 2 COLUMN 2 VI 22p Olive
-    END-OF-ENTRY
-    END-OF-STAMPS
-    """
-        t(s: testStr)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.recordKey  = "bref"
-        ssDBrec.denomination = .vi
-        ssDBrec.currency = .decimal
-        sl = SourceLayout( )
-        sl.createSourceLayout(rows: 2, columns: 2)
-//        sl.rows = 2
-//        sl.columns = 2
-
-        v = "11p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 1, column: 1)
-        
-        v = "12p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 1, column: 2)
-        
-        v = "21p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 2, column: 1)
-        
-        v = "22p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 2, column: 2)
-        
-        ssDBrec.sourceLayout = sl
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        
-        testStr =
-    """
-    BOOKLET bref
-        CURRENCY DECIMAL
-        LAYOUT ROWS 3 COLUMNS 3
-            STAMP ROW 1 COLUMN 1 VI 11p Olive
-            STAMP ROW 1 COLUMN 2 VI 12p Olive
-            STAMP ROW 1 COLUMN 3 VI 13p Olive
-            STAMP ROW 2 COLUMN 1 VI 21p Olive
-            STAMP ROW 2 COLUMN 2 VI 22p Olive
-            STAMP ROW 2 COLUMN 3 VI 23p Olive
-            STAMP ROW 3 COLUMN 1 VI 31p Olive
-            STAMP ROW 3 COLUMN 2 VI 32p Olive
-            STAMP ROW 3 COLUMN 3 VI 33p Olive
-    END-OF-ENTRY
-    END-OF-STAMPS
-    """
-        t(s: testStr)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.recordKey  = "bref"
-        ssDBrec.denomination = .vi
-        ssDBrec.currency = .decimal
-        sl = SourceLayout( )
-        sl.createSourceLayout(rows: 3, columns: 3)
-//        sl.rows = 3
-//        sl.columns = 3
-
-        v = "11p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 1, column: 1)
-        
-        v = "12p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 1, column: 2)
-        
-        v = "13p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 1, column: 3)
-        
-        
-        v = "21p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 2, column: 1)
-        
-        v = "22p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 2, column: 2)
-        
-        v = "23p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 2, column: 3)
-        
-        v = "31p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 3, column: 1)
-        
-        v = "32p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 3, column: 2)
-        
-        v = "33p"
-        fv = FaceValue.viValue( CurrencyVal.decimal( decimalValue(s: v) ) )
-//        fv = try FaceValue(value: .viValue( .decimal( decimalValue(s: v) ) ) )
-        ss = SourceStamp( )
-        ss.value = fv
-        ss.colour = .colour( .olive  )
-        try sl.addStamp( stamp: ss, row: 3, column: 3)
-        
-        ssDBrec.sourceLayout = sl
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        
- */
+            END
+            """)
+        // Isolated grammar exercise, not a claim that ACP accepts banded phosphor.
+        let record = try compileStampTestDSL(input).requireSingleRecord()
+        XCTAssertEqual(record.sourceType, .multiValueBookletPane)
+        XCTAssertEqual(record.subSources.rows, 1)
+        XCTAssertEqual(record.subSources.columns, 2)
+        let first = try XCTUnwrap(record.subSources.getSubSource(row: 0, column: 0))
+        let second = try XCTUnwrap(record.subSources.getSubSource(row: 0, column: 1))
+        XCTAssertEqual(first.faceValue, FaceValue.constructFaceValue(from: "3p", currency: .decimal, denomination: .vi))
+        XCTAssertEqual(first.colour, .colour(.olive))
+        XCTAssertEqual(first.phLayout, .cb)
+        XCTAssertEqual(first.phWidth, .width4mm)
+        XCTAssertEqual(first.phInk, .typeA)
+        XCTAssertEqual(first.varnish, .allOver)
+        XCTAssertEqual(first.portrait, .preEME)
+        XCTAssertEqual(first.valueShape, .normal)
+        XCTAssertEqual(second.faceValue, FaceValue.constructFaceValue(from: "5p", currency: .decimal, denomination: .vi))
+        XCTAssertEqual(second.colour, .colour(.sepia))
+        XCTAssertEqual(second.phWidth, .unset)
     }
 }

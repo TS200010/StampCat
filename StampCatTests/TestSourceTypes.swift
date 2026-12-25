@@ -12,9 +12,9 @@ import XCTest
 final class TestSourceTypes: XCTestCase {
 
     func testSourceTypes() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func compile(s:String)->Bool{
             do {

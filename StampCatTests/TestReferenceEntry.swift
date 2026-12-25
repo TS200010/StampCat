@@ -10,9 +10,9 @@ import XCTest
 final class TestReferenceEntry: XCTestCase {
 
     func testReferenceEntry() throws {
-#if DEBUG
+        let previousRunningTests = gRunningTests
         gRunningTests = true
-#endif
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

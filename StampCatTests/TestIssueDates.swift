@@ -12,9 +12,9 @@ import XCTest
 final class TestDates: XCTestCase {
 
     func testDates() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

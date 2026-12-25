@@ -10,9 +10,9 @@ import XCTest
 final class TestScreenedValues: XCTestCase {
 
     func testScreenedValues() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

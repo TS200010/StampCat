@@ -10,9 +10,9 @@ import XCTest
 final class TestRegionalSymbolTypes: XCTestCase {
 
     func testRegionalSymbolTypes() -> Void {
-#if DEBUG
-gRunningTests = true
-#endif
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {

@@ -10,9 +10,9 @@ import XCTest
 final class TestValueShape: XCTestCase {
 
     func testValueShape() throws {
-#if DEBUG
+        let previousRunningTests = gRunningTests
         gRunningTests = true
-#endif
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {
@@ -115,4 +115,13 @@ END-OF-STAMPS
         XCTAssert(s1=="Not Relavent")
         
     }
+
+    func testNormalValueShape() throws {
+        for keyword in ["VALUESHAPE", "VALUE-SHAPE"] {
+            let record = try compileStampTestDSL(stampAttributeTestDSL("\(keyword) NORMAL")).requireSingleRecord()
+            XCTAssertEqual(record.valueShape, .normal, keyword)
+            XCTAssertEqual(record.valueShape.description, "Normal", keyword)
+        }
+    }
+
 }

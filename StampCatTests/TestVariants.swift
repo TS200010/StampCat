@@ -10,6 +10,9 @@ import XCTest
 final class TestVariants: XCTestCase {
 
     func testVariants() -> Void {
+        let previousRunningTests = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previousRunningTests }
         
         func t(s:String){
             do {
