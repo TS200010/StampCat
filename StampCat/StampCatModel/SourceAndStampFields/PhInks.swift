@@ -71,6 +71,7 @@ enum phInks: String, EnumAccessible {
     case typeD2         = "LightBlue and Afterglow(D2)" // Where did this come from!
     case typeJet        = "GreenishYellow(JET)" // Used in 1973 on a number of stamps
     case notRelavent    = "Not Relavent"
+    case none           = "None"
 }
 
 extension phInks { init(){ self = .unset } }
@@ -128,6 +129,7 @@ extension phInks {
         case "GREENISH-YELLOW":     return .typeJet
         case "JET":                 return .typeJet
                 
+        case "NONE":                return .none
         case "NOT-RELAVENT":        return .notRelavent
         case "NOTRELAVENT":         return .notRelavent
             

@@ -16,6 +16,8 @@ enum valueShapes: String, EnumAccessible {
     case thin        = "Thin"
     case large       = "Large"
     case notRelavent = "Not Relavent"
+    // Append to preserve the existing compact-code ordinal values.
+    case normal      = "Normal"
 }
 
 extension valueShapes { init(){ self = .unset } }
@@ -33,6 +35,7 @@ extension valueShapes {
 extension valueShapes {
     static func createEnum( from: String ) -> valueShapes {
         switch from {
+        case "NORMAL":        return .normal
         case "THICK":         return .thick
         case "THIN":          return .thin
         case "LARGE":         return .large

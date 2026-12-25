@@ -31,7 +31,7 @@ extension portraits {
 extension portraits {
     static func createEnum( from: String ) -> portraits {
         switch from {
-        case "PRE-EME": return .preEME
+        case "PRE-EME", "PREEME": return .preEME
         case "EME":     return .EME
         default:        return .unset
         }

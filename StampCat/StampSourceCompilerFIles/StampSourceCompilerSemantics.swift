@@ -62,7 +62,6 @@ class StampSourceCompilerSemantics : SemAnalyser {
         semActions["SemAddPhosphorLayout"]              = { ()->() in self._semAddPhosphorLayout( ) }
         semActions["SemAddPhosphorScreen"]              = { ()->() in self._semAddPhosphorScreen( ) }
         semActions["SemAddPhosphorInk"]                 = { ()->() in self._semAddPhosphorInk( ) }
-        semActions["SemAddPhosphorVarnish"]             = { ()->() in self._semAddPhosphorVarnish( ) }
         semActions["SemAddPhosphorWidth"]               = { ()->() in self._semAddPhosphorWidth( ) }
         semActions["SemAddPortrait"]                    = { ()->() in self._semAddPortrait( ) }
         semActions["SemAddPrinter"]                     = { ()->() in self._semAddPrinter( ) }
@@ -294,10 +293,10 @@ class StampSourceCompilerSemantics : SemAnalyser {
             
             // Phosphor for ACP Stamps (Check not set and default to NotRelavent)
             if _itemWIP.paper == paper {
-                _check(testAttempted: (  !_itemWIP.phLayout.isSet() )  , message: "Phosphor Layout cannot be set for \(paper.description) Paper stamps (\(_itemWIP.phLayout)).")
-                _check(testAttempted: (  !_itemWIP.phInk.isSet() )  , message: "Phosphor Ink cannot be set for \(paper.description) Paper stamps.")
-                _check(testAttempted: (  !_itemWIP.phWidth.isSet() ) , message: "Phosphor Width cannot be set for \(paper.description) Paper stamps.")
-                _check(testAttempted: (  !_itemWIP.phScreen.isSet() ) , message: "Phosphor Screen cannot be set for \(paper.description) Paper stamps.")
+                _check(testAttempted: (  _itemWIP.phLayout.isSet() && _itemWIP.phLayout != .noBands )  , message: "Phosphor Layout cannot be set for \(paper.description) Paper stamps (\(_itemWIP.phLayout)).")
+                _check(testAttempted: (  _itemWIP.phInk.isSet() && _itemWIP.phInk != .notRelavent )  , message: "Phosphor Ink cannot be set for \(paper.description) Paper stamps.")
+                _check(testAttempted: (  _itemWIP.phWidth.isSet() && _itemWIP.phWidth != .notRelavent ) , message: "Phosphor Width cannot be set for \(paper.description) Paper stamps.")
+                _check(testAttempted: (  _itemWIP.phScreen.isSet() && _itemWIP.phScreen != .notRelavent ) , message: "Phosphor Screen cannot be set for \(paper.description) Paper stamps.")
                 
                 // Default all phosphor fields to NotRelavent 
                 _itemWIP.phLayout = .noBands
@@ -665,17 +664,11 @@ class StampSourceCompilerSemantics : SemAnalyser {
             // THIS DOES NOT WORK AS STATED ABOVE - has to be all caps
         let s = myCompiler!.semStack.popAsString()
         _itemWIP.phInk = phInks.createEnum( from: s.uppercased())
-        _check(testAttempted: ( !_itemWIP.phInk.isSet() ), message: "Phosphor Ink invalid.")
+        _check(testAttempted: ( !_itemWIP.phInk.isSet() ), message: "Phosphor Ink invalid or unresolved: \(s).")
         myCompiler!.semStack.discardTop() // PHTYPE token
     }
     
     
-    func _semAddPhosphorVarnish() -> Void {
-        semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        let s = myCompiler!.semStack.popAsString()
-        _itemWIP.varnish = varnishes.createEnum( from: s.uppercased())
-        myCompiler!.semStack.discardTop() // VARNISH token
-    }
     
     func _semAddPhosphorWidth() -> Void {
         

@@ -208,7 +208,8 @@ extension colourNames {
         case "PeatBrown":               return .peatBrown
         case "Purple":                  return .purple
         case "RaspberryRed":            return .raspberryRed
-        case "SapphireBlue":            return .blueBlack
+        case "BlueBlack":               return .blueBlack
+        case "SapphireBlue":            return .sapphireBlue
         case "Sepia":                   return .sepia
         case "Turquoise":               return .turquoise
         case "LakeBrown":               return .lakeBrown
