@@ -143,7 +143,7 @@ struct StampItemCreator {
         
         for i in 0...stampRecordsWIP.count-1 {
             if stampRecordsWIP[i] == stamp {
-                stampRecordsWIP[i].sourcePaneList.add( element: sourceID )
+                stampRecordsWIP[i].sourceList.add( element: sourceID )
                 return
             }
         }
@@ -172,7 +172,7 @@ struct StampItemCreator {
         for i in 0...nRows-1 {
             for j in 0...nCols-1 {
                 _copyCommonFieldsFromSource( source: source, destination: &destination[i][j] )
-                destination[i][j].sourcePaneList.add(element: source.recordKey)
+                destination[i][j].sourceList.add(element: source.recordKey)
             }
         }
     }

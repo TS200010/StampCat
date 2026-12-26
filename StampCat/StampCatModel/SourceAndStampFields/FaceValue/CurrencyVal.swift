@@ -42,42 +42,40 @@ extension CurrencyVal {
 
 // MARK: --- CompactCodable Conformance
 extension CurrencyVal {
-    var getOrdinalValue: UInt64 { get {
-        var ccvWIP: UInt64 = 0
+    var getOrdinalValue: UInt64 { compactMoneyCode ?? 0 }
+
+    var compactMoneyCode: UInt64? {
+        let width = FaceValue.mask.nonzeroBitCount
+        let maximum = (1 << width) - 1
+        let currency: currencies
+        let pounds, remainder, scale: Int
+        let half: Bool
         switch self {
-        case .lsd( let v ):
-            // FIXME: Start of Hack - caused by multiple sources of the truth
-            let d = denominations.vi
-            ccvWIP.setBits( mask: denominations.mask, newValue: d.getOrdinalValue )
-            let c = currencies.lsd
-            ccvWIP.setBits( mask: currencies.mask, newValue: c.getOrdinalValue )
-            // End of Hack
-            ccvWIP.setBits( mask: halfPenny.mask, newValue: v.halfPenny.UInt64Value )
-            let pence: UInt64 = UInt64( v.pounds*240 + v.shillings*12 + v.pence )
-            ccvWIP.setBits( mask: FaceValue.mask, newValue: pence )
-            
-        case .decimal( let v ):
-            // FIXME: Start of Hack - caused by multiple sources of the truth
-            let d = denominations.vi
-            ccvWIP.setBits( mask: denominations.mask, newValue: d.getOrdinalValue )
-            let c = currencies.decimal
-            ccvWIP.setBits( mask: currencies.mask, newValue: c.getOrdinalValue )
-            // End of Hack
-            ccvWIP.setBits( mask: halfPenny.mask, newValue: v.halfPenny.UInt64Value )
-            let pence: UInt64 = UInt64( v.pounds*100 + v.pence )
-            ccvWIP.setBits( mask: FaceValue.mask, newValue: pence )
-            
-        case .multiValue(_):
-            ccvWIP = 0
-            
-        case .unset(_):
-            let s1 = "Attempted to get the CompactCode of an Unset Value."
-            StampCatApp.gGlobalAlert.publish( alert: s1, type: .error)
+        case .lsd(let v):
+            guard (0...maximum).contains(v.pence),
+                  (0...((maximum - v.pence) / 12)).contains(v.shillings) else { return nil }
+            currency = .lsd
+            (pounds, remainder, scale, half) = (v.pounds, v.shillings * 12 + v.pence, 240, v.halfPenny)
+        case .decimal(let v):
+            guard (0...maximum).contains(v.pence) else { return nil }
+            currency = .decimal
+            (pounds, remainder, scale, half) = (v.pounds, v.pence, 100, v.halfPenny)
+        case .multiValue, .unset:
+            return 0
         }
-        return ccvWIP
-    }}
+
+        // Check before multiplying, even for a programmatically constructed Int.max amount.
+        guard pounds >= 0, pounds <= (maximum - remainder) / scale else { return nil }
+        let pence = UInt64(pounds * scale + remainder)
+        var word: UInt64 = 0
+        word.setBits(mask: denominations.mask, newValue: denominations.vi.getOrdinalValue)
+        word.setBits(mask: currencies.mask, newValue: currency.getOrdinalValue)
+        word.setBits(mask: halfPenny.mask, newValue: half.UInt64Value)
+        word.setBits(mask: FaceValue.mask, newValue: pence)
+        return word
+    }
 }
-    
+
 // MARK: --- CustomStringconvertible Conformance and Helper
 extension CurrencyVal {
     var description: String { get {

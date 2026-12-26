@@ -56,7 +56,7 @@ enum EnumAccessibleFieldID: String, CaseIterable, Identifiable, CustomStringConv
     case sourceFileName             = "Source Filename"
     case sourceName                 = "Source Name"
     case sourceType                 = "Source Type"
-    case sourcesList                = "Sources List"
+    case sourceList                 = "Sources List"
     case sourceLayout               = "Source Layout"
     case stampsCreated              = "Stamps Created"
     case valuePositionHorizontal    = "Value Pos Horiz"

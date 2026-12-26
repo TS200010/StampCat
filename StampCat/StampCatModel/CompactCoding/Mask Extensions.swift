@@ -24,10 +24,10 @@ extension StampColour              { static let mask: UInt64 = 0b0000_0000_0011_
 extension scDay                    { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0001_1111 }
 extension scMonth                  { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0001_1110_0000 }
 extension scYear                   { static let mask: UInt64 = 0b0000_0000_0000_0000_1111_1111_1110_0000_0000 }
-// Issue and Withdrawal Dates
-extension StampCatDate{ static let issueDateMask:     UInt64 = 0b0000_0000_0000_0000_0000_1111_1111_1111_1111_1111 }
-extension StampCatDate{ static let withdrawalDateMask:UInt64 = 0b1111_1111_1111_1111_1111_0000_0000_0000_0000_0000 }
-// TODO: Add BarCodeDate
+// Three independent 20-bit fields in the dates word.
+extension StampCatDate             { static let issueDateMask:      UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_1111_1111_1111_1111_1111 }
+extension StampCatDate             { static let withdrawalDateMask: UInt64 = 0b0000_0000_0000_0000_0000_1111_1111_1111_1111_1111_0000_0000_0000_0000_0000 }
+extension StampCatDate             { static let barCodeDateMask:    UInt64 = 0b1111_1111_1111_1111_1111_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000 }
 
 
 // MARK: --- Features Group 1
@@ -58,12 +58,12 @@ extension perfRight                { static let mask: UInt64 = 0b0000_0000_0000_
 extension perfTop                  { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0011_0000 }
 extension perfBottom               { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_1100_0000 }
 //extension perforator               { static let mask: UInt64 = 0b0000_0000_0000_0000_0011_0000_0000_0000_0000 }
-extension phScreens                { static let mask: UInt64 = 0b0000_0000_0000_0001_1100_0000_0000_0000_0000 }
-extension regionalSymbolTypes      { static let mask: UInt64 = 0b0000_0000_0000_0110_0000_0000_0000_0000_0000 }
-extension screenedValues           { static let mask: UInt64 = 0b0000_0000_0001_1000_0000_0000_0000_0000_0000 }
-extension valuePositionsHorizontal { static let mask: UInt64 = 0b0000_0000_0110_0000_0000_0000_0000_0000_0000 }
-extension valuePositionsVertical   { static let mask: UInt64 = 0b0000_0001_1000_0000_0000_0000_0000_0000_0000 }
-extension valueShapes              { static let mask: UInt64 = 0b0000_1110_0000_0000_0000_0000_0000_0000_0000 }
+extension phScreens                { static let mask: UInt64 = 0b0000_0000_0000_0000_1110_0000_0000_0000_0000 }
+extension regionalSymbolTypes      { static let mask: UInt64 = 0b0000_0000_0000_0011_0000_0000_0000_0000_0000 }
+extension screenedValues           { static let mask: UInt64 = 0b0000_0000_0000_1100_0000_0000_0000_0000_0000 }
+extension valuePositionsHorizontal { static let mask: UInt64 = 0b0000_0000_0011_0000_0000_0000_0000_0000_0000 }
+extension valuePositionsVertical   { static let mask: UInt64 = 0b0000_0000_1100_0000_0000_0000_0000_0000_0000 }
+extension valueShapes              { static let mask: UInt64 = 0b0000_0111_0000_0000_0000_0000_0000_0000_0000 }
 
 
 // MARK: --- To Categorise

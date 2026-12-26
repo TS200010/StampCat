@@ -258,7 +258,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
             case .sourceType:
                 if !sourceType.isSet() { sourceType = from.sourceType }
                 
-            case .sourcesList:
+            case .sourceList:
                 // Not implemented for SourceRecord
                 break
                 
@@ -460,7 +460,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
         case .sourceType:
             sourceType = sourceTypes.createEnum( from: value )
             
-        case .sourcesList:
+        case .sourceList:
             // Not implemented for SourceRecord
             break
             
@@ -574,7 +574,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
             
         case .sourceLayout:             return subSources.description
             
-        case .sourcesList:               return EnumAccessibleFieldID.fieldNotUsed
+        case .sourceList:               return EnumAccessibleFieldID.fieldNotUsed
             
         case .sourceType:               return sourceType.description
             

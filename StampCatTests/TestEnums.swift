@@ -67,36 +67,20 @@ final class TestEnums: XCTestCase {
             XCTAssert(fvOut==fv)
         }
         
-        func testIssueDate( dayIn: UInt, monthIn: UInt, yearIn: UInt, expectedStr: String, expectedEnumCCVal: Int ) {
-            let idIn = BaseDate.createDateFromUInts(day: dayIn, month: monthIn, year: yearIn)
-            let id = StampCatDate.issueDate( idIn )
-            let s = id.description
-            XCTAssert(s==expectedStr)
-            let ccVal = id.compactCodedValue
-            XCTAssert( ccVal==expectedEnumCCVal )
-            let dayOut = ccVal.getBits(mask: scDay.mask)
-            let monthOut = ccVal.getBits(mask: scMonth.mask)
-            let yearOut = ccVal.getBits(mask: scYear.mask)
-            let idOut = BaseDate.createDateFromUInts(day: UInt(dayOut), month: UInt(monthOut), year: UInt(yearOut))
-            XCTAssert(idIn==idOut)
+        func testDate(_ date: StampCatDate, mask: UInt64, decode: (UInt64) -> StampCatDate,
+                      expectedStr: String, expectedEnumCCVal: UInt64) {
+            XCTAssertEqual(date.description, expectedStr)
+            XCTAssertEqual(date.compactCodedValue, expectedEnumCCVal)
+            for initial in [UInt64.min, UInt64.max] {
+                var word = initial
+                word.setBits(mask: mask, newValue: date.compactCodedValue)
+                XCTAssertEqual(word & ~mask, initial & ~mask)
+                let code = word.getBits(mask: mask)
+                XCTAssertEqual(code, expectedEnumCCVal)
+                XCTAssertEqual(decode(code), date)
+            }
         }
-        
-        func testWithdrawalDate( dayIn: UInt, monthIn: UInt, yearIn: UInt, expectedStr: String, expectedEnumCCVal: Int ) {
-            let idIn = BaseDate.createDateFromUInts(day: dayIn, month: monthIn, year: yearIn)
-            let id = StampCatDate.withdrawalDate( idIn )
-            let s = id.description
-            XCTAssert(s==expectedStr)
-            var ccVal = id.compactCodedValue
-            XCTAssert( ccVal==expectedEnumCCVal )
-            let bitsToShift = (ffsll(Int64( StampCatDate.withdrawalDateMask ))-1)
-            ccVal = ccVal >> bitsToShift
-            let dayOut = ccVal.getBits(mask: scDay.mask)
-            let monthOut = ccVal.getBits(mask: scMonth.mask)
-            let yearOut = ccVal.getBits(mask: scYear.mask)
-            let idOut2 = BaseDate.createDateFromUInts(day: UInt(dayOut), month: UInt(monthOut), year: UInt(yearOut))
-            XCTAssert(idIn==idOut2)
-        }
-        
+
         func testPerfEdgesStyle( leftIn: String, rightIn: String, topIn: String, bottomIn: String, expectedStr: String, expectedEnumCCVal: Int ) {
             var pes = PerfEdgesStyle()
             pes.left = onePerfEdgeStyle.createEnum(from: leftIn)
@@ -316,22 +300,34 @@ final class TestEnums: XCTestCase {
 
         // MARK: Issue Date
         do {
-            testIssueDate( dayIn: 1,  monthIn: 1,  yearIn: 1970,  expectedStr: "1970-1-1",   expectedEnumCCVal: 0b11110110010_0001_00001 )
-            testIssueDate( dayIn: 6,  monthIn: 6,  yearIn: 1962,  expectedStr: "1962-6-6",   expectedEnumCCVal: 0b11110101010_0110_00110 )
-            testIssueDate( dayIn: 17, monthIn: 9,  yearIn: 1950,  expectedStr: "1950-9-17",  expectedEnumCCVal: 0b11110011110_1001_10001 )
-            testIssueDate( dayIn: 31, monthIn: 12, yearIn: 2023,  expectedStr: "2023-12-31", expectedEnumCCVal: 0b11111100111_1100_11111 )
+            testDate(.createIssueDateFromUInts(day: 1, month: 1, year: 1970),
+                     mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
+                     expectedStr: "1970-1-1", expectedEnumCCVal: 0b11110110010_0001_00001)
+            testDate(.createIssueDateFromUInts(day: 6, month: 6, year: 1962),
+                     mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
+                     expectedStr: "1962-6-6", expectedEnumCCVal: 0b11110101010_0110_00110)
+            testDate(.createIssueDateFromUInts(day: 17, month: 9, year: 1950),
+                     mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
+                     expectedStr: "1950-9-17", expectedEnumCCVal: 0b11110011110_1001_10001)
+            testDate(.createIssueDateFromUInts(day: 31, month: 12, year: 2023),
+                     mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
+                     expectedStr: "2023-12-31", expectedEnumCCVal: 0b11111100111_1100_11111)
         }
         
         // MARK: Withdrawal Date
         do {
-            testWithdrawalDate( dayIn: 2,  monthIn: 1,  yearIn: 1970,  expectedStr: "1970-1-2",
-                            expectedEnumCCVal: 0b11110110010_0001_00010_0000_0000_0000_0000_0000 )
-            testWithdrawalDate( dayIn: 7,  monthIn: 6,  yearIn: 1962,  expectedStr: "1962-6-7",
-                            expectedEnumCCVal: 0b11110101010_0110_00111_0000_0000_0000_0000_0000 )
-            testWithdrawalDate( dayIn: 18, monthIn: 9,  yearIn: 1950,  expectedStr: "1950-9-18",
-                            expectedEnumCCVal: 0b11110011110_1001_10010_0000_0000_0000_0000_0000 )
-            testWithdrawalDate( dayIn: 30, monthIn: 12, yearIn: 2023,  expectedStr: "2023-12-30",
-                            expectedEnumCCVal: 0b11111100111_1100_11110_0000_0000_0000_0000_0000 )
+            testDate(.createWithdrawalDateFromUInts(day: 2, month: 1, year: 1970),
+                     mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
+                     expectedStr: "1970-1-2", expectedEnumCCVal: 0b11110110010_0001_00010)
+            testDate(.createWithdrawalDateFromUInts(day: 7, month: 6, year: 1962),
+                     mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
+                     expectedStr: "1962-6-7", expectedEnumCCVal: 0b11110101010_0110_00111)
+            testDate(.createWithdrawalDateFromUInts(day: 18, month: 9, year: 1950),
+                     mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
+                     expectedStr: "1950-9-18", expectedEnumCCVal: 0b11110011110_1001_10010)
+            testDate(.createWithdrawalDateFromUInts(day: 30, month: 12, year: 2023),
+                     mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
+                     expectedStr: "2023-12-30", expectedEnumCCVal: 0b11111100111_1100_11110)
         }
         
         // MARK: Papers

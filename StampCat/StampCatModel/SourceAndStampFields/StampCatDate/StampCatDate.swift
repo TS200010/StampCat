@@ -31,23 +31,6 @@ extension StampCatDate {
 }
 
 
-// MARK: *** Customised HasMask implementation
-extension StampCatDate {
-    var mask: UInt64{ get {
-        switch self{
-        case .unset(_):
-            return 0
-        case .issueDate(_):
-            return StampCatDate.issueDateMask
-        case .withdrawalDate(_):
-            return StampCatDate.withdrawalDateMask
-        case .barCodeDate(_), .notRelavent:
-            assert(false) // Barcode date compact coding is not implemented.
-            return 0
-        }
-    }}
-}
-
 // MARK: *** CustomStringconvertible conformance
 extension StampCatDate: CustomStringConvertible{
     var description: String { get {
@@ -83,51 +66,41 @@ extension StampCatDate: CustomStringConvertible{
     }
 }
 
-// MARK: *** CompactCoded conformance (cannot overide defaults so Protocol not mentioned
+// MARK: - Compact date coding
 extension StampCatDate {
-    var compactCodedValue: UInt64 { get {
+    // Zero means unset. All ones has month 15, so it cannot be a calendar date.
+    private static let notRelaventCode: UInt64 = 0xFFFFF
+
+    var compactCodedValue: UInt64 {
         switch self {
-        case .unset(_):
-            return 0
-        case .issueDate( let v ):
-            var y: UInt64 = 0
-            // Get compactCodedDate in most right position (default for issueDate)
-            y.setBits(mask: Self.issueDateMask, newValue: v.compactCodedDate)
-            return y
-        case .withdrawalDate( let v ):
-            var y: UInt64 = 0
-            // Get compactCodedDate in most right position (default for issueDate)
-            y.setBits(mask: Self.withdrawalDateMask, newValue: v.compactCodedDate )
-            // Set it in the correct position for
-            return y
-        case .barCodeDate(_), .notRelavent:
-            assert(false) // Barcode date compact coding is not implemented.
-            return 0
-                
+        case .unset: return 0
+        case .notRelavent: return Self.notRelaventCode
+        case .issueDate(let date), .withdrawalDate(let date), .barCodeDate(let date):
+            return date.compactCodedDate
         }
-    }}
-    
-    static func reCreateIssueDateFromCompactCode( val: UInt64 ) -> StampCatDate {
-        let day = UInt( val.getBits(mask: scDay.mask) )
-        let month = UInt( val.getBits(mask: scMonth.mask) )
-        let year = UInt( val.getBits(mask: scYear.mask) )
-        return .issueDate( BaseDate.createDateFromUInts(day: day, month: month, year: year) )
-    }
-    
-    static func reCreateWithdrawalDateFromCompactCode( val: UInt64 ) -> StampCatDate {
-//        let bitsToShift = (ffsll(Int64( StampCatDate.withdrawalDateMask ))-1)
-        let val2 = val >> (ffsll(Int64( StampCatDate.withdrawalDateMask ))-1)
-        let day = UInt( val2.getBits(mask: scDay.mask) )
-        let month = UInt( val2.getBits(mask: scMonth.mask) )
-        let year = UInt( val2.getBits(mask: scYear.mask) )
-        return .withdrawalDate( BaseDate.createDateFromUInts(day: day, month: month, year: year) )
-    }
-    
-    static func reCreateBarCodeDateFromCompactCode( val: UInt64 ) -> StampCatDate {
-        assert( false )
-        return .barCodeDate( BaseDate.createDateFromUInts(day: 0, month: 0, year: 0) )
     }
 
+    private static func decodeDate(_ value: UInt64, as wrap: (BaseDate) -> StampCatDate) -> StampCatDate {
+        guard value != 0 else { return StampCatDate() }
+        return wrap(BaseDate.createDateFromUInts(
+            day: UInt(value.getBits(mask: scDay.mask)),
+            month: UInt(value.getBits(mask: scMonth.mask)),
+            year: UInt(value.getBits(mask: scYear.mask))
+        ))
+    }
+
+    static func reCreateIssueDateFromCompactCode(val: UInt64) -> StampCatDate {
+        decodeDate(val, as: Self.issueDate)
+    }
+
+    static func reCreateWithdrawalDateFromCompactCode(val: UInt64) -> StampCatDate {
+        decodeDate(val, as: Self.withdrawalDate)
+    }
+
+    static func reCreateBarCodeDateFromCompactCode(val: UInt64) -> StampCatDate {
+        if val == notRelaventCode { return .notRelavent }
+        return decodeDate(val, as: Self.barCodeDate)
+    }
 }
 
 // MARK: *** SetDateFromString(from:)Bool

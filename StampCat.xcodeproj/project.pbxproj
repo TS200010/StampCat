@@ -366,6 +366,7 @@
 		929E357729E54C4F002EF9EE /* Gums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E357629E54C4F002EF9EE /* Gums.swift */; };
 		929E357D29E5FC36002EF9EE /* TestPrinters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E357C29E5FC36002EF9EE /* TestPrinters.swift */; };
 		929E357F29E5FDC6002EF9EE /* TestEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E357E29E5FDC6002EF9EE /* TestEnums.swift */; };
+		C17D2348AB8641EC89C1A301 /* TestCompactCoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17D2348AB8641EC89C1A302 /* TestCompactCoding.swift */; };
 		929E358129E67BB9002EF9EE /* TestPrintMethods.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E358029E67BB9002EF9EE /* TestPrintMethods.swift */; };
 		929E358329E68640002EF9EE /* TestPapers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E358229E68640002EF9EE /* TestPapers.swift */; };
 		929E358529E68810002EF9EE /* TestCountries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E358429E68810002EF9EE /* TestCountries.swift */; };
@@ -728,6 +729,7 @@
 		929E357629E54C4F002EF9EE /* Gums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gums.swift; sourceTree = "<group>"; };
 		929E357C29E5FC36002EF9EE /* TestPrinters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestPrinters.swift; sourceTree = "<group>"; };
 		929E357E29E5FDC6002EF9EE /* TestEnums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestEnums.swift; sourceTree = "<group>"; };
+		C17D2348AB8641EC89C1A302 /* TestCompactCoding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestCompactCoding.swift; sourceTree = "<group>"; };
 		929E358029E67BB9002EF9EE /* TestPrintMethods.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestPrintMethods.swift; sourceTree = "<group>"; };
 		929E358229E68640002EF9EE /* TestPapers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestPapers.swift; sourceTree = "<group>"; };
 		929E358429E68810002EF9EE /* TestCountries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestCountries.swift; sourceTree = "<group>"; };
@@ -1150,6 +1152,7 @@
 				92F1AF452B3B633A00D60CFF /* TestDops.swift */,
 				4565B9C32A2FA558009F5EE0 /* TestEllipticalPerfTypes.swift */,
 				929E357E29E5FDC6002EF9EE /* TestEnums.swift */,
+				C17D2348AB8641EC89C1A302 /* TestCompactCoding.swift */,
 				454125A22A2DD9A700474B62 /* TestFonts.swift */,
 				929E358629E68BA2002EF9EE /* TestGums.swift */,
 				4565B9B72A2F387C009F5EE0 /* TestHeadTypes.swift */,
@@ -1870,6 +1873,7 @@
 				45A9AB412A76434E00009B47 /* LogView.swift in Sources */,
 				921009A82A5036AE00F5B3FA /* CaseIterable+CompactCodedValue.swift in Sources */,
 				929E357F29E5FDC6002EF9EE /* TestEnums.swift in Sources */,
+				C17D2348AB8641EC89C1A301 /* TestCompactCoding.swift in Sources */,
 				92A6ABDE29E92B2F0094E885 /* TestValues.swift in Sources */,
 				45DAD2CC2A2B8ED300F1B59C /* FaceValueLsd.swift in Sources */,
 				45BAD1B42A37B09B00230D0B /* TestPerfStyle.swift in Sources */,

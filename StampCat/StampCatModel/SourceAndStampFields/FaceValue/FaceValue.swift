@@ -40,24 +40,28 @@ extension FaceValue: CustomStringConvertible{
 
 // MARK: --- CompactCoded conformance (cannot override defaults so Protocol conformance not called out)
 extension FaceValue {
-    var compactCodedValue: UInt64 { get {
+    var compactCodedValue: UInt64 { checkedCompactCode ?? 0 }
+
+    var checkedCompactCode: UInt64? {
         switch self {
         case .unset(_):
             return 0
         case .viValue( let v ):
-            return v.getOrdinalValue
+            return v.compactMoneyCode
         case .nviValue( let v ):
             return v.compactCodedNVI
         case .siValue( let v ):
             return v.compactCodedSI
         }
-    } }
-    
+    }
+
     static func reCreateFromCompactCode( val: UInt64 ) -> FaceValue {
         var fvWIP = FaceValue()
         let denom = denominations.reCreateFromCompactCode(val: val.getBits(mask: denominations.mask))
         let curr  = currencies.reCreateFromCompactCode(val: val.getBits(mask: currencies.mask))
         let halfP = val.getBits(mask: halfPenny.mask) ==  1 ? true : false
+        // Without a currency tag, the record carries only a standalone denomination.
+        guard curr != .unset else { return FaceValue() }
         let value = val.getBits(mask: FaceValue.mask)
         switch denom {
         case .unset:

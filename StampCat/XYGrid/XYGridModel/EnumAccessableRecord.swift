@@ -88,12 +88,12 @@ extension EnumAccessibleRecord {
         
         // For comparison of records we do not want the keys (and potentially any other
         // non philatelitic stuff) to be part of the comparison
-        // ... thus we do not want the recordKey, sourcePaneList and aliases to be included
+        // ... thus we do not want the recordKey, sourceList and aliases to be included
         // FIXME: We also need to treat Value as a special case otherwise 1/2p is in the wrong place in a sort
         var sWIP: String = ""
         for field in EnumAccessibleFieldID.allCases {
             if recordContainsField( field: field ) {
-                if (field != .recordKey) && (field != .sourcesList) && (field != .aliases) && (field != .sourceName) && (field != .sourceFileName ){
+                if (field != .recordKey) && (field != .sourceList) && (field != .aliases) && (field != .sourceName) && (field != .sourceFileName ){
                     sWIP = sWIP + "\n" +  getFieldValueAsStringFromEnum( field: field )
                 }
             }

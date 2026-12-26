@@ -13,7 +13,9 @@ extension StampRecordsCollection {
     
     func getAllFieldValuesFromCompactCode( code: String ) -> String {
         
-        let v =  StampRecord.createStampItemRecordFromCompactCode(code: code)
+        guard let v = StampRecord.decodeCompactCode(code) else {
+            return "Invalid compact code"
+        }
         return v.getAllFieldValuesAsString()
     }
 }

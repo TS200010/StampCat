@@ -15,33 +15,44 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
     
     static func createStampItemRecordFromCompactCode( code: String ) -> StampRecord {
         
-        var rec = StampRecord()
-        
-        let codes = code.replacingOccurrences(of: " ", with: "").split(separator: ".")
-        
-        // MARK: --- Identification
-        if codes.count >= 2 {
-            let x = String(codes[0]).decode64()
-            // FIXME: Why is this being called 6 times when once is enough?
-            rec.denomination   = denominations.reCreateFromCompactCode(  val: x.getBits( mask: denominations.mask ) )
-//            rec.currency       = currencies.reCreateFromCompactCode(     val: x.getBits( mask: currencies.mask    ) )
-            rec.faceValue      = FaceValue.reCreateFromCompactCode(      val: x.getBits( mask: FaceValue.fullMask ) )
-            rec.country        = countries.reCreateFromCompactCode(      val: x.getBits( mask: countries.mask     ) )
-            rec.colour         = StampColour.reCreateFromCompactCode(    val: x.getBits( mask: StampColour.mask   ) )
+        decodeCompactCode(code) ?? StampRecord()
+    }
+
+    static func decodeCompactCode(_ code: String) -> StampRecord? {
+        let parts = code.split(separator: ".", maxSplits: 5, omittingEmptySubsequences: false)
+        guard (2...5).contains(parts.count) else { return nil }
+        var codes: [UInt64] = []
+        for part in parts {
+            guard let word = part.trimmingCharacters(in: .whitespacesAndNewlines).decodedCompactWord()
+            else { return nil }
+            codes.append(word)
         }
-        
+        var rec = StampRecord()
+        // Identification
+        do {
+            let x = codes[0]
+            let identificationMask = FaceValue.fullMask | countries.mask | StampColour.mask
+            guard x & ~identificationMask == 0 else { return nil }
+            rec.denomination = denominations.reCreateFromCompactCode(val: x.getBits(mask: denominations.mask))
+            rec.faceValue = FaceValue.reCreateFromCompactCode(val: x & FaceValue.fullMask)
+            rec.country = countries.reCreateFromCompactCode(val: x.getBits(mask: countries.mask))
+            rec.colour = StampColour.reCreateFromCompactCode(val: x.getBits(mask: StampColour.mask))
+        }
+
         // MARK: --- Dates
-        if codes.count >= 2 {
-            let x = String(codes[1]).decode64()
-            rec.issueDate      = StampCatDate.reCreateIssueDateFromCompactCode (
-                                         val: x.getBits( mask: StampCatDate.issueDateMask   ) )
-            rec.withdrawalDate = StampCatDate.reCreateWithdrawalDateFromCompactCode (
-                                         val: x.getBits( mask: StampCatDate.withdrawalDateMask   ) )
+        do {
+            let x = codes[1]
+            rec.issueDate = StampCatDate.reCreateIssueDateFromCompactCode(
+                val: x.getBits(mask: StampCatDate.issueDateMask))
+            rec.withdrawalDate = StampCatDate.reCreateWithdrawalDateFromCompactCode(
+                val: x.getBits(mask: StampCatDate.withdrawalDateMask))
+            rec.barCodeDate = StampCatDate.reCreateBarCodeDateFromCompactCode(
+                val: x.getBits(mask: StampCatDate.barCodeDateMask))
         }
         
         // MARK: --- Features 1
         if codes.count >= 3 {
-            let x = String(codes[2]).decode64()
+            let x = codes[2]
             rec.gum                = gums.reCreateFromCompactCode(                val: x.getBits( mask: gums.mask ) )
             rec.paper              = papers.reCreateFromCompactCode(              val: x.getBits( mask: papers.mask ) )
             rec.phLayout           = phLayouts.reCreateFromCompactCode(       val: x.getBits( mask: phLayouts.mask ) )
@@ -53,35 +64,31 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
             
         // MARK: --- Features 2
         if codes.count >= 4 {
-            let x = String(codes[3]).decode64()
-            rec.backPrint          = backPrints.reCreateFromCompactCode(          val: x.getBits( mask: backPrints.mask ) )
-            rec.ellipticalPerfType = ellipticalPerfTypes.reCreateFromCompactCode( val: x.getBits( mask: ellipticalPerfTypes.mask ) )
-            rec.perforation        = perforations.reCreateFromCompactCode(        val: x.getBits( mask: perforations.mask ) )
-            rec.securityCode       = securityCodes.reCreateFromCompactCode(       val: x.getBits( mask: securityCodes.mask ) )
-            rec.size               = sizes.reCreateFromCompactCode(               val: x.getBits( mask: sizes.mask ) )
+            let x = codes[3]
+            rec.backPrint = backPrints.reCreateFromCompactCode(val: x.getBits(mask: backPrints.mask))
+            rec.ellipticalPerfType = ellipticalPerfTypes.reCreateFromCompactCode(val: x.getBits(mask: ellipticalPerfTypes.mask))
+            rec.perforation = perforations.reCreateFromCompactCode(val: x.getBits(mask: perforations.mask))
+            rec.portrait = portraits.reCreateFromCompactCode(val: x.getBits(mask: portraits.mask))
+            rec.securityCode = securityCodes.reCreateFromCompactCode(val: x.getBits(mask: securityCodes.mask))
+            rec.size = sizes.reCreateFromCompactCode(val: x.getBits(mask: sizes.mask))
+            rec.varnish = varnishes.reCreateFromCompactCode(val: x.getBits(mask: varnishes.mask))
         }
 
-        // MARK: --- Production Variants
+        // MARK: --- Production variants
         if codes.count >= 5 {
-            let x = String(codes[4]).decode64()
-            //            rec.17Pinxxx               = sizes.reCreateFromCompactCode(               val: x.getBits( mask: sizes.mask ) )
-            //            rec.directionOfPrintxxx               = sizes.reCreateFromCompactCode(               val: x.getBits( mask: sizes.mask ) )
-            rec.font                = fonts.reCreateFromCompactCode(               val: x.getBits( mask: fonts.mask ) )
-            rec.headType            = headTypes.reCreateFromCompactCode(               val: x.getBits( mask: headTypes.mask ) )
-            rec.perfEdgesStyle      = PerfEdgesStyle.reCreateFromCompactCode(      val: x.getBits( mask: PerfEdgesStyle.mask ) )
-//            rec.perforator               = sizes.reCreateFromCompactCode(        val: x.getBits( mask: sizes.mask ) )
-//            rec.phScreen               = sizes.reCreateFromCompactCode(          val: x.getBits( mask: sizes.mask ) )
-            rec.size                = sizes.reCreateFromCompactCode(               val: x.getBits( mask: sizes.mask ) )
-            rec.regionalSymbolType  = regionalSymbolTypes.reCreateFromCompactCode( val: x.getBits( mask: regionalSymbolTypes.mask ) )
-            rec.screenedValue       = screenedValues.reCreateFromCompactCode(      val: x.getBits( mask: screenedValues.mask ) )
-            rec.valuePositionHorizontal
-                        = valuePositionsHorizontal.reCreateFromCompactCode( val: x.getBits( mask: valuePositionsHorizontal.mask ) )
-            rec.valuePositionVertical
-                        = valuePositionsVertical.reCreateFromCompactCode(   val: x.getBits( mask: valuePositionsVertical.mask ) )
-            rec.valueShape
-                        = valueShapes.reCreateFromCompactCode(         val: x.getBits( mask: valueShapes.mask ) )
+            let x = codes[4]
+            rec.dop = dops.reCreateFromCompactCode(val: x.getBits(mask: dops.mask))
+            rec.font = fonts.reCreateFromCompactCode(val: x.getBits(mask: fonts.mask))
+            rec.headType = headTypes.reCreateFromCompactCode(val: x.getBits(mask: headTypes.mask))
+            rec.perfEdgesStyle = PerfEdgesStyle.reCreateFromCompactCode(val: x.getBits(mask: PerfEdgesStyle.mask))
+            rec.phScreen = phScreens.reCreateFromCompactCode(val: x.getBits(mask: phScreens.mask))
+            rec.regionalSymbolType = regionalSymbolTypes.reCreateFromCompactCode(val: x.getBits(mask: regionalSymbolTypes.mask))
+            rec.screenedValue = screenedValues.reCreateFromCompactCode(val: x.getBits(mask: screenedValues.mask))
+            rec.valuePositionHorizontal = valuePositionsHorizontal.reCreateFromCompactCode(val: x.getBits(mask: valuePositionsHorizontal.mask))
+            rec.valuePositionVertical = valuePositionsVertical.reCreateFromCompactCode(val: x.getBits(mask: valuePositionsVertical.mask))
+            rec.valueShape = valueShapes.reCreateFromCompactCode(val: x.getBits(mask: valueShapes.mask))
         }
-        
+
         // MARK: --- Errors
         if codes.count >= 6 {
             // TODO: Missing Phosphor
@@ -170,7 +177,7 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
     
     var size = sizes()
     
-    var sourcePaneList = StringList()
+    var sourceList = StringList()
     
     var sourceName = String("")
     
@@ -216,56 +223,57 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         assert( form == .full )
         
         // Construct Identification
-        var identWIP: UInt64 = 0
-        identWIP.setBits( mask: denominations.mask,       newValue: denomination.getOrdinalValue)
-//        identWIP.setBits( mask: currencies.mask,          newValue: currency.getCompactCodedValue)
-        // FIXME: Remove this fullMask hack
-        identWIP.setBits( mask: FaceValue.fullMask,       newValue: faceValue.compactCodedValue )
-        identWIP.setBits( mask: countries.mask,           newValue: country.getOrdinalValue )
-        identWIP.setBits( mask: StampColour.mask,         newValue: colour.compactCodedValue )
-        
+        // A populated face value owns its denomination. Otherwise retain the standalone field.
+        guard var identWIP = faceValue.checkedCompactCode else { return "" }
+        if identWIP == 0 {
+            identWIP.setBits(mask: denominations.mask, newValue: denomination.getOrdinalValue)
+        }
+        identWIP.setBits(mask: countries.mask, newValue: country.getOrdinalValue)
+        identWIP.setBits(mask: StampColour.mask, newValue: colour.compactCodedValue)
+
         // Construct Dates
         var datesWIP: UInt64 = 0
-        datesWIP.setBits(mask: issueDate.mask,            newValue: issueDate.compactCodedValue)
-        datesWIP.setBits(mask: withdrawalDate.mask,       newValue: withdrawalDate.compactCodedValue)
-        
+        datesWIP.setBits(mask: StampCatDate.issueDateMask, newValue: issueDate.compactCodedValue)
+        datesWIP.setBits(mask: StampCatDate.withdrawalDateMask, newValue: withdrawalDate.compactCodedValue)
+        datesWIP.setBits(mask: StampCatDate.barCodeDateMask, newValue: barCodeDate.compactCodedValue)
+
         // Construct Features1
         var feat1WIP: UInt64 = 0
         feat1WIP.setBits( mask: gums.mask,                newValue: gum.getOrdinalValue )
         feat1WIP.setBits( mask: papers.mask,              newValue: paper.getOrdinalValue )
         feat1WIP.setBits( mask: phLayouts.mask,           newValue: phLayout.getOrdinalValue )
-        feat1WIP.setBits( mask: phInks.mask,             newValue: phInk.getOrdinalValue )
+        feat1WIP.setBits( mask: phInks.mask,              newValue: phInk.getOrdinalValue )
         feat1WIP.setBits( mask: phWidths.mask,            newValue: phWidth.getOrdinalValue )
         feat1WIP.setBits( mask: printers.mask,            newValue: printer.getOrdinalValue )
         feat1WIP.setBits( mask: printingMethods.mask,     newValue: printingMethod.getOrdinalValue )
 
-        // Construct Features2
+        // Features 2
         var feat2WIP: UInt64 = 0
-        feat2WIP.setBits( mask: securityCodes.mask,       newValue: securityCode.getOrdinalValue )
-        feat2WIP.setBits( mask: backPrints.mask,          newValue: backPrint.getOrdinalValue )
-        feat2WIP.setBits( mask: ellipticalPerfTypes.mask, newValue: ellipticalPerfType.getOrdinalValue )
-        feat2WIP.setBits( mask: sizes.mask,               newValue: size.getOrdinalValue )
-        feat2WIP.setBits( mask: perforations.mask,        newValue: perforation.getOrdinalValue )
+        feat2WIP.setBits(mask: backPrints.mask, newValue: backPrint.getOrdinalValue)
+        feat2WIP.setBits(mask: ellipticalPerfTypes.mask, newValue: ellipticalPerfType.getOrdinalValue)
+        feat2WIP.setBits(mask: perforations.mask, newValue: perforation.getOrdinalValue)
+        feat2WIP.setBits(mask: portraits.mask, newValue: portrait.getOrdinalValue)
+        feat2WIP.setBits(mask: securityCodes.mask, newValue: securityCode.getOrdinalValue)
+        feat2WIP.setBits(mask: sizes.mask, newValue: size.getOrdinalValue)
+        feat2WIP.setBits(mask: varnishes.mask, newValue: varnish.getOrdinalValue)
 
-        
-        // Construct Production Variants
+        // Production variants
         var pVarWIP: UInt64 = 0
-        pVarWIP.setBits( mask: sizes.mask,           newValue: size.getOrdinalValue )
-        
-        // Construct Errors
-//
-//        var ccrWIP = MachinCodedValue( rawValue: 0 )
-//        // TODO: Turn into a loop over first dimension of codedFeatures
-//        for features in codedFeatures {
-//            for field in features {
-//                let newValue = field.getCompactCodedValue
-//                let mask = getFieldMask( field: field )
-//                ccrWIP.updateField(mask: mask , newValue: newValue)
-//            }
-//        }
-        return identWIP.encode64() + " . " + datesWIP.encode64() + " . " +  feat1WIP.encode64() + " . " +  feat2WIP.encode64()
+        pVarWIP.setBits(mask: dops.mask, newValue: dop.getOrdinalValue)
+        pVarWIP.setBits(mask: fonts.mask, newValue: font.getOrdinalValue)
+        pVarWIP.setBits(mask: headTypes.mask, newValue: headType.getOrdinalValue)
+        pVarWIP.setBits(mask: PerfEdgesStyle.mask, newValue: perfEdgesStyle.compactCodedPerfEdgesStyle)
+        pVarWIP.setBits(mask: phScreens.mask, newValue: phScreen.getOrdinalValue)
+        pVarWIP.setBits(mask: regionalSymbolTypes.mask, newValue: regionalSymbolType.getOrdinalValue)
+        pVarWIP.setBits(mask: screenedValues.mask, newValue: screenedValue.getOrdinalValue)
+        pVarWIP.setBits(mask: valuePositionsHorizontal.mask, newValue: valuePositionHorizontal.getOrdinalValue)
+        pVarWIP.setBits(mask: valuePositionsVertical.mask, newValue: valuePositionVertical.getOrdinalValue)
+        pVarWIP.setBits(mask: valueShapes.mask, newValue: valueShape.getOrdinalValue)
+
+        return [identWIP, datesWIP, feat1WIP, feat2WIP, pVarWIP]
+            .map { $0.encode64() }.joined(separator: " . ")
     }
-    
+
     mutating func unsetFieldValueFromEnum( field: EnumAccessibleFieldID ) {
         
         switch field{
@@ -301,14 +309,14 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         case .portrait:                 portrait = .unset
         case .printer:                  printer = .unset
         case .printingMethod:           printingMethod = .unset
-        case .referencesEntry:           return // Not used by Stamps
+        case .referencesEntry:          return // Not used by Stamps
         case .regionalSymbolType:       regionalSymbolType = .unset
         case .screenedValue:            screenedValue = .unset
         case .securityCode:             securityCode = .unset
         case .size:                     size = .unset
         case .sourceFileName:           return // Not used by Stamps
         case .sourceName:               sourceName = gUnset
-        case .sourcesList:               return // Not used by Stamps
+        case .sourceList:              return // Not used by Stamps
         case .sourceLayout:             return // Not used by Stamps
         case .sourceType:               return // Not used by Stamps
         case .stampsCreated:            return // Not used by Stamps
@@ -334,7 +342,6 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         case .catalogueEntry:           return EnumAccessibleFieldID.fieldNotUsed
         case .colour:                   return colour.description
         case .country:                  return country.description
-//        case .currency:                 return currency.description
         case .currency:                 return EnumAccessibleFieldID.fieldNotUsed
         case .denomination:             return denomination.description
         case .dop:                      return dop.description
@@ -357,7 +364,7 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         case .portrait:                 return portrait.description
         case .printer:                  return printer.description
         case .printingMethod:           return printingMethod.description
-        case .referencesEntry:           return EnumAccessibleFieldID.fieldNotUsed
+        case .referencesEntry:          return EnumAccessibleFieldID.fieldNotUsed
         case .regionalSymbolType:       return regionalSymbolType.description
         case .securityCode:             return securityCode.description
         case .screenedValue:            return screenedValue.description
@@ -365,7 +372,7 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         case .sourceFileName:           return EnumAccessibleFieldID.fieldNotUsed
         case .sourceName:               return sourceName
         case .sourceLayout:             return EnumAccessibleFieldID.fieldNotUsed
-        case .sourcesList:               return sourcePaneList.description
+        case .sourceList:              return sourceList.description
         case .sourceType:               return sourceType.description
         case .stampsCreated:            return EnumAccessibleFieldID.fieldNotUsed
         case .valuePositionVertical:    return valuePositionVertical.description

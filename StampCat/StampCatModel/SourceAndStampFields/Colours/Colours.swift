@@ -13,8 +13,19 @@ enum StampColour: Equatable, HasMask, Codable, Hashable {
     case unset( String )
     case colour( colourNames )
     
-    func isSet() -> Bool {
-        return !( self == .unset( gUnset ) || self == .colour( .unset ) )
+    private var colourName: colourNames {
+        if case .colour(let name) = self { return name }
+        return .unset
+    }
+
+    func isSet() -> Bool { colourName != .unset }
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.colourName == rhs.colourName
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(colourName)
     }
 }
 
@@ -39,17 +50,11 @@ extension StampColour {
 
 // MARK: --- CompactCoded conformance (cannot override defaults so protocol not mentioned)
 extension StampColour {
-    var compactCodedValue: UInt64 { get {
-        switch self {
-        case .unset(_):
-            return 0
-        case .colour( let v ):
-            return v.getOrdinalValue
-        }
-    }}
+    var compactCodedValue: UInt64 { colourName.getOrdinalValue }
 
     static func reCreateFromCompactCode( val: UInt64 ) -> StampColour {
-        return .colour( colourNames.reCreateFromCompactCode(val: val) )
+        let name = colourNames.reCreateFromCompactCode(val: val)
+        return name == .unset ? StampColour() : .colour(name)
     }
 }
 

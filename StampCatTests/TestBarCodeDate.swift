@@ -13,6 +13,39 @@ final class TestBarCodeDate: XCTestCase {
     private let june15 = StampCatDate.createBarCodeDateFromUInts(day: 15, month: 6, year: 2023)
     private let june16 = StampCatDate.createBarCodeDateFromUInts(day: 16, month: 6, year: 2023)
 
+    func testCompactDateFields() {
+        let unset = StampCatDate()
+        let issue = StampCatDate.createIssueDateFromUInts(day: 1, month: 1, year: 1970)
+        let withdrawal = StampCatDate.createWithdrawalDateFromUInts(day: 30, month: 12, year: 2023)
+        let barcodeCases: [(StampCatDate, UInt64)] = [
+            (unset, 0), (.notRelavent, 0xFFFFF), (june15, 0b11111100111_0110_01111)
+        ]
+
+        for issueDate in [unset, issue] {
+            for withdrawalDate in [unset, withdrawal] {
+                for (barcode, barcodeCode) in barcodeCases {
+                    var stamp = StampRecord()
+                    stamp.issueDate = issueDate
+                    stamp.withdrawalDate = withdrawalDate
+                    stamp.barCodeDate = barcode
+
+                    let code = stamp.getCompactCodedRepresentation(form: .full)
+                    let words = code.components(separatedBy: " . ")
+                    guard words.count == 5 else { return XCTFail("Unexpected compact code: \(code)") }
+                    var expected = barcodeCode << 40
+                    if issueDate.isSet() { expected |= 0b11110110010_0001_00001 }
+                    if withdrawalDate.isSet() { expected |= 0b11111100111_1100_11110 << 20 }
+                    XCTAssertEqual(words[1].decode64(), expected)
+
+                    let decoded = StampRecord.createStampItemRecordFromCompactCode(code: code)
+                    XCTAssertEqual(decoded.issueDate, issueDate)
+                    XCTAssertEqual(decoded.withdrawalDate, withdrawalDate)
+                    XCTAssertEqual(decoded.barCodeDate, barcode)
+                }
+            }
+        }
+    }
+
     func testBarcodeDateStates() {
         var date = StampCatDate()
         XCTAssertFalse(date.isSet())
