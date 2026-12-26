@@ -13,7 +13,7 @@ final class TestSourceLayouts: XCTestCase {
     func testSubSourceStoreCoordinates() throws {
         for (rows, columns) in [(1, 1), (2, 1), (3, 3)] {
             var layout = SubSourceStore()
-            layout.createSourceLayout(rows: rows, columns: columns)
+            try layout.createSourceLayout(rows: rows, columns: columns)
             XCTAssertEqual(layout.rows, rows)
             XCTAssertEqual(layout.columns, columns)
             XCTAssertEqual(layout.isOneByOne(), rows == 1 && columns == 1)
@@ -26,8 +26,8 @@ final class TestSourceLayouts: XCTestCase {
                         from: "\(row * 10 + column)p", currency: .decimal, denomination: .vi)
                     record.colour = .colour(.olive)
                     XCTAssertNil(layout.getSubSource(row: row - 1, column: column - 1))
-                    // Insertion takes one-based coordinates; retrieval takes zero-based ones.
-                    try layout.addSubSource(subSource: record, row: row, column: column)
+                    // Both insertion and retrieval use zero-based coordinates.
+                    try layout.addSubSource(subSource: record, row: row - 1, column: column - 1)
                     let stored = try XCTUnwrap(layout.getSubSource(row: row - 1, column: column - 1))
                     XCTAssertEqual(stored.recordKey, record.recordKey)
                     XCTAssertEqual(stored.faceValue, record.faceValue)
@@ -38,9 +38,78 @@ final class TestSourceLayouts: XCTestCase {
         }
     }
 
+    func testUnsetAndOneByOneInitialization() throws {
+        var layout = SourceRecord().subSources
+        XCTAssertFalse(layout.isSet())
+        XCTAssertEqual(layout.rows, 0)
+        XCTAssertEqual(layout.columns, 0)
+        XCTAssertNil(layout.getSubSource(row: 0, column: 0))
+        XCTAssertTrue(layout.getSubSourceRecords().isEmpty)
+
+        try layout.createSourceLayout(rows: 1, columns: 1)
+        XCTAssertTrue(layout.isSet())
+        XCTAssertTrue(layout.isOneByOne())
+        XCTAssertNil(layout.getSubSource(row: 0, column: 0))
+        let placeholder = try XCTUnwrap(layout.getSubSourceRecords().first)
+        XCTAssertFalse(placeholder.subSources.isSet())
+
+        var record = SourceRecord()
+        record.recordKey = "explicit"
+        try layout.addSubSource(subSource: record, row: 0, column: 0)
+        let stored = try XCTUnwrap(layout.getSubSource(row: 0, column: 0))
+        XCTAssertEqual(stored.recordKey, record.recordKey)
+        XCTAssertFalse(stored.subSources.isSet())
+    }
+
+    func testInvalidLayoutAndCoordinates() throws {
+        var layout = SubSourceStore()
+        let record = SourceRecord()
+        XCTAssertThrowsError(try layout.createSourceLayout(rows: 0, columns: 1))
+        XCTAssertThrowsError(try layout.createSourceLayout(rows: 1, columns: -1))
+        XCTAssertFalse(layout.isSet())
+        XCTAssertThrowsError(try layout.addSubSource(subSource: record, row: 0, column: 0))
+
+        try layout.createSourceLayout(rows: 2, columns: 3)
+        for (row, column) in [(-1, 0), (0, -1), (2, 0), (0, 3)] {
+            XCTAssertNil(layout.getSubSource(row: row, column: column))
+            XCTAssertThrowsError(try layout.addSubSource(subSource: record, row: row, column: column))
+        }
+        try layout.addSubSource(subSource: record, row: 1, column: 2)
+        XCTAssertNotNil(layout.getSubSource(row: 1, column: 2))
+    }
+
+    func testMissingLayoutRecovery() throws {
+        let input = """
+            BOOKLET bref
+            \(stampTestCommonFields())
+            VALUE VI 3p
+            COLOUR Olive
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        XCTAssertTrue(result.rejected)
+        XCTAssertTrue(result.diagnosticText.contains("Stamp Layout must be specified"))
+        // Some compiler failures may prevent a collection being returned.
+        if let record = result.records?.records.first {
+            XCTAssertTrue(record.subSources.isOneByOne())
+        }
+    }
+
+    func testInvalidDSLCoordinates() throws {
+        for (row, column) in [(0, 1), (1, 0), (2, 1), (1, 3)] {
+            let input = stampTestMultiValuePane(columns: 2, stamps: """
+                STAMP ROW \(row) COLUMN \(column) VI 3p Olive
+                END
+                """)
+            let result = try compileStampTestDSL(input)
+            XCTAssertTrue(result.rejected, "Invalid coordinates: \(row), \(column)")
+        }
+    }
+
     func testIdenticalSubSources() throws {
         var layout = SubSourceStore()
-        layout.createSourceLayout(rows: 2, columns: 2)
+        try layout.createSourceLayout(rows: 2, columns: 2)
         var record = SourceRecord()
         record.faceValue = FaceValue.constructFaceValue(from: "3p", currency: .decimal, denomination: .vi)
         record.colour = .colour(.olive)

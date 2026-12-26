@@ -7,164 +7,88 @@
 
 import Foundation
 
-import SwiftUI
-
 struct SubSourceStore: Equatable, CustomStringConvertible, Codable {
-    
+
+    private var subSources: [[SourceRecord?]]
+
+    // An unset layout contains no records. Creating a SourceRecord here would
+    // recursively initialise its own SubSourceStore.
+    init() {
+        subSources = []
+    }
+
+    var rows: Int { subSources.count }
+    var columns: Int { subSources.first?.count ?? 0 }
+
     var description: String {
-        let s = ""
-        if columns==1 && rows==1 {
-            return "Single Stamp"
-        } else {
-            return s + "\(columns) x \(rows) Block"
+        if !isSet() { return gUnset }
+        if isOneByOne() { return "Single Stamp" }
+        return "\(columns) x \(rows) Block"
+    }
+
+    // All coordinates in this store are zero-based. The compiler converts
+    // the DSL's one-based ROW and COLUMN values at its boundary.
+    private func _inRange(row: Int, column: Int) -> Bool {
+        return subSources.indices.contains(row) &&
+               subSources[row].indices.contains(column)
+    }
+
+    mutating func createSourceLayout(rows: Int, columns: Int) throws {
+        guard rows > 0 && columns > 0 else {
+            throw CompilerError.SourceLayoutError("Rows and columns must be positive.")
         }
+        // nil reserves a position without constructing another SourceRecord.
+        subSources = Array(repeating: Array(repeating: nil, count: columns), count: rows)
     }
-    
-    var rows: Int { get { return subSources.count } }
-    
-    var columns: Int { get { return subSources[0].count } }
-    
-    private var subSources: [ [ SourceRecord? ] ] = [[]]
-    
-    mutating func initSubSources(){
-        
-        // There has to be at least one entry otherwise the computed properties may fail
-        // TODO: Figure out if we can somehow put this back in init. The problem is that it causes infinite recursion on creation
-//        subSources = Array(repeating: Array(repeating: SourceRecord(), count: 1), count: 1)
-    }
-    
-    
-    // MARK: --- Custom CompactCoded conformance
-    public var compactCodedSourceLayout: UInt64 { get {
-        
-        // TODO: Implement this if we do CompactCoding for Sources
-        assert( false )
-        return 0
-    }}
-    
-    static func reCreateFromCompactCode(val: UInt64) -> SubSourceStore {
-        
-        // TODO: Implement this if we do CompactCoding for Sources
-        assert( false )
-        let sl = SubSourceStore()
-        return sl
-    }
-    
-    
-    // MARK: --- Helpers
-    
-    private func _inRange( row: Int, column: Int ) -> Bool {
-        
-        let rows = subSources.count
-        let cols = subSources[0].count
-        return row <= rows && column <= cols
-    }
-    
-    
-    // MARK: --- User Interface
-    
-    mutating func addIdenticalSubSources( subSource: SourceRecord ) throws -> Void {
-        
-        guard rows>0 && columns>0 else {
-            throw CompilerError.SourceLayoutError("Rows or Columns 0")
+
+    mutating func addIdenticalSubSources(subSource: SourceRecord) throws {
+        guard isSet() else {
+            throw CompilerError.SourceLayoutError("Source layout is unset.")
         }
-        for i in 0...rows-1 {
-            for j in 0...columns-1 {
-                subSources[i][j] = subSource
+        for row in subSources.indices {
+            for column in subSources[row].indices {
+                subSources[row][column] = subSource
             }
         }
     }
-    
-    
-    mutating func addSubSource( subSource: SourceRecord, row: Int, column: Int ) throws -> Void {
-        
-        guard row>0 && column>0 else {
-            throw CompilerError.SourceLayoutError("Error: Rows or Columns 0, Row: \(row) Column: \(column)")
+
+    /// Populate unspecified positions without replacing explicitly defined subsources.
+    mutating func fillMissingSubSources(with defaultSubSource: SourceRecord) throws {
+        guard isSet() else {
+            throw CompilerError.SourceLayoutError("Source layout is unset.")
         }
-        if _inRange(row: row, column: column) {
-            // We cannot do this test because it may be legitimate
-//            if stamps[row-1][column-1] != nil {
-//                let s = "Error: Row: \(row) Column \(column) numbering has generated a duplicate entry."
-//                StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-////                throw CompilerError.SourceLayoutError("Row / Column numbering has generated a duplicate entry.")
-//            } else {
-                subSources[row-1][column-1] = subSource
-//            }
-            return
-        }
-        let s = "Error: Row or Column out of range Row: \(row) Column: \(column)"
-        StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-//        throw CompilerError.SourceLayoutError("Row or Column out of range Row: \(row) Column: \(column)")
-    }
-    
-    
-    mutating func createSourceLayout ( rows: Int, columns: Int ){
-        
-        self.subSources = Array(repeating: Array(repeating: nil, count: columns), count: rows)
-//        print(self.subSources)
-    }
-    
-    
-    func getSubSource( row: Int, column: Int ) -> SourceRecord? {
-        
-        if _inRange(row: row, column: column ) {
-            return subSources[ row ][ column ]
-        } else {
-            return nil
-        }
-    }
-    
-    
-    func getSubSourceStore() -> SourceStore {
-        
-        guard rows>0 && columns>0 else {
-//            throw CompilerError.SourceLayoutError("Rows or Columns 0")
-            assert( false )
-        }
-        
-        let src = SourceRecordsCollection( name: "Sub-Source Store")
-        
-        let subSourceStore = SourceStore(
-            recordsCollection: src,
-            fieldsSelectionData: FieldsSelectionData(highlightColour: Color("TablePink"), selectedFieldsDefault: EnumAccessibleFieldID.subSourceFields ) )
-        
-        subSourceStore.setColumnWidths( )
-        
-        for i in 0...rows-1 {
-            for j in 0...columns-1 {
-                subSourceStore.recordsCollection.records.append( subSources[i][j] ?? SourceRecord() )
+        for row in subSources.indices {
+            for column in subSources[row].indices where subSources[row][column] == nil {
+                subSources[row][column] = defaultSubSource
             }
         }
-        
-        return subSourceStore
     }
-    
-    func getSubSourceRecords() -> [ SourceRecord ] {
-        
-        guard rows>0 && columns>0 else {
-                //            throw CompilerError.SourceLayoutError("Rows or Columns 0")
-            assert( false )
+
+    mutating func addSubSource(subSource: SourceRecord, row: Int, column: Int) throws {
+        guard _inRange(row: row, column: column) else {
+            throw CompilerError.SourceLayoutError("Subsource coordinates out of range (zero-based row: \(row), column: \(column)).")
         }
-        
-        var recs = [ SourceRecord ]()
-        for i in 0...rows-1 {
-            for j in 0...columns-1 {
-                recs.append( subSources[i][j] ?? SourceRecord() )
-            }
-        }
-        
-        return recs
+        // Repeated definitions may legitimately replace an existing position.
+        subSources[row][column] = subSource
     }
-    
-    
+
+    func getSubSource(row: Int, column: Int) -> SourceRecord? {
+        guard _inRange(row: row, column: column) else { return nil }
+        return subSources[row][column]
+    }
+
+    func getSubSourceRecords() -> [SourceRecord] {
+        // Keep empty positions as placeholder records for display, in row order.
+        // An unset layout produces an empty list.
+        return subSources.flatMap { row in row.map { $0 ?? SourceRecord() } }
+    }
+
     func isOneByOne() -> Bool {
-        
-        return rows==1 && columns==1
+        return rows == 1 && columns == 1
     }
-    
-    
+
     func isSet() -> Bool {
-      
-        return  rows != 0  && columns != 0
+        return rows > 0 && columns > 0 &&
+               subSources.allSatisfy { $0.count == columns }
     }
 }

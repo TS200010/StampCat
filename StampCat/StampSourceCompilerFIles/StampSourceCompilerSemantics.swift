@@ -161,7 +161,6 @@ class StampSourceCompilerSemantics : SemAnalyser {
     private func _startNewItem( type: sourceTypes ){
         
         _itemWIP = SourceRecord(initValues: _defaultsItem)
-//        _itemWIP.subSources.initSubSources()
         _itemWIP.sourceFileName = myCompiler?.fileBeingCompiled ?? gUnset
         _itemWIP.sourceType = type
         _itemWIP.recordKey = myCompiler!.semStack.popAsString()
@@ -244,23 +243,18 @@ class StampSourceCompilerSemantics : SemAnalyser {
         // Initial checks
         if _itemWIP.sourceType != .defaults {
             
-            // Check SourceLayout is 1x1 for Stamps
+            // A missing layout must be diagnosed before recovering to an empty 1x1 grid.
             if _itemWIP.sourceType == .sheet {
-                _check( testAttempted: !_itemWIP.subSources.isOneByOne(), message: "Stamp Layout must be 1x1 for sheets.")
+                _check(testAttempted: !_itemWIP.subSources.isOneByOne(),
+                       message: "Stamp Layout must be 1x1 for sheets.")
+            } else {
+                _check(testAttempted: !_itemWIP.subSources.isSet(),
+                       message: "Stamp Layout must be specified for this source.")
             }
-            
-            // Check a SourceLayout is specified for Sources with multiple stamps
-            if _itemWIP.sourceType == .bookletPane || _itemWIP.sourceType == .prestigeBookletPane || _itemWIP.sourceType == .multiValueBookletPane || _itemWIP.sourceType == .multiValueCoil {
-//                _check( testAttempted: ( (_itemWIP.subSources.columns == 0) || (_itemWIP.subSources.rows == 0) ), message: "Source Layout is not a valid layout ... (rows=\(_itemWIP.subSources.rows ) columns=\(_itemWIP.subSources.columns )) \n")
-                if !(_check( testAttempted: ( (_itemWIP.subSources.columns == 0) || (_itemWIP.subSources.rows == 0) ), message: "Stamp Layout must be specified for multi-value sources.") ) {
-                        // RECOVERY: Put in 1x1 block so that we can proceed
-                    _itemWIP.subSources.initSubSources()
-                        // Make sure it worked
-                    _check( testAttempted: ( (_itemWIP.subSources.columns == 0) || (_itemWIP.subSources.rows == 0) ), message: "Error recovery did not succeed.")
-                }
-                
+            if !_itemWIP.subSources.isSet() {
+                try _itemWIP.subSources.createSourceLayout(rows: 1, columns: 1)
             }
-            
+
             // Check that a Face Value is set
             _check( testAttempted: !_itemWIP.faceValue.isSet(), message: "Face Value not set.")
             
@@ -268,13 +262,13 @@ class StampSourceCompilerSemantics : SemAnalyser {
             _check( testAttempted: !_itemWIP.colour.isSet(), message: "Colour not set.")
         }
         
-        // If its not a multi-value item then use the value and colour for all the stamps
+        // Supply the common value and colour only at positions without an explicit STAMP.
+        // An explicit subsource may override other fields even in a single-value source.
         if !_itemWIP.sourceType.isMultiValue && _itemWIP.sourceType != .defaults {
             var s = SourceRecord()
-            // FIXME: As we add more fields we need to add fields copied here (I think)
             s.colour = _itemWIP.colour
             s.faceValue = _itemWIP.faceValue
-            try _itemWIP.subSources.addIdenticalSubSources(subSource: s)
+            try _itemWIP.subSources.fillMissingSubSources(with: s)
         }
         
         // DOP for Litho stamps (Check not set and default to NotRelavent
@@ -493,17 +487,28 @@ class StampSourceCompilerSemantics : SemAnalyser {
     
     
     func _semDefineSourceLayout() -> Void {
-        
+
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        let columns = Int( myCompiler!.semStack.popAsString() ) ?? 1
+        let columns = Int(myCompiler!.semStack.popAsString())
         myCompiler!.semStack.discardTop() // COLUMNS token
-        let rows = Int( myCompiler!.semStack.popAsString() ) ?? 1
-        _itemWIP.subSources.createSourceLayout(rows: rows, columns: columns)
+        let rows = Int(myCompiler!.semStack.popAsString())
         myCompiler!.semStack.discardTop() // ROWS token
         myCompiler!.semStack.discardTop() // LAYOUT token
+
+        guard let rows, let columns, rows > 0, columns > 0 else {
+            _check(testAttempted: true, message: "Source layout rows and columns must be positive integers.")
+            _itemWIP.subSources = SubSourceStore()
+            return
+        }
+        do {
+            try _itemWIP.subSources.createSourceLayout(rows: rows, columns: columns)
+        } catch {
+            _check(testAttempted: true, message: "\(error)")
+            _itemWIP.subSources = SubSourceStore()
+        }
     }
-    
-    
+
+
     func _semAddDOPEntry() {
         
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
@@ -773,48 +778,35 @@ class StampSourceCompilerSemantics : SemAnalyser {
     }
     
     
-    func _semSubSourceEnd() throws ->Void {
-        
+    func _semSubSourceEnd() throws -> Void {
+
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        
         myCompiler!.semStack.discardTop() // END token
-        
-        // ROW and COLUMN were left on the stack so we process them here
-        
-//        print( _itemWIPSave.subSources )
-        
-        var val = myCompiler!.semStack.popAsString()
-        let column = Int( val )
-        if (column==nil){
-            let s = "Error: Source Layout Item for a Column index (\(val)) cannot be converted to an Int."
-            StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-        }
-        if (column! > _itemWIPSave.subSources.columns) {
-            let s = "Error: Source Layout Column Index(\(column!)) out of range (1...\(_itemWIPSave.subSources.columns))."
-            StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-        }
+
+        let column = Int(myCompiler!.semStack.popAsString())
         myCompiler!.semStack.discardTop() // COLUMN token
-        
-        val = myCompiler!.semStack.popAsString()
-        let row = Int( val )
-        if (row==nil){
-            let s = "Error: Source Layout Item for a Row index (\(val)) cannot be converted to an Int."
-            StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-        }
-        if (row! > _itemWIPSave.subSources.rows) {
-            let s = "Error: Source Layout Row Index(\(row!)) out of range (1...\(_itemWIPSave.subSources.rows))."
-            StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-        }
-        
+        let row = Int(myCompiler!.semStack.popAsString())
         myCompiler!.semStack.discardTop() // ROW token
         myCompiler!.semStack.discardTop() // STAMP token
-        
-        try _itemWIPSave.subSources.addSubSource( subSource: _itemWIP, row: row!, column: column! )
-        
+
+        // Restore the parent even when this STAMP has invalid coordinates.
+        let subSource = _itemWIP
         _itemWIP = _itemWIPSave
+
+        guard let row, let column,
+              row > 0, row <= _itemWIP.subSources.rows,
+              column > 0, column <= _itemWIP.subSources.columns else {
+            _check(testAttempted: true,
+                   message: "STAMP row or column is outside the source layout (one-based coordinates).")
+            return
+        }
+
+        // The DSL is one-based; the in-memory layout is zero-based.
+        try _itemWIP.subSources.addSubSource(subSource: subSource,
+                                             row: row - 1, column: column - 1)
     }
-    
-    
+
+
     func _semAddSourceName() {
         
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
@@ -832,9 +824,6 @@ class StampSourceCompilerSemantics : SemAnalyser {
         
         _itemWIPSave = _itemWIP
         _itemWIP = SourceRecord( )
-        
-        // FIXME: I wish we didnt have to do this but I cannot find a way out without infinite recursion
-        _itemWIP.subSources.initSubSources()
         
         _itemWIP.currency = _itemWIPSave.currency
         

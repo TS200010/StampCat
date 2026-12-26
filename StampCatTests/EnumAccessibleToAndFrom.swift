@@ -114,8 +114,8 @@ final class EnumAccessibleToAndFrom: XCTestCase {
         XCTAssert(ssDBref.recordsCollection[0].sourceFileName.description == "")
         XCTAssert(ssDBref.recordsCollection[0].sourceName.description == "Name to end of line")
         XCTAssert(ssDBref.recordsCollection[0].sourceType.description == "Booklet Pane")
-        // TODO: This is a wierd result 0x1 block...?
-        XCTAssert(ssDBref.recordsCollection[0].subSources.description == "0 x 1 Block")
+        XCTAssertFalse(ssDBref.recordsCollection[0].subSources.isSet())
+        XCTAssertEqual(ssDBref.recordsCollection[0].subSources.description, gUnset)
         XCTAssert(ssDBref.recordsCollection[0].stampsCreated.description == "")
         XCTAssert(ssDBref.recordsCollection[0].valuePositionVertical.description == "High")
         XCTAssert(ssDBref.recordsCollection[0].valuePositionHorizontal.description == "Left")

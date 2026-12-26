@@ -64,9 +64,7 @@ final class TestStampsCreationFromSource: XCTestCase {
     }
 
     func testSingleValuePanePreservesBarcodeDateOverride() throws {
-        // Regression specification: the date can vary even where all stamps
-        // have the same face value. Currently the single-value production path
-        // rebuilds identical subsources and does not apply their overrides.
+        // The date can vary even where all stamps have the same face value.
         let input = """
             BOOKLET bref
             \(stampTestCommonFields())
@@ -94,5 +92,80 @@ final class TestStampsCreationFromSource: XCTestCase {
         XCTAssertTrue(stamps.contains { $0.barCodeDate == inherited })
         XCTAssertTrue(stamps.contains { $0.barCodeDate == override },
                       "Stamp generation must honour an explicit subsource barcode date")
+    }
+
+    func testSingleValuePaneImplicitAndExplicitSubSources() throws {
+        let input = """
+            BOOKLET bref
+            \(stampTestCommonFields())
+            LAYOUT ROWS 1 COLUMNS 3
+            VALUE VI 3p
+            COLOUR Olive
+            BARCODEDATE 2023-6-15
+            ISSUEDATE 2023-6-18
+            PORTRAIT EME
+            PERFEDGES ALLCUT
+            STAMP ROW 1 COLUMN 2 VI 3p Olive
+            BARCODEDATE 2023-6-16
+            PORTRAIT PRE-EME
+            END
+            STAMP ROW 1 COLUMN 3 VI 3p Olive
+            BARCODEDATE NOT-RELAVENT
+            END
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        let source = try result.requireSingleRecord()
+        let inherited = StampCatDate.createBarCodeDateFromUInts(day: 15, month: 6, year: 2023)
+        let override = StampCatDate.createBarCodeDateFromUInts(day: 16, month: 6, year: 2023)
+        let implicit = try XCTUnwrap(source.subSources.getSubSource(row: 0, column: 0))
+        XCTAssertEqual(implicit.faceValue, source.faceValue)
+        XCTAssertEqual(implicit.colour, source.colour)
+        XCTAssertFalse(implicit.barCodeDate.isSet())
+        XCTAssertEqual(try XCTUnwrap(source.subSources.getSubSource(row: 0, column: 1)).portrait, .preEME)
+        XCTAssertEqual(try XCTUnwrap(source.subSources.getSubSource(row: 0, column: 2)).barCodeDate, .notRelavent)
+
+        let collection = try XCTUnwrap(result.records)
+        collection.records[0].catalogueEntry.add(element: "test catalogue")
+        collection.records[0].referencesEntry.add(element: "test reference")
+        collection.records[0].notes = "test notes"
+        var creator = StampItemCreator()
+        let stamps = creator.createStampsFromSources(sourceRecordsCollection: collection).records
+        XCTAssertEqual(stamps.count, 3)
+        XCTAssertEqual(try XCTUnwrap(stamps.first { $0.barCodeDate == inherited }).portrait, .EME)
+        XCTAssertEqual(try XCTUnwrap(stamps.first { $0.barCodeDate == override }).portrait, .preEME)
+        XCTAssertEqual(try XCTUnwrap(stamps.first { $0.barCodeDate == .notRelavent }).portrait, .EME)
+        for stamp in stamps {
+            XCTAssertEqual(stamp.issueDate, source.issueDate)
+            XCTAssertEqual(stamp.catalogueEntry.description, "test catalogue")
+            XCTAssertEqual(stamp.referenceEntry.description, "test reference")
+            XCTAssertEqual(stamp.notes, "test notes")
+            XCTAssertTrue(stamp.perfEdgesStyle.isSet())
+        }
+    }
+
+    func testSheetSubSourceOverride() throws {
+        let input = """
+            SHEET sref
+            \(stampTestCommonFields())
+            LAYOUT ROWS 1 COLUMNS 1
+            VALUE VI 3p
+            COLOUR Olive
+            BARCODEDATE 2023-6-15
+            STAMP ROW 1 COLUMN 1 VI 3p Olive
+            BARCODEDATE 2023-6-16
+            END
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        _ = try result.requireSingleRecord()
+        let collection = try XCTUnwrap(result.records)
+        var creator = StampItemCreator()
+        let stamps = creator.createStampsFromSources(sourceRecordsCollection: collection).records
+        XCTAssertEqual(stamps.count, 1)
+        XCTAssertEqual(try XCTUnwrap(stamps.first).barCodeDate,
+                       StampCatDate.createBarCodeDateFromUInts(day: 16, month: 6, year: 2023))
     }
 }

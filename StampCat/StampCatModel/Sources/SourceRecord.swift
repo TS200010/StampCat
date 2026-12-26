@@ -81,8 +81,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
     
     var sourceName = String( gUnset )
     
-    // FIXME: We also have a SourceLayout which has a SubSourceStore hung off it
-    // ... should we not be using this one?
+    // Position-specific stamp records; the layout starts unset.
     
     var subSources = SubSourceStore()
     

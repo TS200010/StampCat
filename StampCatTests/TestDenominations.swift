@@ -6,12 +6,14 @@
 //
 
 import XCTest
+@testable import StampCat
 
 final class TestDenominations: XCTestCase {
 
-    func TestDenominations()->Void {
-        
-        print("-------------------------START OF DENOMINATIONS TESTS---------------------------")
-        print("-----------------------Tests are included in TestValues-------------------------")
+    func testDenominationCodes() {
+        XCTAssertEqual(denominations.createEnum(from: "VI"), .vi)
+        XCTAssertEqual(denominations.createEnum(from: "NVI"), .nvi)
+        XCTAssertEqual(denominations.createEnum(from: "SI"), .si)
+        XCTAssertEqual(denominations.createEnum(from: "unknown"), .unset)
     }
 }

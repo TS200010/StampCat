@@ -27,6 +27,12 @@ struct StampItemCreator {
         
         for i in 0...sourceRecordsCollection.records.count-1 {
 
+            guard sourceRecordsCollection.records[i].subSources.isSet() else {
+                let s = "Error: Source \(sourceRecordsCollection.records[i].recordKey) has no valid stamp layout."
+                StampCatApp.gGlobalAlert.publish(alert: s, type: .error)
+                continue
+            }
+
             switch sourceRecordsCollection.records[i].sourceType{
                 case .bookletPane:
                     let paneVarieties = _createDOPScreenComboList( record: sourceRecordsCollection.records[i] )
@@ -214,37 +220,41 @@ struct StampItemCreator {
     }
     
     
-    fileprivate func _setValues(source: SourceRecord, destination: inout [[StampRecord]] ) -> Void {
-        
+    fileprivate func _applySubSources(source: SourceRecord, destination: inout [[StampRecord]]) {
         let nCols = source.subSources.columns
         let nRows = source.subSources.rows
-        if (nRows != destination.count) || (nCols != destination[0].count) {
-            let s = "Fatal Error:  Error in Row/Column counts for Multi-Value source items rows-\(nRows) columns-\(nCols)."
-            StampCatApp.gGlobalAlert.publish(alert: s, type: .fatalError )
+        guard nRows > 0, nCols > 0, nRows == destination.count,
+              destination.allSatisfy({ $0.count == nCols }) else {
+            let s = "Fatal Error: Error in Row/Column counts for source items rows-\(nRows) columns-\(nCols)."
+            StampCatApp.gGlobalAlert.publish(alert: s, type: .fatalError)
+            return
         }
 
-        for i in 0...nRows-1 {
-            for j in 0...nCols-1 {
-                    // TODO: This is bloody awful digging in to get the values we need.
-                destination[i][j].faceValue = source.subSources.getSubSource(row: i, column: j)?.faceValue ?? FaceValue()
-                if destination[i][j].faceValue == FaceValue.unset("Unset") {
-                    let s = "Error: FaceValue could not be set at row-\(i) column-\(j). Possibly duplicate row / column numbrering."
-                    StampCatApp.gGlobalAlert.publish(alert: s, type: .error )
+        for i in 0..<nRows {
+            for j in 0..<nCols {
+                let subSource = source.subSources.getSubSource(row: i, column: j)
+                if source.sourceType.isMultiValue {
+                    // A multi-value source must explicitly define each stamp's value and colour.
+                    destination[i][j].faceValue = subSource?.faceValue ?? FaceValue()
+                    if !destination[i][j].faceValue.isSet() {
+                        let s = "Error: FaceValue could not be set at row-\(i) column-\(j). Possibly duplicate row / column numbering."
+                        StampCatApp.gGlobalAlert.publish(alert: s, type: .error)
+                    }
+                    destination[i][j].colour = subSource?.colour ?? StampColour()
+                    if !destination[i][j].colour.isSet() {
+                        let s = "Error: Colour could not be set at row-\(i) column-\(j). Possibly duplicate row / column numbering."
+                        StampCatApp.gGlobalAlert.publish(alert: s, type: .error)
+                    }
                 }
-                destination[i][j].colour = source.subSources.getSubSource(row: i, column: j)?.colour ?? StampColour()
-                if destination[i][j].colour == StampColour.unset("Unset") {
-                    let s = "Error: Colour could not be set at row-\(i) column-\(j). Possibly duplicate row / column numbrering."
-                    StampCatApp.gGlobalAlert.publish(alert: s, type: .error )
-                }
-                if source.subSources.getSubSource(row: i, column: j) != nil {
-                    // Note that only fields that are not .unset are copied so the source is effectively just editing
-                    _copyCommonFieldsFromSource(source: source.subSources.getSubSource(row: i, column: j)!, destination: &destination[i][j])
+                if let subSource {
+                    // Common source fields have already been copied; apply only set attributes.
+                    _copyCommonFieldsFromSource(source: subSource, destination: &destination[i][j])
                 }
             }
         }
     }
-    
-    
+
+
     fileprivate mutating func _addStampsToStampStore( source: inout SourceRecord, stampsToAdd: inout [[StampRecord]]) {
         
         // TODO: Passing in the SourceModel here is poor design
@@ -274,6 +284,7 @@ struct StampItemCreator {
         var stampsWIP = _createEmptyStampItemArray( sourceLayout: source.subSources )
         _copyAllCommonFieldsFromSource( source: source, destination: &stampsWIP )
         _setEdges(source: source, destination: &stampsWIP)
+        _applySubSources(source: source, destination: &stampsWIP)
         _addStampsToStampStore(source: &source, stampsToAdd: &stampsWIP)
 //         return stampsWIP
     }
@@ -284,6 +295,7 @@ struct StampItemCreator {
         var stampsWIP = _createEmptyStampItemArray( sourceLayout: source.subSources ) // Will be 1x1 as this is a sheet
         _copyAllCommonFieldsFromSource( source: source, destination: &stampsWIP )
 //        _setEdges(source: source, destination: &stampsWIP)
+        _applySubSources(source: source, destination: &stampsWIP)
         _addStampsToStampStore(source: &source, stampsToAdd: &stampsWIP)
 //        return stampsWIP
     }
@@ -294,6 +306,7 @@ struct StampItemCreator {
         var stampsWIP = _createEmptyStampItemArray( sourceLayout: source.subSources ) // Will be 1x1 as this is a sheet
         _copyAllCommonFieldsFromSource( source: source, destination: &stampsWIP )
         _setEdges(source: source, destination: &stampsWIP)
+        _applySubSources(source: source, destination: &stampsWIP)
         _addStampsToStampStore(source: &source, stampsToAdd: &stampsWIP)
 //        return stampsWIP
     }
@@ -304,7 +317,7 @@ struct StampItemCreator {
         var stampsWIP = _createEmptyStampItemArray( sourceLayout: source.subSources ) // Will be 1x1 as this is a sheet
         _copyAllCommonFieldsFromSource( source: source, destination: &stampsWIP )
         _setEdges(source: source, destination: &stampsWIP)
-        _setValues(source: source, destination: &stampsWIP)
+        _applySubSources(source: source, destination: &stampsWIP)
         _addStampsToStampStore(source: &source, stampsToAdd: &stampsWIP)
 //        return stampsWIP
     }
@@ -316,7 +329,7 @@ struct StampItemCreator {
         var stampsWIP = _createEmptyStampItemArray( sourceLayout: source.subSources )
         _copyAllCommonFieldsFromSource( source: source, destination: &stampsWIP )
         _setEdges(source: source, destination: &stampsWIP)
-        _setValues(source: source, destination: &stampsWIP)
+        _applySubSources(source: source, destination: &stampsWIP)
         _addStampsToStampStore(source: &source, stampsToAdd: &stampsWIP)
 //        return stampsWIP
     }
@@ -326,26 +339,25 @@ struct StampItemCreator {
         
         if source.backPrint                 != .unset       { destination.backPrint = source.backPrint }
         if source.barCodeDate.isSet()                         { destination.barCodeDate = source.barCodeDate }
-        // FIXME: Why are we overwriting the Catalog Entry
-                                                              destination.catalogueEntry = source.catalogueEntry
+        if source.catalogueEntry.isSet()                    { destination.catalogueEntry = source.catalogueEntry }
         if source.country                   != .unset       { destination.country = source.country }
         // Encoded in the faceValue
         // if source.currency               != .unset       { destination.currency = source.currency }
         
-        if source.colour                    != .unset("")   { destination.colour = source.colour }
+        if source.colour.isSet()                            { destination.colour = source.colour }
         if source.denomination              != .unset       { destination.denomination = source.denomination }
         if source.dop                       != .unset       { destination.dop = source.dop }
         if source.ellipticalPerfType        != .unset       { destination.ellipticalPerfType = source.ellipticalPerfType }
-        if source.faceValue                 != .unset("")   { destination.faceValue = source.faceValue }
+        if source.faceValue.isSet()                         { destination.faceValue = source.faceValue }
         if source.font                      != .unset       { destination.font = source.font }
         if source.gum                       != .unset       { destination.gum = source.gum }
         if source.headType                  != .unset       { destination.headType = source.headType }
-        if source.issueDate                 != .unset("")   { destination.issueDate = source.issueDate }
-        if source.notes                     != gUnset       { destination.notes = source.notes }
+        if source.issueDate.isSet()                         { destination.issueDate = source.issueDate }
+        if !source.notes.isEmpty && source.notes != gUnset  { destination.notes = source.notes }
         if source.sourceName                != gUnset       { destination.sourceName = source.sourceName }
         if source.paneID                    != gUnset       { destination.sourceName = source.paneID }
         if source.paper                     != .unset       { destination.paper = source.paper }
-        if source.perfEdgesStyle.unset                      { destination.perfEdgesStyle = source.perfEdgesStyle }
+        if source.perfEdgesStyle.isSet()                    { destination.perfEdgesStyle = source.perfEdgesStyle }
         if source.perforation               != .unset       { destination.perforation = source.perforation }
         
         // TODO: --- Phosphor will need to be broken out when we implement Prestige Booklets
@@ -357,7 +369,7 @@ struct StampItemCreator {
         if source.portrait                  != .unset       { destination.portrait = source.portrait }
         if source.printer                   != .unset       { destination.printer = source.printer }
         if source.printingMethod            != .unset       { destination.printingMethod = source.printingMethod }
-                                                              destination.referenceEntry = source.referencesEntry 
+        if source.referencesEntry.isSet()                   { destination.referenceEntry = source.referencesEntry }
         if source.regionalSymbolType        != .unset       { destination.regionalSymbolType = source.regionalSymbolType }
         if source.screenedValue             != .unset       { destination.screenedValue = source.screenedValue }
         if source.securityCode              != .unset       { destination.securityCode = source.securityCode }
@@ -367,7 +379,7 @@ struct StampItemCreator {
         if source.valuePositionHorizontal   != .unset       { destination.valuePositionHorizontal = source.valuePositionHorizontal }
         if source.valueShape                != .unset       { destination.valueShape = source.valueShape }
         if source.varnish                   != .unset       { destination.varnish = source.varnish }
-        if source.withdrawalDate            != .unset("")   { destination.withdrawalDate = source.withdrawalDate }
+        if source.withdrawalDate.isSet()                    { destination.withdrawalDate = source.withdrawalDate }
     }
     
 }
