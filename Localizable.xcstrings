@@ -47,9 +47,6 @@
     "<-- Select Features" : {
 
     },
-    "①" : {
-
-    },
     "① Sort Order" : {
 
     },
@@ -158,9 +155,6 @@
     "Enter Pattern details:" : {
 
     },
-    "Error" : {
-
-    },
     "Error: nCols %lld xyGridContent.fieldsSelectionData.selectedFields.count %lld" : {
       "localizations" : {
         "en" : {
@@ -190,9 +184,6 @@
 
     },
     "Fields" : {
-
-    },
-    "Fixed String" : {
 
     },
     "Generate Stamp List" : {
@@ -256,9 +247,6 @@
 
     },
     "No Selector Policy selected." : {
-
-    },
-    "Nothing to show" : {
 
     },
     "Notify Me About:" : {
@@ -361,9 +349,6 @@
 
     },
     "Stamps Count:          \t\t%lld" : {
-
-    },
-    "Start" : {
 
     },
     "Taxonomy Name:         \t\t%@" : {
