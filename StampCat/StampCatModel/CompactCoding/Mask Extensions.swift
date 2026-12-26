@@ -34,10 +34,10 @@ extension StampCatDate{ static let withdrawalDateMask:UInt64 = 0b1111_1111_1111_
 extension gums                     { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0111 }
 extension papers                   { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0111_1000 }
 extension phLayouts                { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0111_1000_0000 }
-extension phInks                   { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0011_1000_0000_0000 }
-extension phWidths                 { static let mask: UInt64 = 0b0000_0000_0000_0000_0011_1100_0000_0000_0000 }
-extension printers                 { static let mask: UInt64 = 0b0000_0000_0000_0011_1100_0000_0000_0000_0000 }
-extension printingMethods          { static let mask: UInt64 = 0b0000_0000_0011_1100_0000_0000_0000_0000_0000 }
+extension phInks                   { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0111_1000_0000_0000 }
+extension phWidths                 { static let mask: UInt64 = 0b0000_0000_0000_0000_0111_1000_0000_0000_0000 }
+extension printers                 { static let mask: UInt64 = 0b0000_0000_0000_0111_1000_0000_0000_0000_0000 }
+extension printingMethods          { static let mask: UInt64 = 0b0000_0000_0111_1000_0000_0000_0000_0000_0000 }
 
 // MARK: --- Features Group 2
 extension backPrints               { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0111 }

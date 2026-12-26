@@ -440,14 +440,16 @@ final class TestEnums: XCTestCase {
             testSimpleEnum( strIn: "UNSET",        expectedStr: "Unset",           enumIn: phWidths.unset,        expectedEnumCCVal: 0 )
             testSimpleEnum( strIn: "4mm",          expectedStr: "4mm",             enumIn: phWidths.width4mm,     expectedEnumCCVal: 1 )
             testSimpleEnum( strIn: "4.5mm",        expectedStr: "4.5mm",           enumIn: phWidths.width45mm,    expectedEnumCCVal: 2 )
-            testSimpleEnum( strIn: "8mm",          expectedStr: "8mm",             enumIn: phWidths.width8mm,     expectedEnumCCVal: 3 )
-            testSimpleEnum( strIn: "9mm",          expectedStr: "9mm",             enumIn: phWidths.width9mm,     expectedEnumCCVal: 4 )
-            testSimpleEnum( strIn: "9.5mm",        expectedStr: "9.5mm",           enumIn: phWidths.width95mm,    expectedEnumCCVal: 5 )
-            testSimpleEnum( strIn: "ALL-OVER",     expectedStr: "All Over",        enumIn: phWidths.allOver,    expectedEnumCCVal: 6 )
-            testSimpleEnum( strIn: "ALLOVER",      expectedStr: "All Over",        enumIn: phWidths.allOver,    expectedEnumCCVal: 6 )
-            testSimpleEnum( strIn: "NOTRELAVENT",  expectedStr: "Not Relavent",    enumIn: phWidths.notRelavent,    expectedEnumCCVal: 7 )
-            testSimpleEnum( strIn: "NOT-RELAVENT",  expectedStr: "Not Relavent",    enumIn: phWidths.notRelavent,    expectedEnumCCVal: 7 )
-            let e = phWidths.reCreateFromCompactCode(val: 8)         // Out of range... e will be .unset
+            testSimpleEnum( strIn: "7.5mm",          expectedStr: "7.5mm",             enumIn: phWidths.width75mm,     expectedEnumCCVal: 3 )
+            testSimpleEnum( strIn: "8mm",          expectedStr: "8mm",             enumIn: phWidths.width8mm,     expectedEnumCCVal: 4 )
+            testSimpleEnum( strIn: "9mm",          expectedStr: "9mm",             enumIn: phWidths.width9mm,     expectedEnumCCVal: 5 )
+            testSimpleEnum( strIn: "9.5mm",        expectedStr: "9.5mm",           enumIn: phWidths.width95mm,    expectedEnumCCVal: 6 )
+            testSimpleEnum( strIn: "13.5mm",        expectedStr: "13.5mm",           enumIn: phWidths.width135mm,    expectedEnumCCVal: 7 )
+            testSimpleEnum( strIn: "ALL-OVER",     expectedStr: "All Over",        enumIn: phWidths.allOver,    expectedEnumCCVal: 8 )
+            testSimpleEnum( strIn: "ALLOVER",      expectedStr: "All Over",        enumIn: phWidths.allOver,    expectedEnumCCVal: 8 )
+            testSimpleEnum( strIn: "NOTRELAVENT",  expectedStr: "Not Relavent",    enumIn: phWidths.notRelavent,    expectedEnumCCVal: 9 )
+            testSimpleEnum( strIn: "NOT-RELAVENT",  expectedStr: "Not Relavent",    enumIn: phWidths.notRelavent,    expectedEnumCCVal: 9 )
+            let e = phWidths.reCreateFromCompactCode(val: 10)         // Out of range... e will be .unset
             let e1: phWidths = phWidths()       // Init sets to .unset
             XCTAssert(e==e1)
         }
@@ -537,21 +539,23 @@ final class TestEnums: XCTestCase {
             testSimpleEnum( strIn: "UNSET",                expectedStr: "Unset",             enumIn: sizes.unset,           expectedEnumCCVal: 0 )
             testSimpleEnum( strIn: "SZ20x24",              expectedStr: "20x24mm",           enumIn: sizes.sz20x24,         expectedEnumCCVal: 1 )
             testSimpleEnum( strIn: "Sz20x24",              expectedStr: "20x24mm",           enumIn: sizes.sz20x24,         expectedEnumCCVal: 1 )
-            testSimpleEnum( strIn: "SZ29x34",              expectedStr: "29½x34½mm",         enumIn: sizes.sz29x34,         expectedEnumCCVal: 2 )
-            testSimpleEnum( strIn: "Sz29x34",              expectedStr: "29½x34½mm",         enumIn: sizes.sz29x34,         expectedEnumCCVal: 2 )
-            testSimpleEnum( strIn: "SZ29x40",              expectedStr: "29½x40mm",          enumIn: sizes.sz29x40,         expectedEnumCCVal: 3 )
-            testSimpleEnum( strIn: "Sz29x40",              expectedStr: "29½x40mm",          enumIn: sizes.sz29x40,         expectedEnumCCVal: 3 )
-            testSimpleEnum( strIn: "SZ24x24",              expectedStr: "24x24mm",           enumIn: sizes.sz24x24,         expectedEnumCCVal: 4 )
-            testSimpleEnum( strIn: "Sz24x24",              expectedStr: "24x24mm",           enumIn: sizes.sz24x24,         expectedEnumCCVal: 4 )
-            testSimpleEnum( strIn: "SZ29x24",              expectedStr: "29½x24mm",          enumIn: sizes.sz29x24,         expectedEnumCCVal: 5 )
-            testSimpleEnum( strIn: "Sz29x24",              expectedStr: "29½x24mm",          enumIn: sizes.sz29x24,         expectedEnumCCVal: 5 )
-            testSimpleEnum( strIn: "SZ38x30",              expectedStr: "38½x30mm",          enumIn: sizes.sz38x30,         expectedEnumCCVal: 6 )
-            testSimpleEnum( strIn: "Sz38x30",              expectedStr: "38½x30mm",          enumIn: sizes.sz38x30,         expectedEnumCCVal: 6 )
-            testSimpleEnum( strIn: "SZ30x35",              expectedStr: "30x35½mm",          enumIn: sizes.sz30x35,         expectedEnumCCVal: 7 )
-            testSimpleEnum( strIn: "Sz30x35",              expectedStr: "30x35½mm",          enumIn: sizes.sz30x35,         expectedEnumCCVal: 7 )
-            testSimpleEnum( strIn: "SZ59x65",              expectedStr: "59x65mm",           enumIn: sizes.sz59x65,         expectedEnumCCVal: 8 )
-            testSimpleEnum( strIn: "Sz59x65",              expectedStr: "59x65mm",           enumIn: sizes.sz59x65,         expectedEnumCCVal: 8 )
-            let e = sizes.reCreateFromCompactCode(val: 9)         // Out of range... e will be .unset
+            testSimpleEnum( strIn: "SZ24x20",              expectedStr: "24x20mm",           enumIn: sizes.sz24x20,         expectedEnumCCVal: 2 )
+            testSimpleEnum( strIn: "Sz24x20",              expectedStr: "24x20mm",           enumIn: sizes.sz24x20,         expectedEnumCCVal: 2 )
+            testSimpleEnum( strIn: "SZ29x34",              expectedStr: "29½x34½mm",         enumIn: sizes.sz29x34,         expectedEnumCCVal: 4 )
+            testSimpleEnum( strIn: "Sz29x34",              expectedStr: "29½x34½mm",         enumIn: sizes.sz29x34,         expectedEnumCCVal: 4 )
+            testSimpleEnum( strIn: "SZ29x40",              expectedStr: "29½x40mm",          enumIn: sizes.sz29x40,         expectedEnumCCVal: 5 )
+            testSimpleEnum( strIn: "Sz29x40",              expectedStr: "29½x40mm",          enumIn: sizes.sz29x40,         expectedEnumCCVal: 5 )
+            testSimpleEnum( strIn: "SZ24x24",              expectedStr: "24x24mm",           enumIn: sizes.sz24x24,         expectedEnumCCVal: 3 )
+            testSimpleEnum( strIn: "Sz24x24",              expectedStr: "24x24mm",           enumIn: sizes.sz24x24,         expectedEnumCCVal: 3 )
+            testSimpleEnum( strIn: "SZ29x24",              expectedStr: "29½x24mm",          enumIn: sizes.sz29x24,         expectedEnumCCVal: 6 )
+            testSimpleEnum( strIn: "Sz29x24",              expectedStr: "29½x24mm",          enumIn: sizes.sz29x24,         expectedEnumCCVal: 6 )
+            testSimpleEnum( strIn: "SZ38x30",              expectedStr: "38½x30mm",          enumIn: sizes.sz38x30,         expectedEnumCCVal: 7 )
+            testSimpleEnum( strIn: "Sz38x30",              expectedStr: "38½x30mm",          enumIn: sizes.sz38x30,         expectedEnumCCVal: 7 )
+            testSimpleEnum( strIn: "SZ30x35",              expectedStr: "30x35½mm",          enumIn: sizes.sz30x35,         expectedEnumCCVal: 8 )
+            testSimpleEnum( strIn: "Sz30x35",              expectedStr: "30x35½mm",          enumIn: sizes.sz30x35,         expectedEnumCCVal: 8 )
+            testSimpleEnum( strIn: "SZ59x65",              expectedStr: "59x65mm",           enumIn: sizes.sz59x65,         expectedEnumCCVal: 9 )
+            testSimpleEnum( strIn: "Sz59x65",              expectedStr: "59x65mm",           enumIn: sizes.sz59x65,         expectedEnumCCVal: 9 )
+            let e = sizes.reCreateFromCompactCode(val: 10)         // Out of range... e will be .unset
             let e1: sizes = sizes()          // Init sets to .unset
             XCTAssert(e==e1)
         }
@@ -647,9 +651,35 @@ final class TestEnums: XCTestCase {
         }
     }
 
+    func testFeatures1CompactCoding() {
+        var occupied: UInt64 = 0
+
+        func check<Field: EnumAccessible>(_ type: Field.Type) where Field.T == Field {
+            let mask = type.mask
+            XCTAssertEqual(occupied & mask, 0, "Overlapping mask for \(type)")
+            occupied |= mask
+            for value in type.allCases {
+                for initial in [UInt64.min, UInt64.max] {
+                    var word = initial
+                    word.setBits(mask: mask, newValue: value.getOrdinalValue)
+                    XCTAssertEqual(word & ~mask, initial & ~mask)
+                    let code = word.getBits(mask: mask)
+                    XCTAssertEqual(code, value.getOrdinalValue, "\(type).\(value)")
+                    XCTAssertEqual(type.reCreateFromCompactCode(val: code), value)
+                }
+            }
+        }
+
+        check(gums.self)
+        check(papers.self)
+        check(phLayouts.self)
+        check(phInks.self)
+        check(phWidths.self)
+        check(printers.self)
+        check(printingMethods.self)
+    }
+
     func testPhosphorInkMappings() {
-        // Enum/description checks are independent of the unresolved compact-code
-        // mask: 15 ink states cannot currently round-trip through three bits.
         XCTAssertEqual(phInks.createEnum(from: "UNSET"), .unset)
         for testCase in phosphorInkTestCases {
             let value = phInks.createEnum(from: testCase.input)
