@@ -1,0 +1,146 @@
+# StampCat source schema
+
+This is the logical input schema for physical-source research, derived from the compiled [DSL grammar](../Resources/StampsGrammer.txt), the [semantic analyser](../StampCat/StampSourceCompilerFIles/StampSourceCompilerSemantics.swift), the [source record](../StampCat/StampCatModel/Sources/SourceRecord.swift) and its [field types](../StampCat/StampCatModel/SourceAndStampFields/). It describes the field vocabulary and valid values at commit `e6e0257`. The older copies of the grammar are not authoritative.
+
+The column names below select one canonical spelling from the DSL, rather than creating a separate column for every alias. Enumerated values are the canonical DSL spellings verified against the corresponding semantic mappings. Alternate accepted spellings in the grammar are mapped to the same value; they are not additional varieties. The schema is a first definition for review, not yet an implemented XLSX importer or validator.
+
+## 1. Physical-source identity and metadata
+
+A source row describes a physical production source. Use the following logical metadata alongside its DSL attributes.
+
+| Column | Type / values | Meaning and implementation |
+| --- | --- | --- |
+| SourceID | Non-empty text | Immutable physical-source identifier; emitted as the identifier following the source-type keyword. The project-wide ID format is still to be agreed. |
+| SourceType | Enumeration: `SHEET`, `BOOKLET`, `MULTIVALUEBOOKLET`, `PRESTIGEBOOKLET`, `COIL`, `MULTIVALUECOIL` | Selects the corresponding DSL entry. In current StampCat, the booklet kinds denote panes. |
+| Provenance | Text | Open Machin evidence references. Initially `Ref-nn`; on later field additions or amendments, `<Ref-nn><Field>`. Not currently a DSL keyword or a stored SourceRecord field. |
+
+The identifier must not be generated from a proprietary catalogue number. The existing CSV importer decorates repeated candidate IDs with a dot suffix using `UniqueSourceID`; this is not an immutable identifier assignment policy for Open Machin and must not be used to silently repair duplicate IDs.
+
+The DSL also supports `DEFAULTS` (a compilation directive, not a physical source) and `VARIANT baseID TOCREATE newID` (copy an existing source and apply overrides). Booklet and coil type keyword aliases are accepted by the grammar. How to represent physical booklets with several panes, variants, and a deletion or withdrawal operation in the research workbook is a separate design decision; do not treat defaults or variants as distinct source types.
+
+## 2. Source attributes
+
+A blank attribute is unknown/unset: do not emit a DSL clause for it or insert an assumed value. An explicit not-relevant state is different from unknown and is valid only where listed. The DSL spelling is `NOT-RELAVENT` (also `NOTRELAVENT` in the corresponding grammar rules). `NONE`, `ABSENT`, `NO-BANDS` and `NOT-RELAVENT` are not interchangeable.
+
+**Subsource** indicates that the same attribute can also be specified inside a DSL `STAMP` block, overriding the common source value.
+
+| Column | Valid canonical DSL cell values / syntax | Subsource |
+| --- | --- | --- |
+| BACKPRINT | `LETTER-D`, `STAR-10`, `STAR-5`, `NOT-RELAVENT` | No |
+| BARCODEDATE | Date (see §3), `NOT-RELAVENT` | Yes |
+| COLOUR | One supported colour token (see §4) | Required in STAMP declaration |
+| COUNTRY | `GB`, `SCOTLAND`, `WALES`, `NI`, `IOM` | No |
+| CURRENCY | `LSD`, `DECIMAL` | Inherited |
+| DOP | `UP`, `DOWN`, `LEFT`, `RIGHT`, `UP-DOWN`, `LEFT-RIGHT`, `NOT-RELAVENT` | No |
+| ELLIPTICALPERFTYPE | `RUGBYBALL`, `SAUSAGE`, `NOT-RELAVENT` | No |
+| FONT | `MATTHEWS`, `GARAMOND` | Yes |
+| GUM | `SA`, `GA`, `PVA`, `PVAD` | No |
+| HEADTYPE | `TYPE-A1`, `TYPE-A2`, `TYPE-A3`, `TYPE-B1`, `TYPE-B2`, `TYPE-B3`, `TYPE-C`, `TYPE-D` | Yes |
+| ISSUEDATE | Date (see §3) | No |
+| LAYOUT | `ROWS n COLUMNS n`, positive integers | No |
+| NAME | Text | No |
+| NOTES | Text | No |
+| PANEID | Text; existing identifier of a pane | No |
+| PAPER | `ACP`, `CONTRACTORS`, `FCP`, `LOWOBA`, `OCP`, `OFNP`, `OFNP-CREAM`, `OFPP`, `PCP`, `PCP1`, `PCP2`, `POP`, `PPP` | No |
+| PERF | `P15x14`, `P14x14`, `P13x13`, `P15x14E`, `P14x14E` | No |
+| PERFEDGES | `ALLCUT` or `LEFT x RIGHT x TOP x BOTTOM x` where each x is `TORN`, `CUT` or `IMPERF` | No |
+| PHLAYOUT | `PB1L`, `PB1R`, `CB`, `PB2`, `PB2-SPLIT`, `PB2-INSETLR`, `PB2-SPLIT-INSETLR`, `ALL-OVER`, `NO-BANDS` | Yes |
+| PHSCREEN | `DPI-150`, `DPI-250`, `DPI-150-250`, `NOT-RELAVENT` | Yes |
+| PHINK | `A`, `B1`, `B2`, `B3`, `AB`, `A2B`, `AY`, `AY2`, `PH-C`, `PH-D`, `PH-D2`, `JET`, `NONE`, `NOT-RELAVENT` | Yes |
+| PHWIDTH | `4mm`, `4.5mm`, `7.5mm`, `8mm`, `9mm`, `9.5mm`, `13.5mm`, `ALL-OVER`, `NOT-RELAVENT` | Yes |
+| PORTRAIT | `PRE-EME`, `EME` | Yes |
+| PRINTER | `BRADBURY`, `CARTOR`, `DELARUE`, `ENSCHEDE`, `HARRISON`, `QUESTA`, `WADDINGTON`, `WALSALL` | No |
+| PRINTINGMETHOD | `PHOTOGRAVURE`, `LITHOGRAPHY`, `ENGRAVED`, `EMBOSSED`, `LETTERPRESS`, `EME` | No |
+| REGIONALSYMBOLTYPE | `TYPE-1`, `TYPE-2`, `NOT-RELAVENT` | No |
+| SCREENED-VALUE | `SCREENED`, `NOT-SCREENED`, `NOT-RELAVENT` | No |
+| SECURITYCODES | `PRESENT`, `ABSENT`, `NOT-RELAVENT` | No |
+| SIZE | `SZ20x24`, `SZ24x20`, `SZ24x24`, `SZ29x24`, `SZ29x34`, `SZ29x40`, `SZ38x30`, `SZ30x35`, `SZ59x65` | No |
+| VALUE | Value with its denomination type (see §5) | Required in STAMP declaration |
+| VALUEPOSITION | Two tokens: vertical `HIGH`, `MIDDLE`, `LOW`; horizontal `LEFT`, `MIDDLE`, `RIGHT` | Yes |
+| VALUESHAPE | `THICK`, `THIN`, `NORMAL`, `LARGE`, `NOT-RELAVENT` | Yes |
+| VARNISH | `NONE`, `ALL-OVER`, `UNDERPB-2MM`, `UNDERPB-4MM`, `NOT-RELAVENT` | Yes |
+| WITHDRAWALDATE | Date (see §3) | No |
+
+There is no independent denomination-type column in the DSL: the first token in `VALUE` establishes VI, NVI or SI. Nor are internal record UUIDs, generated stamps, equivalent-source lists, or source filenames research attributes.
+
+### Important semantic aliases and limitations
+
+- `GUM PVAL` and `GUM PVAC` are accepted but map to the same `PVA` model value. `PAPER NFCP` maps to `OFNP`. These are existing implementation mappings, not a direction to discard differing evidence.
+- `PRINTMETHOD` and `PRINTING-METHOD` are keyword aliases; `GRAVURE` and `LITHO` map to `PHOTOGRAVURE` and `LITHOGRAPHY` respectively.
+- `PHWIDTH 0mm` maps to not relevant. Other numeric widths may be tokenised but are rejected by the semantic mapping unless enumerated above.
+- `PHINK` and `VARNISH` accept a broader mixed-case token syntactically, but the actual Swift enumeration is the validity constraint. The phosphor-ink aliases and descriptions have a known research ambiguity; prefer the explicit ink type rather than inferring it from a colour description.
+- A stock-list notation of one phosphor band without its position cannot be classified as `PB1L`, `PB1R`, or `CB` without additional evidence. Record the evidenced fact without guessing the layout.
+- The `HEADTYPE` and other existing classifier terms are StampCat input capabilities. Their inclusion here is not a grant of rights to import proprietary catalogue designations into Open Machin.
+
+## 3. Dates
+
+Store dates as text to preserve their actual precision and avoid Excel changing them. The current lexer and `BaseDate` code implement full `yyyy-m-d` / `yyyy-mm-dd`, `dd-Mmm-yy` and month-only `Mmm-yy` formats, for example `1980-10-22` or `Nov-80`. A month-only date has no established day; do not manufacture one. A year-only token is recognised by the lexer but rejected by the current date constructor.
+
+The full-date validator currently restricts years to 1967–2023; the two-digit-year conversion also uses 2023 as its cut-off. Extend and test date support before importing dates outside the representable range. Calendar checking is not exhaustive (e.g. leap years). The barcode date is not the official issue date; see [Source and stamp fields](SourceAndStampFields.md).
+
+## 4. Colour tokens
+
+The grammar accepts a mixed-case identifier, but the semantic implementation resolves only the supported tokens in [Colours.swift](../StampCat/StampCatModel/SourceAndStampFields/Colours/Colours.swift). Use the following canonical strings without spaces:
+
+```
+Black, BlackAndCream, Blue, BlueAndDeepBlue, BlueBlack, BrightVermillion,
+Crimson, DarkGreen, DeepFlame, DeepGreyGreen, DeepSepia, Drab, Emerald,
+Flame, LakeBrown, LightTurquoiseBlue, Olive, OrangeAndBlack, OrangeBrown,
+PaleViolet, PeatBrown, Purple, RaspberryRed, SapphireBlue, Sepia,
+Turquoise, Vermillion, Violet
+```
+
+The multi-stamp-pane colour is constructed internally, not a research colour token. Unrecognised colours must not be silently substituted. Extend the supported vocabulary where new, evidenced values require it.
+
+## 5. Face values
+
+The `VALUE` cell contains the denomination prefix and value as a single expression. Set `CURRENCY` before a value-indicated (VI) clause.
+
+| Type | Canonical cell syntax |
+| --- | --- |
+| Decimal value indicated | `VI 12p`, `VI 1/2p`, `VI 1 1/2p`, `VI £1.05` |
+| Pre-decimal value indicated | `VI 6d`, `VI 1/2d`, `VI 1/-`, `VI 1/9`, `VI £1` |
+| Non-value indicator | `NVI FIRST`, `NVI SECOND`, `NVI FIRST-LARGE`, `NVI SECOND-LARGE` |
+| Service indicator | `SI EUROPE`, `SI EUROPE-20G`, `SI EUROPE-40G`, `SI POSTCARD`, `SI WORLDWIDE-20G`, `SI WORLDWIDE-40G`, `SI SPECIALDELIVERY-100G`, `SI SPECIALDELIVERY-500G` |
+
+The examples illustrate syntax, not claims about particular stamp issues. NVI and SI are internally decimal. The money parser and compact coding impose their own representation limits; do not use Excel numeric values that lose currency, halfpenny or service-indicator information.
+
+## 6. Position-specific stamp attributes
+
+The DSL is hierarchical. A simple flat, one-row-per-source workbook cannot alone represent all valid records. The logical subsource records contain the parent SourceID, one-based Row and Column, VALUE and COLOUR, and any applicable position-specific overrides marked in §2. The position must be inside the parent layout and unique within that layout.
+
+For example, the source-to-DSL mapping for one explicitly defined position is:
+
+```text
+LAYOUT ROWS 1 COLUMNS 2
+STAMP ROW 1 COLUMN 1 VI 3p Olive
+    BARCODEDATE 2023-6-15
+END
+```
+
+This is an illustrative fragment; other source details and closing directives are omitted. Common attributes are inherited from the physical source and an explicitly set position attribute overrides the common value. An unknown position attribute must not replace a known common attribute.
+
+The current sheet representation requires a 1×1 logical layout; this represents the stamp characteristics, not a claim that the physical sheet contains only one stamp. The layout for booklets and coils must be explicitly defined for compilation. The layout of the XLSX subsource table, handling of multiple panes in a physical booklet and mapping to DSL blocks remain to be agreed before implementation.
+
+## 7. Optional catalogue and reference layer
+
+The following existing DSL fields are text-valued. They are part of the full StampCat grammar but excluded from the core independently compiled Open Machin data unless appropriately authorised:
+
+- Catalogue fields: `MBPCCAT`, `MBPCPANECAT`, `SGSHEETCAT`, `SGBOOKCAT`, `DGCAT`.
+- Reference fields: `MBPCREF`, `SGSHEETREF`, `SGBOOKREF`, `DGREF`, `GJBREF`, `MYREF`.
+
+The compiler collects catalogue and reference strings; these fields are distinct from research provenance and do not establish physical-source identity.
+
+## 8. Research completeness versus compilation completeness
+
+Research records must be permitted to be partial. The current DSL semantic checks require a number of attributes for a complete source (including value/colour, country, currency, printer, printing method, gum, size, perforation and a layout; phosphor information is conditional on the paper). A valid research workbook may not yet contain all of them.
+
+The semantic analyser also applies certain defaults and relationships during compilation, including DOP not relevant for lithographic printing and restrictions on phosphor fields for particular papers. Those inferred values must not be silently inserted as independently evidenced facts in research workbooks.
+
+Do not treat a partial research row as a fully validated compiled source. Required-field checks for final compilation and the permitted research gaps are separate concerns.
+
+## 9. Existing CSV importer and outstanding decisions
+
+[SourceRecordsColl.swift](../StampCat/StampCatModel/Sources/SourceRecordsColl.swift) currently imports CSV rather than XLSX. It uses `*CONTENTS`, `*SOURCEID`, `*DEFAULTS`, `*SYNONYMS`, `*HEADERS`, `*PANEID` and `*POSTOFFICEID` directives; it emits non-empty cells as DSL clauses. Workbook-specific aliases found in existing CSV files are not universal DSL columns. It does not itself enforce this schema, safely parse quoted CSV cells, preserve independent provenance, or support arbitrary structured subsource rows.
+
+Before the schema becomes the executable contract for Open Machin, establish the physical-source ID format, the exact placement of source and subsource rows in XLSX files, the initial required column order and provenance ingestion, and the incremental-update rules. When the DSL or semantic mappings change, review and update this schema alongside them.
