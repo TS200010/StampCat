@@ -47,11 +47,13 @@ struct SCView: View {
                         )
                     }
                 } .if( gViewCheck ) { view in view.border( .red )}
-                  .alert("\(StampCatApp.gGlobalAlert.alert)", isPresented: $gGlobalAlert.isFatalAlert) {
+                  .alert(alertTypes.fatalError.rawValue, isPresented: $gGlobalAlert.isFatalAlert) {
                      Button("OK", role: .cancel ) {
-                        StampCatApp.gGlobalAlert.reset()
+                        gGlobalAlert.reset()
                         modelFSM.overrideInspector(inspector: .log)
-                    } .frame(maxWidth: 500)
+                    }
+                } message: {
+                    Text(verbatim: gGlobalAlert.fatalMessage)
                 }
                 
                 Spacer()

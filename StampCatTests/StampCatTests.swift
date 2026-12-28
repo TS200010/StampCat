@@ -421,3 +421,24 @@ final class PhilatelicSignatureTests: XCTestCase {
         ])
     }
 }
+
+final class GlobalAlertTests: XCTestCase {
+    func testImportLogPreservesFirstFatalMessageUntilDismissed() {
+        let count = GlobalAlert.fatalErrorCount
+        defer { GlobalAlert.fatalErrorCount = count }
+        let alerts = GlobalAlert()
+        alerts.publish(alert: "Import started", type: .information)
+        XCTAssertFalse(alerts.isFatalAlert)
+        alerts.publish(alert: "Missing headers", type: .fatalError)
+        alerts.publish(alert: "Compilation failed", type: .fatalError)
+        alerts.publish(alert: "Collection destroyed", type: .information)
+        XCTAssertTrue(alerts.isFatalAlert)
+        XCTAssertEqual(alerts.fatalMessage, "Missing headers")
+        XCTAssertEqual(alerts.alertLog.count, 4)
+        alerts.reset()
+        XCTAssertFalse(alerts.isFatalAlert)
+        XCTAssertTrue(alerts.fatalMessage.isEmpty)
+        alerts.publish(alert: "Cannot read file", type: .fatalError)
+        XCTAssertEqual(alerts.fatalMessage, "Cannot read file")
+    }
+}

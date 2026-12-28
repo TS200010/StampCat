@@ -71,9 +71,7 @@ class GlobalAlert: ObservableObject{
     
     @Published var logChanged: Bool = false
     
-    var alert: String = ""
-    
-    private var type: alertTypes = .information
+    private(set) var fatalMessage = ""
     
     static var fatalErrorCount = 0
     
@@ -101,15 +99,16 @@ class GlobalAlert: ObservableObject{
         if gPrintAlertsToConsole {
             print( alert )
         }
-        self.alert = type.rawValue
-        self.type = type
-        removeSlashChars()
         let entry = LogEntry( entry: /*getTime() + " " +*/ alert )
         self.alertLog.append( entry )
         self.logChanged = true
         if type == .fatalError {
             GlobalAlert.fatalErrorCount += 1
-            self.isFatalAlert = true
+            // Import may log more entries before SwiftUI presents the first error.
+            if !isFatalAlert {
+                fatalMessage = alert
+                isFatalAlert = true
+            }
             if GlobalAlert.fatalErrorCount == 10 {
 //                exit(0)
             }
@@ -132,21 +131,11 @@ class GlobalAlert: ObservableObject{
     
     func reset(){
         
-        self.alert = ""
+        fatalMessage = ""
         self.isFatalAlert = false
         self.logChanged = false
-        self.type = .information
     }
-    
-    
-    private func removeSlashChars() -> Void {
-        
-        // Hack to tidy up the message as I cannot figure out how to stop \ characters
-        // accumulating as compile errors ripple out as recursion unwinds for compile errors
-        alert = alert.replacingOccurrences(of: "\\n", with: "WQX")  // Save a real newline
-        alert = alert.replacingOccurrences(of: "\\", with: "")      // Replace the rubbish
-        alert = alert.replacingOccurrences(of: "WQX", with: "\n\n") // Now put newline back
-    }
+
 }
 
 
