@@ -31,6 +31,7 @@ struct StampSourceCompilerTokenList : TokenListTraits {
         ("[0-9]B",                          { (s:String) in return .terminalSymbol(.ExactKeyword(s)) } ), // For Ph Bands
         ("[A-Za-z][a-z][a-zA-Z0-9\\&\\-]*",   { (s:String) in return .terminalSymbol(.Identifier(s)) }),
         ("[A-Z][A-Z0-9][A-Z0-9\\-\\:]*",    { (s:String) in return .terminalSymbol(.ExactKeyword(s)) }),
+        ("[A-Z](?=\\s|$|#|:)",    { (s:String) in return .terminalSymbol(.ExactKeyword(s)) }),
         ("£[0-9./-]*",                      { (s:String) in return .terminalSymbol(.Amount(s)) } ),
         ("[0-9]{1,2} 1/2p",                 { (s:String) in return .terminalSymbol(.Amount(s)) } ),
         ("1/2d",                            { (s:String) in return .terminalSymbol(.Amount(s)) } ),

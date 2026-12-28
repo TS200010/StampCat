@@ -29,6 +29,7 @@ struct StampSourceGrammerTokenList : TokenListTraits {
         ("P[0-9]{2}x([0-9]){2}E*",          { (s:String) in return .terminalSymbol(.AnyKeyword(s)) } ), // For Perfs
         ("[A-Z][A-Za-z][0-9]{2}x[0-9]{2}",  { (s:String) in return .terminalSymbol(.AnyKeyword(s)) } ), // For Sizes
         ("[A-Z][A-Z0-9][A-Z0-9\\-\\:]*",    { (s:String) in return .terminalSymbol(.AnyKeyword(s)) }),
+        ("[A-Z](?=\\s|$|#|:)",    { (s:String) in return .terminalSymbol(.AnyKeyword(s)) }),
         ("£[0-9./-]*",                      { (s:String) in return .terminalSymbol(.Amount(s)) } ),
         ("[0-9]mm",                         { (s:String) in return .terminalSymbol(.Width(s)) } ),
         ("[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}",  { (s:String) in return .terminalSymbol(.Date(s)) } ),

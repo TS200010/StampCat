@@ -41,10 +41,22 @@ final class TestPhosphor: XCTestCase {
         }
     }
 
+    func testStandaloneKeywordsAlongsideExistingTokens() {
+        let lexer = Lexer(stringToParse: "A Apple AY Sz20x24 2023-6-16 3p Z",
+                          tokenList: StampSourceCompilerTokenList())
+        let expected: [Token] = [
+            .terminalSymbol(.ExactKeyword("A")), .terminalSymbol(.Identifier("Apple")),
+            .terminalSymbol(.ExactKeyword("AY")), .terminalSymbol(.ExactKeyword("Sz20x24")),
+            .terminalSymbol(.Date("2023-6-16")), .terminalSymbol(.Amount("3p")),
+            .terminalSymbol(.ExactKeyword("Z"))
+        ]
+        for token in expected {
+            XCTAssertEqual(lexer.advanceToNextToken(), token)
+        }
+    }
+
     func testInkAliases() throws {
-        // Standalone A and C aliases require the separate lexer review (issue #3).
-        let dslCases = phosphorInkTestCases.filter { !["A", "C"].contains($0.input) }
-        for testCase in dslCases {
+        for testCase in phosphorInkTestCases {
             let input = "PHLAYOUT CB\nPHWIDTH 9mm\nPHINK \(testCase.input)"
             let record = try compileStampTestDSL(stampAttributeTestDSL(input)).requireSingleRecord()
             XCTAssertEqual(record.phLayout, .cb, input)
