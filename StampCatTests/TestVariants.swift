@@ -85,8 +85,10 @@ END-OF-STAMPS
         ssDBrec.perforation = .perf14x14E
         ssDBrec.recordKey  = "bref2"
         ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection[0] == ssDBref.recordsCollection[0])
-        XCTAssert(ssDB.recordsCollection[1] == ssDBref.recordsCollection[1])
+        XCTAssertEqual(ssDB.recordsCollection[0].id, ssDBref.recordsCollection[0].id)
+        XCTAssert(ssDB.recordsCollection[0].isPhilatelicallyIdentical(to: ssDBref.recordsCollection[0]))
+        XCTAssertEqual(ssDB.recordsCollection[1].id, ssDBref.recordsCollection[1].id)
+        XCTAssert(ssDB.recordsCollection[1].isPhilatelicallyIdentical(to: ssDBref.recordsCollection[1]))
         XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
 
 

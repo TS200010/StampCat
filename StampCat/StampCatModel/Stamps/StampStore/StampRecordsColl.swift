@@ -9,7 +9,7 @@ import Foundation
 
 
 @Observable
-final class StampRecordsCollection:  Codable, Equatable, EnumAccessibleRecordsCollection, HasDiscriminatorPolicy, HasSelectorPolicy, HasTaxonomy, HasAName {
+final class StampRecordsCollection:  Codable, Hashable, EnumAccessibleRecordsCollection, HasDiscriminatorPolicy, HasSelectorPolicy, HasTaxonomy, HasAName {
     
     typealias Record = StampRecord
     

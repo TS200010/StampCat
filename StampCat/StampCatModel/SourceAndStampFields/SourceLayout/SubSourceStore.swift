@@ -17,6 +17,12 @@ struct SubSourceStore: Equatable, CustomStringConvertible, Codable {
         subSources = []
     }
 
+    var philatelicSignature: Self {
+        var copy = self
+        copy.subSources = subSources.map { row in row.map { $0?.philatelicSignature } }
+        return copy
+    }
+
     var rows: Int { subSources.count }
     var columns: Int { subSources.first?.count ?? 0 }
 

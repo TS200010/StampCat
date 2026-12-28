@@ -12,6 +12,9 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
     // MARK: --- Public
     
     // MARK: --- Internal Properties
+
+    // New stored properties participate in philatelic comparison by default.
+    // If a field is philatelically irrelevant, reset it on the copy in `philatelicSignature`.
     
     var backPrint = backPrints()
     
@@ -107,15 +110,8 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
     init( initValues: SourceRecord ) {
     
         self = initValues
-        
-        // ***
-//        print( initValues.subSources )
-//        print( self.subSources )
-        
-        self.id = UUID()
     }
-    
-    
+
     init( sourceType: sourceTypes ) {
     
         self.sourceType = sourceType
@@ -595,18 +591,29 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
         }
     }
     
-    // MARK: --- Equatable Conformance
-    // Note this cannot be refactored to EnumAccessibleRecord owing to Swift limitation
-    // https://github.com/apple/swift-evolution/blob/main/proposals/0091-improving-operators-in-protocols.md
-    static func == (lhs: SourceRecord, rhs: SourceRecord) -> Bool {
-        let a = lhs.getAllFieldValuesForEquatable()
-        let b = rhs.getAllFieldValuesForEquatable()
-        return a == b
+    private static let signatureDefaults = SourceRecord()
+
+    /// Clears identity, metadata and derived links on a temporary copy so that
+    /// `==` compares the remaining philatelic fields without changing the original.
+    /// The same rules apply recursively to each subsource.
+    var philatelicSignature: SourceRecord {
+        let defaults = Self.signatureDefaults
+        var copy = self
+        copy.recordKey = defaults.recordKey
+        copy.name = defaults.name
+        copy.sourceName = defaults.sourceName
+        copy.notes = defaults.notes
+        copy.catalogueEntry = defaults.catalogueEntry
+        copy.sourceFileName = defaults.sourceFileName
+        copy.equivalentSourceList = defaults.equivalentSourceList
+        copy.referencesEntry = defaults.referencesEntry
+        copy.stampsCreated = defaults.stampsCreated
+        copy.subSources = subSources.philatelicSignature
+        return copy
     }
-    
-    
+
     // MARK: --- Identifiable conformance
-    var id = UUID()
+    var id: RecordKey { recordKey }
     
     
     // MARK: --- EnumAccessibleRecord conformance

@@ -25,6 +25,9 @@ typealias RecordKey = String
 /// the reference is resolved to a description of that property {field).
 protocol EnumAccessibleRecord: Codable, CompactCodeable {
     
+    /// A copy stripped of identity, provenance, annotations and derived links.
+    var philatelicSignature: Self { get }
+
     /// Given an  ``EnumAccessibleFieldID`` of a field (property) returns the value of that field as a String.
     /// If the record does not implement the requested property, the string "Field Not Used" is returned.
     /// - Parameter field: ID of a field
@@ -79,29 +82,8 @@ extension EnumAccessibleRecord {
         
         return fieldIDsWIP
     }
-    
-    
-    /// Returns a string represention that can be used by `Equatable` to compare two ``EnumAccessibleRecord``.
-    /// A strict `Equatable` comparison would not yield valid results as we want `Equatable` to be a Philatelic comparison.
-    /// - Returns: A String.
-    func getAllFieldValuesForEquatable( ) -> String {
-        
-        // For comparison of records we do not want the keys (and potentially any other
-        // non philatelitic stuff) to be part of the comparison
-        // ... thus we do not want the recordKey, sourceList and aliases to be included
-        // FIXME: We also need to treat Value as a special case otherwise 1/2p is in the wrong place in a sort
-        var sWIP: String = ""
-        for field in EnumAccessibleFieldID.allCases {
-            if recordContainsField( field: field ) {
-                if (field != .recordKey) && (field != .sourceList) && (field != .aliases) && (field != .sourceName) && (field != .sourceFileName ){
-                    sWIP = sWIP + "\n" +  getFieldValueAsStringFromEnum( field: field )
-                }
-            }
-        }
-        return sWIP
+
+    func isPhilatelicallyIdentical(to other: Self) -> Bool where Self: Equatable {
+        philatelicSignature == other.philatelicSignature
     }
-    
 }
-
-
-

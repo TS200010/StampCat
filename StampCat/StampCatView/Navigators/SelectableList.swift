@@ -7,7 +7,9 @@
 
 import SwiftUI
 
-protocol HasAName: Hashable, Identifiable {
+/// Gives identifiable items a shared, editable name for display in the navigator.
+/// `SelectableList` requires `Hashable` separately because it uses each item as a list ID.
+protocol HasAName: Identifiable {
     
     var name: String { get set }
 }

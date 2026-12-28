@@ -16,17 +16,13 @@ extension StampRecordsCollection {
         name = selectorPolicy!.name
         selectorPolicy!.isLocked = true
         _unsetFieldsNotSelected()
-        var seen: Set< String > = []
+        var seen: Set<StampRecord> = []
         var result: [ StampRecord ] = []
         for element in records {
-            if seen.insert( element.getAllFieldValuesForEquatable() ).inserted {
+            if seen.insert( element.philatelicSignature ).inserted {
                 result.append(element)
-            } else {
-                for i in 0...result.count-1 {
-                    if element == result[ i ] {
-                        result[ i ].aliases.append(stamp: element.recordKey)
-                    }
-                }
+            } else if let i = result.firstIndex(where: { element.isPhilatelicallyIdentical(to: $0) }) {
+                result[i].aliases.append(stamp: element.recordKey)
             }
         }
         stampsHaveBeenSelected = true

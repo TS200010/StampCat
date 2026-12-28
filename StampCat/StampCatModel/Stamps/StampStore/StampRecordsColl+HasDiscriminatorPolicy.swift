@@ -30,22 +30,6 @@ extension StampRecordsCollection {
             return
         }
         
-        // MARK: --- Remove Duplicates and set Aliases
-        //        var seen: Set< String > = []
-        //        var result: [ StampRecord ] = []
-        //        for element in records {
-        //            if seen.insert( element.getAllFieldValuesForEquatable() ).inserted {
-        //                result.append(element)
-        //            } else {
-        //                for i in 0...result.count-1 {
-        //                    if element == result[ i ] {
-        //                        result[ i ].aliases.append(stamp: element.recordKey)
-        //                    }
-        //                }
-        //            }
-        //        }
-        //        records = result
-        
         // MARK: --- Determine the Discriminators
         let fvList = getFaceValuesList()
         if ( fvList.isEmpty ) {

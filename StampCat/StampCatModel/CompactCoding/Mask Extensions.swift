@@ -67,6 +67,7 @@ extension valueShapes              { static let mask: UInt64 = 0b0000_0111_0000_
 
 
 // MARK: --- To Categorise
+// Note this is a feature of a Source not a Stamp. One st
 extension sourceTypes             { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_1111 }
 
 

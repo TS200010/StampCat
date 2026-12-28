@@ -113,6 +113,9 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
     // MARK: --- Public
 
     // MARK: --- Internal Properties
+
+    // New stored properties participate in philatelic comparison by default.
+    // If a field is philatelically irrelevant, reset it on the copy in `philatelicSignature`.
     
     var aliases = Aliases()
     
@@ -394,17 +397,29 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
 //        [.phInk]
 //    ]
     
-    // MARK: --- Equatable conformance
-    
-    // Note this cannot be refactored to EnumAccessibleRecord owing to Swift limitation
-    // https://github.com/apple/swift-evolution/blob/main/proposals/0091-improving-operators-in-protocols.md
-    static func == (lhs: StampRecord, rhs: StampRecord) -> Bool {
-        
-        let a = lhs.getAllFieldValuesForEquatable()
-        let b = rhs.getAllFieldValuesForEquatable()
-        return a == b
+    // Reuse one default stamp so all comparison copies share the same UUID.
+    private static let signatureDefaults = StampRecord()
+
+    /// Clears identity, metadata and derived links on a temporary copy so that
+    /// `==` compares the remaining philatelic fields without changing the original.
+    /// The selector also uses this copy to detect duplicates before adding aliases.
+    var philatelicSignature: StampRecord {
+        let defaults = Self.signatureDefaults
+        var copy = self
+        copy.recordKey = defaults.recordKey
+        copy.name = defaults.name
+        copy.sourceName = defaults.sourceName
+        copy.notes = defaults.notes
+        copy.catalogueEntry = defaults.catalogueEntry
+        copy.id = defaults.id
+        copy.aliases = defaults.aliases
+        copy.sourceList = defaults.sourceList
+        copy.referenceEntry = defaults.referenceEntry
+        copy.stampList = defaults.stampList
+        copy.discriminator = defaults.discriminator
+        return copy
     }
-    
+
     // MARK: --- Identifiable conformance
     
     var id = UUID()
@@ -425,14 +440,4 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
     // MARK: --- HasSelector conformance
     
 //    var stampSelector: StampSelector = StampSelector()
-    
-    // MARK: --- Hashable Conformance
-    
-    func hash(into hasher: inout Hasher) {
-        
-        return hasher.combine( id  )
-    }
 }
-
-
-

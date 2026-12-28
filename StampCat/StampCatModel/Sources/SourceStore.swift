@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 @Observable
-final class SourceStore: XYGridPresentableProtocol, Identifiable, Equatable {
+final class SourceStore: XYGridPresentableProtocol, Identifiable {
     
     typealias XYGridPresentableCollection = SourceRecordsCollection
     
@@ -33,13 +33,6 @@ final class SourceStore: XYGridPresentableProtocol, Identifiable, Equatable {
         self.recordsCollection = recordsCollection
         self.fieldsSelectionData = FieldsSelectionData(highlightColour: Color("TableYellow"), selectedFieldsDefault: [.empty])
     }
-    
-    // Equatablle Conformance
-    
-    static func == (lhs: SourceStore, rhs: SourceStore) -> Bool {
-        lhs.recordsCollection == rhs.recordsCollection
-    }
-
     
     func setColumnWidths() -> Void {
         fieldsSelectionData.setColumnWidths( fromCollection: recordsCollection )

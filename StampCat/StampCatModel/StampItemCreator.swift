@@ -92,7 +92,7 @@ struct StampItemCreator {
     private func _findItem( stamp: StampRecord ) -> Bool {
         
         for item in stampRecordsWIP {
-            if item == stamp {
+            if item.isPhilatelicallyIdentical(to: stamp) {
                 return true
             }
         }
@@ -142,7 +142,7 @@ struct StampItemCreator {
     private mutating func _addAsSourceToExistingStamp( sourceID: String, stamp: StampRecord ) -> Void {
         
         for i in 0...stampRecordsWIP.count-1 {
-            if stampRecordsWIP[i] == stamp {
+            if stampRecordsWIP[i].isPhilatelicallyIdentical(to: stamp) {
                 stampRecordsWIP[i].sourceList.add( element: sourceID )
                 return
             }

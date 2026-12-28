@@ -8,50 +8,8 @@
 import Foundation
 import SwiftUI
 
-//protocol FieldsSelectable {
-//    
-//}
-
-
-
-//class SourceRecordsCollection: EnumAccessibleRecordsCollection {
-//    
-//    
-//    // MARK: --- EnumAccessibleRecordsCollection Conformance
-//
-//    typealias Record = SourceRecord
-//    
-//    var records: [ Record ] = []
-//    
-//    var id: UUID = UUID()
-//    
-//    
-//    // MARK: --- Equatable Conformance
-//    
-//    static func == (lhs: SourceRecordsCollection, rhs: SourceRecordsCollection) -> Bool {
-//        lhs === rhs
-//    }
-//    
-//
-//    // MARK: --- HasAName Conformance
-//    
-//    var createdOn: Date = .now
-//    
-//    var name: String = gUnset
-//
-//    
-//    // MARK: --- Hashable Conformance
-//    
-//    func hash(into hasher: inout Hasher) {
-//        
-//        return hasher.combine( id  )
-//    }
-//    
-//}
-
-
 @Observable
-final class SourceRecordsCollection: CompilerConstructable, Equatable, EnumAccessibleRecordsCollection  {
+final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecordsCollection  {
 
 
     // MARK: --- EnumAccessibleRecordsCollection Conformance
@@ -77,12 +35,6 @@ final class SourceRecordsCollection: CompilerConstructable, Equatable, EnumAcces
             records[ i ] = newValue
         }
     }
-    
-    static func == (lhs: SourceRecordsCollection, rhs: SourceRecordsCollection) -> Bool {
-        
-        lhs.records == rhs.records
-    }
-    
     init( records: [ SourceRecord ] ) {
         
         self.records = records
@@ -130,14 +82,6 @@ final class SourceRecordsCollection: CompilerConstructable, Equatable, EnumAcces
             }
         }
         return nil
-    }
-    
-    
-    // MARK: --- Hashable Conformance
-    
-    func hash(into hasher: inout Hasher) {
-        
-        hasher.combine( id )
     }
     
     init( name: String ) {

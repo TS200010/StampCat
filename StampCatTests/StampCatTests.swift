@@ -210,3 +210,214 @@ func stampTestMultiValuePane(columns: Int, attributes: String = "", stamps: Stri
     END-OF-STAMPS
     """
 }
+
+
+// Compiler fixtures compare exposed fields in order, including annotations
+// and references, but ignore generated keys and source provenance.
+extension SourceRecordsCollection: Equatable {
+    static func == (lhs: SourceRecordsCollection, rhs: SourceRecordsCollection) -> Bool {
+        lhs.records.elementsEqual(rhs.records) { left, right in
+            EnumAccessibleFieldID.allCases.allSatisfy { field in
+                switch field {
+                case .recordKey, .sourceList, .aliases, .sourceName, .sourceFileName:
+                    return true
+                default:
+                    return left.getFieldValueAsStringFromEnum(field: field)
+                        == right.getFieldValueAsStringFromEnum(field: field)
+                }
+            }
+        }
+    }
+}
+
+final class RecordIdentityTests: XCTestCase {
+    func testSourceIDFollowsAssignedKey() {
+        var source = SourceRecord()
+        XCTAssertEqual(source.id, gUnset)
+        source.recordKey = "first"
+        var copy = SourceRecord(initValues: source)
+        XCTAssertEqual(copy.id, "first")
+        copy.recordKey = "second"
+        XCTAssertEqual(copy.id, "second")
+        XCTAssertNotEqual(source, copy)
+        XCTAssertTrue(source.isPhilatelicallyIdentical(to: copy))
+    }
+
+    func testCompilerReusesSourceIdentifiers() throws {
+        let previous = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previous }
+        let input = """
+        BOOKLET bref
+        PRINTER: BRADBURY
+        END-OF-ENTRY
+        SHEET sref
+        PAPER: LOWOBA
+        END-OF-ENTRY
+        END-OF-STAMPS
+        """
+        func compile() throws -> [RecordKey] {
+            let factory = StampSourcesFactory()
+            try factory.initStampSourcesFactory()
+            return try factory.createSourceRecordsCollection(input: input, type: .string).records.map(\.id)
+        }
+        let ids = try compile()
+        XCTAssertEqual(ids, ["bref", "sref"])
+        XCTAssertEqual(try compile(), ids)
+    }
+
+    func testReplacementKeepsKeyAndChangesContents() {
+        let previous = gRunningTests
+        gRunningTests = true
+        defer { gRunningTests = previous }
+        var original = SourceRecord(sourceType: .sheet)
+        original.recordKey = "sheet1"
+        let collection = SourceRecordsCollection(records: [original])
+        var replacement = original
+        replacement.printer = .bradbury
+        collection.add(record: replacement)
+        XCTAssertEqual(collection.records, [replacement])
+        XCTAssertEqual(collection.records.first?.id, original.id)
+        XCTAssertNotEqual(original, replacement)
+        XCTAssertFalse(original.isPhilatelicallyIdentical(to: replacement))
+    }
+
+    func testSourceJSONUsesOnlyRecordKeyForIdentity() throws {
+        var source = SourceRecord(sourceType: .sheet)
+        source.recordKey = "sheet1"
+        source.printer = .bradbury
+        let data = try JSONEncoder().encode(source)
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertNil(json["id"])
+        XCTAssertEqual(try JSONDecoder().decode(SourceRecord.self, from: data), source)
+        json["id"] = UUID().uuidString
+        let legacy = try JSONSerialization.data(withJSONObject: json)
+        XCTAssertEqual(try JSONDecoder().decode(SourceRecord.self, from: legacy), source)
+    }
+
+    func testSourceLayoutComparesContentsAndIgnoresProvenance() throws {
+        var source = SourceRecord()
+        try source.subSources.createSourceLayout(rows: 1, columns: 1)
+        var child = SourceRecord()
+        try source.subSources.addSubSource(subSource: child, row: 0, column: 0)
+        var copy = source
+        child.sourceFileName = "other.csv"
+        try copy.subSources.addSubSource(subSource: child, row: 0, column: 0)
+        XCTAssertNotEqual(source, copy)
+        XCTAssertTrue(source.isPhilatelicallyIdentical(to: copy))
+        child.paper = .lowoba
+        try copy.subSources.addSubSource(subSource: child, row: 0, column: 0)
+        XCTAssertFalse(source.isPhilatelicallyIdentical(to: copy))
+    }
+
+    func testStampIdentityContentsAndHashing() throws {
+        let stamp = StampRecord()
+        var copy = stamp
+        copy.id = UUID()
+        XCTAssertNotEqual(stamp, copy)
+        XCTAssertTrue(stamp.isPhilatelicallyIdentical(to: copy))
+        copy = stamp
+        copy.notes = "Annotation"
+        copy.sourceList.add(element: "source1")
+        XCTAssertNotEqual(stamp, copy)
+        XCTAssertTrue(stamp.isPhilatelicallyIdentical(to: copy))
+        let decoded = try JSONDecoder().decode(StampRecord.self, from: JSONEncoder().encode(copy))
+        XCTAssertEqual(decoded, copy)
+        XCTAssertEqual(Set([stamp, copy, decoded]).count, 2)
+        copy.printer = .bradbury
+        XCTAssertFalse(stamp.isPhilatelicallyIdentical(to: copy))
+    }
+
+    func testEqualCurrencyMarkersHashConsistentlyInStamps() {
+        var first = StampRecord()
+        first.faceValue = .viValue(.multiValue("first"))
+        var second = first
+        second.faceValue = .viValue(.multiValue("second"))
+        XCTAssertEqual(first, second)
+        XCTAssertEqual(first.hashValue, second.hashValue)
+        XCTAssertEqual(Set([first.philatelicSignature, second.philatelicSignature]).count, 1)
+    }
+
+    func testSelectorAccumulatesAliasesWithoutChangingSignature() {
+        let stamps = ["S1", "S2", "S3"].map { key in
+            var stamp = StampRecord()
+            stamp.recordKey = key
+            stamp.sourceList.add(element: key)
+            return stamp
+        }
+        let collection = StampRecordsCollection(stamps: stamps)
+        collection.selectorPolicy = SelectorPolicy(name: "Mint", depth: .minimumDepth, mintUsed: .mint)
+        collection.selectStamps()
+        XCTAssertEqual(collection.records.map(\.recordKey), ["S1"])
+        XCTAssertEqual(collection.records.first?.aliases.stampList, ["S2", "S3"])
+    }
+}
+
+// Swift cannot infer philatelic relevance. Classify every new stored property
+// here, even if it is never exposed through EnumAccessibleFieldID.
+final class PhilatelicSignatureTests: XCTestCase {
+    private let sharedPhilatelicFields: Set<String> = [
+        "backPrint", "barCodeDate", "colour", "country", "denomination", "dop",
+        "ellipticalPerfType", "faceValue", "font", "gum", "headType", "issueDate",
+        "paper", "perfEdgesStyle", "perforation", "phLayout", "phScreen", "phInk",
+        "phWidth", "portrait", "printer", "printingMethod", "regionalSymbolType",
+        "screenedValue", "securityCode", "size", "sourceType", "valuePositionHorizontal",
+        "valuePositionVertical", "valueShape", "varnish", "withdrawalDate"
+    ]
+
+    private func checkFields<Record: EnumAccessibleRecord & Equatable>(
+        _ original: Record,
+        relevant: Set<String>,
+        excluded: [String: (inout Record) -> Void]
+    ) {
+        let stored = Set(Mirror(reflecting: original).children.compactMap { $0.label })
+        let classified = relevant.union(excluded.keys)
+        for field in stored.subtracting(classified).sorted() {
+            XCTFail("Classify \(Record.self).\(field) as relevant or add an exclusion test and reset it in philatelicSignature.")
+        }
+        for field in classified.subtracting(stored).sorted() {
+            XCTFail("Remove or rename the obsolete classification for \(Record.self).\(field).")
+        }
+        for (field, change) in excluded {
+            let name = "\(Record.self).\(field)"
+            XCTAssertFalse(relevant.contains(field), "\(name) has conflicting classifications.")
+            var changed = original
+            change(&changed)
+            XCTAssertNotEqual(original, changed, "The test must change \(name).")
+            XCTAssertTrue(original.isPhilatelicallyIdentical(to: changed),
+                          "Reset \(name) in philatelicSignature.")
+        }
+    }
+
+    func testSourceFieldClassificationAndExclusions() {
+        checkFields(SourceRecord(), relevant: sharedPhilatelicFields.union([
+            "currency", "paneID", "subSources"
+        ]), excluded: [
+            "recordKey": { $0.recordKey = "S1" },
+            "name": { $0.name = "Example" },
+            "sourceName": { $0.sourceName = "Example" },
+            "notes": { $0.notes = "Example" },
+            "catalogueEntry": { $0.catalogueEntry.add(element: "C1") },
+            "sourceFileName": { $0.sourceFileName = "example.csv" },
+            "equivalentSourceList": { $0.equivalentSourceList.add(element: "S2") },
+            "referencesEntry": { $0.referencesEntry.add(element: "R1") },
+            "stampsCreated": { $0.stampsCreated.append(stamp: "T1") }
+        ])
+    }
+
+    func testStampFieldClassificationAndExclusions() {
+        checkFields(StampRecord(), relevant: sharedPhilatelicFields, excluded: [
+            "recordKey": { $0.recordKey = "T1" },
+            "name": { $0.name = "Example" },
+            "sourceName": { $0.sourceName = "Example" },
+            "notes": { $0.notes = "Example" },
+            "catalogueEntry": { $0.catalogueEntry.add(element: "C1") },
+            "id": { $0.id = UUID() },
+            "aliases": { $0.aliases.append(stamp: "T2") },
+            "sourceList": { $0.sourceList.add(element: "S1") },
+            "referenceEntry": { $0.referenceEntry.add(element: "R1") },
+            "stampList": { $0.stampList.append(stamp: "T2") },
+            "discriminator": { $0.discriminator.fields = [.printer] }
+        ])
+    }
+}

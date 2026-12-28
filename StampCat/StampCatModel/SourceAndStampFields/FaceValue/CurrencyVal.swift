@@ -24,6 +24,20 @@ enum CurrencyVal:  CaseIterable, Equatable, CompactCodeableEnum, HasOrdinalValue
 
 // MARK: *** Equatable Conformance
 extension CurrencyVal {
+    // Equality ignores the payload of unset and multi-value markers.
+    func hash(into hasher: inout Hasher) {
+        switch self {
+        case .unset: hasher.combine(0)
+        case .multiValue: hasher.combine(1)
+        case .lsd(let value):
+            hasher.combine(2)
+            hasher.combine(value)
+        case .decimal(let value):
+            hasher.combine(3)
+            hasher.combine(value)
+        }
+    }
+
     static func == (lhs: CurrencyVal, rhs: CurrencyVal) -> Bool {
         switch (lhs, rhs) {
         case ( let .lsd(vlhs), let .lsd(vrhs) ):
