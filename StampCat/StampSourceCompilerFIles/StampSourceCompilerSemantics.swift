@@ -236,7 +236,8 @@ class StampSourceCompilerSemantics : SemAnalyser {
         // FIXME: Hacky solution below. Ideally we should implement Source and Pane as different stores.
         // FIXME: Doing so however is expensive.
         // If we have a skeleton record we need to fill in fields from a previously defined pane.
-        if let rec = _sourceRecordsCollectionWIP.paneAlreadyDefined( pane: _itemWIP.paneID ) {
+        if _itemWIP.paneID.isSet(),
+           let rec = _sourceRecordsCollectionWIP.paneAlreadyDefined( pane: _itemWIP.paneID ) {
             _itemWIP.copyUnsetFields( from: rec )
         }
         

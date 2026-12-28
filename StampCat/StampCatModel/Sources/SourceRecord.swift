@@ -259,10 +259,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
                 break
                 
             case .sourceLayout:
-                // Not implemented yet
-                let s = "Error: .sourceLayout not yet implemented in copyUnsetFields()."
-                StampCatApp.gGlobalAlert.publish(alert: s, type: .error )
-                break
+                if !subSources.isSet() { subSources = from.subSources }
                 
             case .stampsCreated:
                 // Values will not be set until Stamps are actually created.

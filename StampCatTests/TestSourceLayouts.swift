@@ -96,6 +96,104 @@ final class TestSourceLayouts: XCTestCase {
         }
     }
 
+    func testSharedPaneInheritsUnsetLayout() throws {
+        // Two fully described panes, each reused by two abbreviated sources.
+        // Synthetic data mirrors the DB20 inheritance pattern.
+        let input = """
+            BOOKLET original
+            \(stampTestCommonFields())
+            PANEID SharedPane
+            VALUE VI 3p
+            COLOUR Olive
+            LAYOUT ROWS 2 COLUMNS 5
+            PERFEDGES LEFT TORN RIGHT TORN TOP TORN BOTTOM TORN
+            STAMP ROW 2 COLUMN 5 VI 3p Olive
+            BARCODEDATE 2023-6-16
+            END
+            END-OF-ENTRY
+
+            BOOKLET originalvar
+            \(stampTestCommonFields())
+            PANEID VariantPane
+            VALUE VI 3p
+            COLOUR Olive
+            LAYOUT ROWS 2 COLUMNS 5
+            PERFEDGES LEFT TORN RIGHT CUT TOP CUT BOTTOM CUT
+            STAMP ROW 2 COLUMN 5 VI 3p Olive
+            BARCODEDATE 2023-6-17
+            END
+            END-OF-ENTRY
+
+            BOOKLET reissue
+            PANEID SharedPane
+            END-OF-ENTRY
+
+            BOOKLET reissuevar
+            PANEID VariantPane
+            END-OF-ENTRY
+
+            BOOKLET later
+            PANEID SharedPane
+            END-OF-ENTRY
+
+            BOOKLET latervar
+            PANEID VariantPane
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        XCTAssertFalse(result.rejected, result.diagnosticText)
+        let records = try XCTUnwrap(result.records, result.diagnosticText).records
+        XCTAssertEqual(records.count, 6)
+
+        let groups = [
+            (paneID: "SharedPane", keys: ["original", "reissue", "later"],
+             edges: PerfEdgesStyle(left: .torn, right: .torn, top: .torn, bottom: .torn),
+             barcodeDate: StampCatDate.createBarCodeDateFromUInts(day: 16, month: 6, year: 2023)),
+            (paneID: "VariantPane", keys: ["originalvar", "reissuevar", "latervar"],
+             edges: PerfEdgesStyle(left: .torn, right: .cut, top: .cut, bottom: .cut),
+             barcodeDate: StampCatDate.createBarCodeDateFromUInts(day: 17, month: 6, year: 2023))
+        ]
+        let expectedValue = FaceValue.constructFaceValue(from: "3p", currency: .decimal, denomination: .vi)
+        for group in groups {
+            let original = try XCTUnwrap(records.first { $0.recordKey == group.keys[0] })
+            for key in group.keys {
+                let record = try XCTUnwrap(records.first { $0.recordKey == key }, key)
+                XCTAssertEqual(record.paneID, group.paneID, key)
+                XCTAssertEqual(record.subSources.rows, 2, key)
+                XCTAssertEqual(record.subSources.columns, 5, key)
+                XCTAssertEqual(record.faceValue, expectedValue, key)
+                XCTAssertEqual(record.colour, .colour(.olive), key)
+                XCTAssertEqual(record.perfEdgesStyle, group.edges, key)
+                XCTAssertEqual(record.subSources, original.subSources, key)
+                let stamp = try XCTUnwrap(record.subSources.getSubSource(row: 1, column: 4), key)
+                XCTAssertEqual(stamp.barCodeDate, group.barcodeDate, key)
+            }
+        }
+    }
+
+    func testUnsetPaneIDDoesNotInheritLayout() throws {
+        let input = """
+            BOOKLET original
+            \(stampTestCommonFields())
+            VALUE VI 3p
+            COLOUR Olive
+            LAYOUT ROWS 2 COLUMNS 5
+            END-OF-ENTRY
+
+            BOOKLET unrelated
+            \(stampTestCommonFields())
+            VALUE VI 3p
+            COLOUR Olive
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        XCTAssertTrue(result.rejected)
+        XCTAssertTrue(result.diagnosticText.contains("unrelated - Stamp Layout must be specified"),
+                      result.diagnosticText)
+    }
+
     func testInvalidDSLCoordinates() throws {
         for (row, column) in [(0, 1), (1, 0), (2, 1), (1, 3)] {
             let input = stampTestMultiValuePane(columns: 2, stamps: """
