@@ -49,7 +49,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .none
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -68,7 +68,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .allOver
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -87,7 +87,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .allOver
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -106,7 +106,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .allOver
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -125,7 +125,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .allOver
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -144,7 +144,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .underPB2mm
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -163,7 +163,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .underPB2mm
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -182,7 +182,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .underPB4mm
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)
@@ -201,7 +201,7 @@ final class TestVarnishes: XCTestCase {
         ssDBrec = SourceRecord(sourceType: .bookletPane)
         ssDBrec.phLayout = .cb
         ssDBrec.phWidth = .width9mm
-        ssDBrec.phInk = .typeJet
+        ssDBrec.phInk = .greenYellow
         ssDBrec.varnish = .underPB4mm
         ssDBrec.recordKey  = "bref"
         ssDBref.appendRecord( record: ssDBrec)

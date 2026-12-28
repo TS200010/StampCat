@@ -42,8 +42,8 @@ final class TestPhosphor: XCTestCase {
     }
 
     func testInkAliases() throws {
-        // Standalone A is an enum alias; the separate lexer review is deferred.
-        let dslCases = phosphorInkTestCases.filter { $0.input != "A" }
+        // Standalone A and C aliases require the separate lexer review (issue #3).
+        let dslCases = phosphorInkTestCases.filter { !["A", "C"].contains($0.input) }
         for testCase in dslCases {
             let input = "PHLAYOUT CB\nPHWIDTH 9mm\nPHINK \(testCase.input)"
             let record = try compileStampTestDSL(stampAttributeTestDSL(input)).requireSingleRecord()
@@ -56,9 +56,9 @@ final class TestPhosphor: XCTestCase {
         // The existing DSL accepts mixed-case ink identifiers and the semantic
         // action normalises them to uppercase. Retain the old coverage.
         let mixedCases: [(String, phInks)] = [
-            ("Violet", .typeA), ("Blue", .typeD), ("Green", .typeB1),
-            ("Ph-B2", .typeB2), ("YellowGreen", .typeC), ("Yellow-Green", .typeC),
-            ("LightBlue", .typeD), ("Light-Blue", .typeD)
+            ("Violet", .violet), ("Blue", .blue), ("Blue-Green", .blueGreen),
+            ("Ph-B2", .blue), ("Violet-Y", .violetYellow),
+            ("Violet2-B", .violet2Blue), ("Violet2-B-Bright", .violet2BlueBright)
         ]
         for (alias, expected) in mixedCases {
             let record = try compileStampTestDSL(stampAttributeTestDSL("PHINK \(alias)")).requireSingleRecord()
@@ -93,8 +93,17 @@ final class TestPhosphor: XCTestCase {
             XCTAssertTrue(result.rejected, "Expected rejection: \(input)")
             XCTAssertTrue(result.diagnosticText.contains(diagnostic), result.diagnosticText)
         }
-        let invalidInk = try compileStampTestDSL(stampAttributeTestDSL("PHINK SA"))
-        XCTAssertTrue(invalidInk.rejected, "SA is a gum type, not a phosphor ink")
+        for token in rejectedPhosphorInkTokens {
+            let input = "PHINK \(token)"
+            let result = try compileStampTestDSL(stampAttributeTestDSL(input))
+            XCTAssertTrue(result.rejected, "Expected rejection: \(input)")
+        }
+    }
+
+    func testSAIsResolvedByField() throws {
+        let record = try compileStampTestDSL(stampAttributeTestDSL("GUM SA\nPHINK SA")).requireSingleRecord()
+        XCTAssertEqual(record.gum, .selfAdhesive)
+        XCTAssertEqual(record.phInk, .violet)
     }
 
     // Unlike the isolated parser tests above, these use production checks.

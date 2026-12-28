@@ -9,69 +9,67 @@ import Foundation
 
 // https://www.gbps.org.uk/displays/britains-marvelous-machins/synopsis.pdf
 
-// Different designations exist..
+// Observational PHINK vocabulary; catalogue/designation cross-reference.
+// Preserve the ink distinctions listed by collectors without adding a separate
+// fluorescence characteristic. VIOLET describes the short-wave afterglow;
+// Y/B/YG/GY refer to yellow, blue, yellow-green and green-yellow fluorescence.
+// The "2" designations retain the catalogued A2 formulations as separate types.
 //
-// Gibbons:
-// B1   BluishGreen     Lettalite         To 1961 (Not actually used on Machins)
-// B2   BrightBlue      Lettalite         From 1961 to 1966 (Not actually used on Machins)
-// B3   Violet          Lettalite         From 1965
-// NPI  Violet          New Phosphor Ink  This is MCC and Deegam Type A. Harrisons called it B8.
-// y    Violet + Yellow Flourescence      From 1991 (C = Cartax)
-// b    Violet + Blue Flourescence        From 1995
-// Also documents Novaglow used on 38p Enschede
-// Also documents Green Phosphor on 2 1/2p in 1972
+// DSL                 Gibbons / MCC             Deegam
+// BLUE-GREEN          B1                         B1
+// BLUE                B2                         B2
+// VIOLET              B3                         B3 / SA
+// VIOLET-FAINT        NPI / A                    A
+// VIOLET-Y            C                          AY (formerly C)
+// VIOLET-YG                                     AY2
+// VIOLET-GY                                     AY3
+// VIOLET2-Y                                     A2Y
+// VIOLET-B            b                          AB
+// VIOLET2-B                                     A2B (dull or brightness unspecified)
+// VIOLET2-B-BRIGHT                              A2B bright fluorescence
+// GREEN-YELLOW                                  JET
 //
-// Deegam:
-// Same phosphors/flourescants as Gibbons but uses different terms as below
-// A    Violet          (harder to see without a UV Lamp)
-// AY   Violet  + Yellow Flourescence
-// AB   Violet  + Blue Flourescence
-// Also documents a further distinction A2Y and A2B. A2Y was on 38p Enschede.
-// A2B does not seem to be determinable when examining individual stamps.
-// Also documents an AY3
+// B1 is greenish-blue; recorded on the 1972 2½p phosphor error. B2 is
+// bright blue, retained for completeness although not recorded on Machins.
+// B3/SA: Deegam C6-6 and C6-28 (table, note 3) distinguish gravure B3
+// from the lithographic equivalent SA (sulphanilic acid activator). Their
+// listed UV reactions are the same; printing process is recorded separately.
+// NPI (Harrison B8) is A: its bands are less visible in daylight, not
+// necessarily weaker in UV afterglow.
+// Deegam C6-12 renames C as AY; these are not separate inks.
+// A2Y is recorded on the 38p Enschede issue (Novaglow).
+// AB and A2B are retained even where a single stamp cannot be assigned
+// confidently to one or the other by inspection alone.
+// JET is a greenish-yellow afterglow, distinct from the fluorescence of AY3.
+// Sources differ on whether JET was an error; retain it as a variety.
+// Do not use the unsupported former D and D2 classifications.
 //
-// Machin Collectors Club (MCC):
-// B3   Violet                              From 1967 to 1993
-// A    Violet (Lower daylight visibility)  From 1987
-// C    Violet + Yellow Flourescence        From 1993
-//      Violet + Blue Flourescence          From 1995
-//
-// JET Phosphor (B3 Variety)= Some sources document this as an error, others (Deegam) as intentionl.
-// this is treated as if it were an intentional variety so we sill do so here
-//
-// SUMMARY
-// -------
-//                          Gibbons         Deegam          MCC
-//                          -------         ------          ---
-// Violet                   B3              B3              B3
-// Violet (GreenishYellow)  ?               JET             JET
-// Violet (faint)           NPI             A               A
-// Violet + Yellow Flour    C               AY              C
-// Violet + Blue Flour      -               AB              -
-//
-//
-// Use Gibbons and MCC designations adding type D for Violet + Blue Flourescence
-// Unless we find a more recent designation
 
 enum phInks: String, EnumAccessible {
     
     typealias T = Self
     
-    case unset          = "Unset"
-    case typeB1         = "Blue(B1)"            // Not used on Machins
-    case typeB2         = "Green(B1)"           // Used on 2 1/p in 1972
-    case typeB3         = "Violet(B3)"
-    case typeA          = "Violet(A)"
-    case typeC          = "Violet(A)+YellFlor"
-    case typeD          = "Violet(A2)+BlueFlor"
-    case typeAB         = "AB name tbd"
-    case typeA2B        = "BrightViolet+BlueFlor"
-    case typeAY         = "Violet+YellFlor"
-    case typeAY2        = "Violet(x)+YellFlor"
-    case typeD2         = "LightBlue and Afterglow(D2)" // Where did this come from!
-    case typeJet        = "GreenishYellow(JET)" // Used in 1973 on a number of stamps
-    case notRelavent    = "Not Relavent"
-    case none           = "None"
+    case unset               = "Unset"
+    case blueGreen           = "Blue-Green"
+    case blue                = "Blue"
+    case violet              = "Violet"
+    case violetFaint         = "Violet-Faint"
+    case violetYellow        = "Violet-Y"
+    case violetYellowGreen   = "Violet-YG"
+    case violetGreenYellow   = "Violet-GY"
+    case violet2Yellow       = "Violet2-Y"
+    case violetBlue          = "Violet-B"
+    // Deegam C6-14/15: in September 2015 the A2B pigment changed from
+    // bright to duller blue fluorescence; the phosphor specification was unchanged.
+    // VIOLET2-B covers standard A2B (dull or brightness unspecified);
+    // VIOLET2-B-BRIGHT identifies explicitly recorded bright A2B.
+    // No separate dull designation or fluorescence field: unspecified brightness
+    // must not be interpreted as confirmed dull fluorescence.
+    case violet2Blue         = "Violet2-B"
+    case violet2BlueBright   = "Violet2-B-Bright"
+    case greenYellow         = "Green-Yellow"
+    case notRelavent         = "Not Relavent"
+    case none                = "None"
 }
 
 extension phInks { init(){ self = .unset } }
@@ -88,53 +86,22 @@ extension phInks {
 
 extension phInks {
     static func createEnum( from: String ) -> phInks {
-        switch from {
-            
-//        case "VIOLET": return .typeB3
-            
-        case "VIOLET":              return .typeA
-        case "PH-A":                return .typeA
-        case "A":                   return .typeA
-                
-        case "GREEN":               return .typeB1
-        case "PH-B1":               return .typeB1
-        case "B1":                  return .typeB1
-                
-//        case "BLUE":               return .typeB2
-        case "PH-B2":               return .typeB2
-        case "B2":                  return .typeB2
-                
-        case "PH-B3":               return .typeB3
-        case "B3":                  return .typeB3
-                
-        case "YELLOW":              return .typeC
-        case "YELLOWGREEN":         return .typeC
-        case "YELLOW-GREEN":        return .typeC
-        case "PH-C":                return .typeC
-                
-        case "BLUE":                return .typeD
-        case "LIGHTBLUE":           return .typeD
-        case "LIGHT-BLUE":          return .typeD
-        case "PH-D":                return .typeD
-                
-        case "LIGHTBLUE-AFTERGLOW": return .typeD2
-        case "PH-D2":               return .typeD2
-                
-        case "AB":                  return .typeAB
-        case "A2B":                 return .typeA2B
-        case "AY":                  return .typeAY
-        case "AY2":                 return .typeAY2
-                
-        case "GREENISHYELLOW":      return .typeJet
-        case "GREENISH-YELLOW":     return .typeJet
-        case "JET":                 return .typeJet
-                
-        case "NONE":                return .none
-        case "NOT-RELAVENT":        return .notRelavent
-        case "NOTRELAVENT":         return .notRelavent
-            
-        default:                    return .unset
+        switch from.uppercased() {
+        case "BLUE-GREEN", "B1", "PH-B1": return .blueGreen
+        case "BLUE", "B2", "PH-B2": return .blue
+        case "VIOLET", "B3", "PH-B3", "SA": return .violet
+        case "VIOLET-FAINT", "PH-A", "NPI", "A": return .violetFaint
+        case "VIOLET-Y", "AY", "PH-C", "C": return .violetYellow
+        case "VIOLET-YG", "AY2": return .violetYellowGreen
+        case "VIOLET-GY", "AY3": return .violetGreenYellow
+        case "VIOLET2-Y", "A2Y": return .violet2Yellow
+        case "VIOLET-B", "AB": return .violetBlue
+        case "VIOLET2-B", "A2B": return .violet2Blue
+        case "VIOLET2-B-BRIGHT": return .violet2BlueBright
+        case "GREEN-YELLOW", "JET": return .greenYellow
+        case "NOT-RELAVENT", "NOTRELAVENT", "NOT RELAVENT": return .notRelavent
+        case "NONE": return .none
+        default: return .unset
         }
     }
 }
-

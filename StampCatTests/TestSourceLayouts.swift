@@ -145,7 +145,7 @@ final class TestSourceLayouts: XCTestCase {
         XCTAssertEqual(first.colour, .colour(.olive))
         XCTAssertEqual(first.phLayout, .cb)
         XCTAssertEqual(first.phWidth, .width4mm)
-        XCTAssertEqual(first.phInk, .typeA)
+        XCTAssertEqual(first.phInk, .violetFaint)
         XCTAssertEqual(first.varnish, .allOver)
         XCTAssertEqual(first.portrait, .preEME)
         XCTAssertEqual(first.valueShape, .normal)

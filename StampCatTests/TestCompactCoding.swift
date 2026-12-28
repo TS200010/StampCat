@@ -105,6 +105,17 @@ final class TestCompactCoding: XCTestCase {
         }
     }
 
+    func testA2BVarietiesHaveDistinctCompactCodes() {
+        var standard = StampRecord()
+        standard.phInk = .violet2Blue
+        var bright = standard
+        bright.phInk = .violet2BlueBright
+        XCTAssertNotEqual(standard.getCompactCodedRepresentation(form: .full),
+                          bright.getCompactCodedRepresentation(form: .full))
+        XCTAssertEqual(roundTrip(standard).phInk, .violet2Blue)
+        XCTAssertEqual(roundTrip(bright).phInk, .violet2BlueBright)
+    }
+
     func testDenominationWithoutFaceValue() {
         checkCases(\.denomination)
     }

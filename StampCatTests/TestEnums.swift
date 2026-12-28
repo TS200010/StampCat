@@ -683,7 +683,17 @@ final class TestEnums: XCTestCase {
             XCTAssertEqual(value.rawValue, testCase.description, testCase.input)
             XCTAssertEqual(value.description, testCase.description, testCase.input)
         }
-        XCTAssertEqual(phInks.createEnum(from: "SA"), .unset)
+        XCTAssertEqual(Set(phosphorInkTestCases.map { $0.value }), Set(phInks.allCases.filter { $0 != .unset }))
+        XCTAssertEqual(phInks.allCases.count, 15)
+        for value in phInks.allCases {
+            XCTAssertEqual(phInks.createEnum(from: value.description), value)
+        }
+        for token in rejectedPhosphorInkTokens {
+            XCTAssertEqual(phInks.createEnum(from: token), .unset, token)
+        }
+        XCTAssertNotEqual(phInks.violetBlue, .violet2Blue)
+        XCTAssertNotEqual(phInks.violet2Blue, .violet2BlueBright)
+        XCTAssertNotEqual(phInks.violetGreenYellow, .greenYellow)
         XCTAssertNotEqual(phInks.none, .notRelavent)
         XCTAssertNotEqual(phInks.none, .unset)
     }
@@ -719,23 +729,47 @@ final class TestEnums: XCTestCase {
 }
 
 
-// Canonical names and aliases from the existing enum. The descriptions record
-// the current implementation, not a resolution of the philatelic research.
+// Canonical designations and documented aliases, with expected display values.
 let phosphorInkTestCases: [(input: String, value: phInks, description: String)] = [
-    ("A", .typeA, "Violet(A)"), ("PH-A", .typeA, "Violet(A)"), ("VIOLET", .typeA, "Violet(A)"),
-    ("B1", .typeB1, "Blue(B1)"), ("PH-B1", .typeB1, "Blue(B1)"), ("GREEN", .typeB1, "Blue(B1)"),
-    ("B2", .typeB2, "Green(B1)"), ("PH-B2", .typeB2, "Green(B1)"),
-    ("B3", .typeB3, "Violet(B3)"), ("PH-B3", .typeB3, "Violet(B3)"),
-    ("YELLOW", .typeC, "Violet(A)+YellFlor"), ("YELLOWGREEN", .typeC, "Violet(A)+YellFlor"),
-    ("YELLOW-GREEN", .typeC, "Violet(A)+YellFlor"), ("PH-C", .typeC, "Violet(A)+YellFlor"),
-    ("BLUE", .typeD, "Violet(A2)+BlueFlor"), ("LIGHTBLUE", .typeD, "Violet(A2)+BlueFlor"),
-    ("LIGHT-BLUE", .typeD, "Violet(A2)+BlueFlor"), ("PH-D", .typeD, "Violet(A2)+BlueFlor"),
-    ("LIGHTBLUE-AFTERGLOW", .typeD2, "LightBlue and Afterglow(D2)"),
-    ("PH-D2", .typeD2, "LightBlue and Afterglow(D2)"),
-    ("AB", .typeAB, "AB name tbd"), ("A2B", .typeA2B, "BrightViolet+BlueFlor"),
-    ("AY", .typeAY, "Violet+YellFlor"), ("AY2", .typeAY2, "Violet(x)+YellFlor"),
-    ("JET", .typeJet, "GreenishYellow(JET)"), ("GREENISHYELLOW", .typeJet, "GreenishYellow(JET)"),
-    ("GREENISH-YELLOW", .typeJet, "GreenishYellow(JET)"),
-    ("NONE", .none, "None"), ("NOT-RELAVENT", .notRelavent, "Not Relavent"),
-    ("NOTRELAVENT", .notRelavent, "Not Relavent")
+    ("BLUE-GREEN", .blueGreen, "Blue-Green"),
+    ("B1", .blueGreen, "Blue-Green"),
+    ("PH-B1", .blueGreen, "Blue-Green"),
+    ("BLUE", .blue, "Blue"),
+    ("B2", .blue, "Blue"),
+    ("PH-B2", .blue, "Blue"),
+    ("VIOLET", .violet, "Violet"),
+    ("B3", .violet, "Violet"),
+    ("PH-B3", .violet, "Violet"),
+    ("SA", .violet, "Violet"),
+    ("VIOLET-FAINT", .violetFaint, "Violet-Faint"),
+    ("PH-A", .violetFaint, "Violet-Faint"),
+    ("NPI", .violetFaint, "Violet-Faint"),
+    ("A", .violetFaint, "Violet-Faint"),
+    ("VIOLET-Y", .violetYellow, "Violet-Y"),
+    ("AY", .violetYellow, "Violet-Y"),
+    ("PH-C", .violetYellow, "Violet-Y"),
+    ("C", .violetYellow, "Violet-Y"),
+    ("VIOLET-YG", .violetYellowGreen, "Violet-YG"),
+    ("AY2", .violetYellowGreen, "Violet-YG"),
+    ("VIOLET-GY", .violetGreenYellow, "Violet-GY"),
+    ("AY3", .violetGreenYellow, "Violet-GY"),
+    ("VIOLET2-Y", .violet2Yellow, "Violet2-Y"),
+    ("A2Y", .violet2Yellow, "Violet2-Y"),
+    ("VIOLET-B", .violetBlue, "Violet-B"),
+    ("AB", .violetBlue, "Violet-B"),
+    ("VIOLET2-B", .violet2Blue, "Violet2-B"),
+    ("A2B", .violet2Blue, "Violet2-B"),
+    ("VIOLET2-B-BRIGHT", .violet2BlueBright, "Violet2-B-Bright"),
+    ("GREEN-YELLOW", .greenYellow, "Green-Yellow"),
+    ("JET", .greenYellow, "Green-Yellow"),
+    ("NOT-RELAVENT", .notRelavent, "Not Relavent"),
+    ("NOTRELAVENT", .notRelavent, "Not Relavent"),
+    ("NONE", .none, "None")
+]
+
+// Former ambiguous or unsupported designations are not silently reinterpreted.
+let rejectedPhosphorInkTokens = [
+    "GREEN", "YELLOW", "YELLOWGREEN", "YELLOW-GREEN", "LIGHTBLUE",
+    "LIGHT-BLUE", "PH-D", "PH-D2", "LIGHTBLUE-AFTERGLOW", "D", "D2",
+    "GREENISHYELLOW", "GREENISH-YELLOW", "VIOLET2-B-DULL", "PINK"
 ]

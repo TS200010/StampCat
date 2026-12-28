@@ -46,7 +46,7 @@ A blank attribute is unknown/unset: do not emit a DSL clause for it or insert an
 | PERFEDGES | `ALLCUT` or `LEFT x RIGHT x TOP x BOTTOM x` where each x is `TORN`, `CUT` or `IMPERF` | No |
 | PHLAYOUT | `PB1L`, `PB1R`, `CB`, `PB2`, `PB2-SPLIT`, `PB2-INSETLR`, `PB2-SPLIT-INSETLR`, `ALL-OVER`, `NO-BANDS` | Yes |
 | PHSCREEN | `DPI-150`, `DPI-250`, `DPI-150-250`, `NOT-RELAVENT` | Yes |
-| PHINK | `A`, `B1`, `B2`, `B3`, `AB`, `A2B`, `AY`, `AY2`, `PH-C`, `PH-D`, `PH-D2`, `JET`, `NONE`, `NOT-RELAVENT` | Yes |
+| PHINK | `BLUE-GREEN`, `BLUE`, `VIOLET`, `VIOLET-FAINT`, `VIOLET-Y`, `VIOLET-YG`, `VIOLET-GY`, `VIOLET2-Y`, `VIOLET-B`, `VIOLET2-B`, `VIOLET2-B-BRIGHT`, `GREEN-YELLOW`, `NONE`, `NOT-RELAVENT` | Yes |
 | PHWIDTH | `4mm`, `4.5mm`, `7.5mm`, `8mm`, `9mm`, `9.5mm`, `13.5mm`, `ALL-OVER`, `NOT-RELAVENT` | Yes |
 | PORTRAIT | `PRE-EME`, `EME` | Yes |
 | PRINTER | `BRADBURY`, `CARTOR`, `DELARUE`, `ENSCHEDE`, `HARRISON`, `QUESTA`, `WADDINGTON`, `WALSALL` | No |
@@ -68,7 +68,7 @@ There is no independent denomination-type column in the DSL: the first token in 
 - `GUM PVAL` and `GUM PVAC` are accepted but map to the same `PVA` model value. `PAPER NFCP` maps to `OFNP`. These are existing implementation mappings, not a direction to discard differing evidence.
 - `PRINTMETHOD` and `PRINTING-METHOD` are keyword aliases; `GRAVURE` and `LITHO` map to `PHOTOGRAVURE` and `LITHOGRAPHY` respectively.
 - `PHWIDTH 0mm` maps to not relevant. Other numeric widths may be tokenised but are rejected by the semantic mapping unless enumerated above.
-- `PHINK` and `VARNISH` accept a broader mixed-case token syntactically, but the actual Swift enumeration is the validity constraint. The phosphor-ink aliases and descriptions have a known research ambiguity; prefer the explicit ink type rather than inferring it from a colour description.
+- `PHINK` and `VARNISH` accept a broader mixed-case token syntactically, but the actual Swift enumeration is the validity constraint. Record the canonical PHINK vocabulary in research workbooks. The DSL also accepts documented catalogue aliases: B1/PH-B1, B2/PH-B2, B3/PH-B3/SA, PH-A/NPI, AY/PH-C, AY2, AY3, A2Y, AB, A2B and JET. Standalone A and C are not supported DSL aliases (lexer issue #3). SA is interpreted according to its field: self-adhesive in GUM, violet ink in PHINK. VIOLET2-B covers standard A2B (dull or unspecified brightness); VIOLET2-B-BRIGHT requires an explicitly recorded bright variety. No separate dull designation.
 - A stock-list notation of one phosphor band without its position cannot be classified as `PB1L`, `PB1R`, or `CB` without additional evidence. Record the evidenced fact without guessing the layout.
 - The `HEADTYPE` and other existing classifier terms are StampCat input capabilities. Their inclusion here is not a grant of rights to import proprietary catalogue designations into Open Machin.
 
