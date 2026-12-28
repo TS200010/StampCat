@@ -120,9 +120,6 @@ final class TestBarCodeDate: XCTestCase {
     }
 
     func testBarcodeDateMerge() {
-        // copyUnsetFields currently also reports unimplemented source-layout
-        // merging. This test focuses on barcode date, and consumes that alert.
-        defer { _ = StampCatApp.gGlobalAlert.consumeErrorAlert() }
         var destination = SourceRecord(sourceType: .sheet)
         var incoming = SourceRecord(sourceType: .sheet)
         destination.recordKey = "base"
