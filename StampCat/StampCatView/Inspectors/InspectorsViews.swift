@@ -16,7 +16,8 @@ struct InspectorsViews: View {
     
     var body: some View {
         
-        if globalAlert.logChanged {
+        // Keep the selected log mounted when another message arrives.
+        if globalAlert.logChanged && modelFSM.inspectorToShow != .log {
             
             LogView().onAppear(
                 perform: { globalAlert.logChanged = false
@@ -94,6 +95,9 @@ struct InspectorsViews: View {
                 case .log:
                     LogView()
                         .font(Font.custom("Menlo", size: 10))
+                        .onChange(of: globalAlert.logChanged, initial: true) { _, changed in
+                            if changed { globalAlert.logChanged = false }
+                        }
                     
                 }
                 

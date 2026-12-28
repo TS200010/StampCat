@@ -5,6 +5,7 @@
 //  Created by Anthony Stanners on 03/04/2023.
 //
 
+import AppKit
 import XCTest
 @testable import StampCat
 
@@ -440,5 +441,28 @@ final class GlobalAlertTests: XCTestCase {
         XCTAssertTrue(alerts.fatalMessage.isEmpty)
         alerts.publish(alert: "Cannot read file", type: .fatalError)
         XCTAssertEqual(alerts.fatalMessage, "Cannot read file")
+    }
+}
+
+final class LogCopyTests: XCTestCase {
+    @MainActor
+    func testCopyOneSeveralAndAllEntriesAsPlainText() {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        let rows = ["First", "Second\ncontinued", "First", "Last"].map { LogEntry(entry: $0) }
+
+        rows.copyEntries(withIDs: [rows[1].id], to: board)
+        XCTAssertEqual(board.string(forType: .string), "Second\ncontinued")
+
+        rows.copyEntries(withIDs: [rows[3].id, rows[0].id, rows[2].id], to: board)
+        XCTAssertEqual(board.string(forType: .string), "First\nFirst\nLast")
+
+        rows.copyEntries(withIDs: Set(rows.map(\.id)), to: board)
+        XCTAssertEqual(board.string(forType: .string), "First\nSecond\ncontinued\nFirst\nLast")
+
+        let previous = board.changeCount
+        rows.copyEntries(withIDs: [], to: board)
+        rows.copyEntries(withIDs: [UUID()], to: board)
+        XCTAssertEqual(board.changeCount, previous)
     }
 }
