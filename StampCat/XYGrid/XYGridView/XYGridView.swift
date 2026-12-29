@@ -14,6 +14,7 @@ struct XYGridView<Content: XYGridPresentableProtocol & Observation.Observable>: 
 
     @State private var rowColState = RowColState()
     @State private var detail: GridRowID?
+    @State private var verticalIndicatorInset: CGFloat = 1
     @FocusState private var gridFocused: Bool
 
     private func select(_ id: GridRowID) {
@@ -73,6 +74,7 @@ struct XYGridView<Content: XYGridPresentableProtocol & Observation.Observable>: 
                                     return .handled
                                 }
                             }
+                            .contentMargins(.trailing, verticalIndicatorInset, for: .scrollIndicators)
                             .onChange(of: rows, initial: true) { _, current in
                                 if let target = selection.reconcile(with: current) {
                                     gridFocused = true
@@ -82,6 +84,14 @@ struct XYGridView<Content: XYGridPresentableProtocol & Observation.Observable>: 
                                 }
                             }
                         }
+                    }
+                    .onGeometryChange(for: CGFloat.self) { geometry in
+                        // Inset only the vertical scrollbar by the width hidden to the right.
+                        guard let viewport = geometry.bounds(of: .scrollView) else { return 1 }
+                        // At zero SwiftUI can retain the previous inset at the far right.
+                        return max(1, geometry.size.width - viewport.maxX)
+                    } action: { inset in
+                        verticalIndicatorInset = inset
                     }
                 }
             }
