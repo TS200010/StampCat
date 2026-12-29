@@ -389,15 +389,21 @@ extension TestStampsCreationFromSource {
         XCTAssertEqual(pane.dop, .dopUD)
         XCTAssertEqual(pane.phScreen, .dpi150250)
         let sources = SourceRecordsCollection(records: [pane])
-        let stamps = generate(sources)
-        XCTAssertEqual(stamps.count, 4)
-        for direction in [dops.dopU, .dopD] {
-            for screen in [phScreens.dpi150, .dpi250] {
-                XCTAssertEqual(stamps.filter { $0.dop == direction && $0.phScreen == screen }.count, 1)
+        // Reuse the same source. If the last combination leaks back into the
+        // booklet, a second generation produces only Down / 250dpi.
+        for pass in 1...2 {
+            let stamps = generate(sources)
+            let context = "Generation \(pass)"
+            XCTAssertEqual(sources[0].dop, .dopUD, context)
+            XCTAssertEqual(sources[0].phScreen, .dpi150250, context)
+            XCTAssertEqual(stamps.count, 4, context)
+            for direction in [dops.dopU, .dopD] {
+                for screen in [phScreens.dpi150, .dpi250] {
+                    let matching = stamps.filter { $0.dop == direction && $0.phScreen == screen }
+                    XCTAssertEqual(matching.count, 1, "\(context): \(direction) / \(screen)")
+                }
             }
         }
-        XCTAssertEqual(sources[0].dop, pane.dop)
-        XCTAssertEqual(sources[0].phScreen, pane.phScreen)
     }
 
     func testRegenerationLeavesOnlyCurrentMasterReferences() throws {
