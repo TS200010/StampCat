@@ -252,3 +252,41 @@ final class TestSourceLayouts: XCTestCase {
         XCTAssertEqual(second.phWidth, .unset)
     }
 }
+
+extension TestSourceLayouts {
+    func testExpandUsesClickedSourceKeyAcrossSorting() throws {
+        var source = SourceRecord(sourceType: .bookletPane)
+        source.recordKey = "clicked"
+        try source.subSources.createSourceLayout(rows: 1, columns: 2)
+        var other = SourceRecord(sourceType: .bookletPane)
+        other.recordKey = "selected"
+        let records = SourceRecordsCollection(records: [other, source])
+        XCTAssertNil(SubSourceWindow(records: records, row: -1))
+        XCTAssertNil(SubSourceWindow(records: records, row: records.count))
+        XCTAssertNil(SubSourceWindow(records: records, row: 0))
+        let request = try XCTUnwrap(SubSourceWindow(records: records, row: 1))
+        XCTAssertEqual(request.sourceKey, "clicked")
+        records.records.reverse()
+        XCTAssertEqual(request, SubSourceWindow(records: records, row: 0))
+        records.records.removeAll()
+        XCTAssertNil(records.findItem(key: request.sourceKey))
+    }
+
+    func testSubSourceWindowsHaveIndependentRowsAndFields() throws {
+        var layout = SubSourceStore()
+        XCTAssertNil(SubSourceHolder(layout: layout))
+        try layout.createSourceLayout(rows: 1, columns: 2)
+        var child = SourceRecord()
+        child.colour = .colour(.olive)
+        try layout.addSubSource(subSource: child, row: 0, column: 0)
+        child.colour = .colour(.sepia)
+        try layout.addSubSource(subSource: child, row: 0, column: 1)
+        let first = try XCTUnwrap(SubSourceHolder(layout: layout))
+        let second = try XCTUnwrap(SubSourceHolder(layout: layout))
+        XCTAssertFalse(first.fieldsSelectionData === second.fieldsSelectionData)
+        first.recordsCollection.records.reverse()
+        XCTAssertEqual(first.recordsCollection[0].colour, .colour(.sepia))
+        XCTAssertEqual(second.recordsCollection[0].colour, .colour(.olive))
+        XCTAssertEqual(layout.getSubSource(row: 0, column: 0)?.colour, .colour(.olive))
+    }
+}

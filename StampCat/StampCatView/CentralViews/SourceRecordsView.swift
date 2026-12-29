@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SourceRecordsView: View {
     
+    @Environment(\.openWindow) private var openWindow
     @Environment(SourceStore.self) var sourceStore
     @Environment(UIState.self)     var uiState
     @Environment(ModelFSM.self)    var modelFSM
@@ -22,7 +23,11 @@ struct SourceRecordsView: View {
     
     var body: some View {
         
-        XYGridView( xyGridContent: sourceStore, tapAction: { row in tapAction( rowTapped: row )} )
+        XYGridView(xyGridContent: sourceStore, tapAction: tapAction, expansion: { row in
+            guard let request = SubSourceWindow(records: sourceStore.recordsCollection, row: row)
+            else { return nil }
+            return { openWindow(value: request) }
+        })
     }
 }
 

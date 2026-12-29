@@ -42,8 +42,6 @@ struct InspectorsViews: View {
                     case .sourceRecordsView:
                         SourceInspector()
                             
-                    case .subSourceRecordsView:
-                        SourceInspector()
                             
                     case .sourceListingView:
                         SourceListingInspector()

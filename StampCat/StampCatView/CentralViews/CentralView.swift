@@ -35,8 +35,6 @@ struct CentralView: View {
                 case .sourceRecordsView:
                     SourceRecordsView()
                         
-                case .subSourceRecordsView:
-                    SubSourceRecordsView()
                     
                 case .masterStampsView:
                     MasterStampsView()

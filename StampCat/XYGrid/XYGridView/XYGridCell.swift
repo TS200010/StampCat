@@ -9,12 +9,6 @@ import SwiftUI
 
 struct XYGridCell<XYGridContentType: XYGridPresentableProtocol & Observation.Observable>: View {
     
-    // MARK: --- Global State Properties
-    // FIXME: HACK: We should not be doing this.
-    // FIXME: Its for feeding back the effect of a tap to select a row.
-    @Environment(UIState.self)   var uiState
-    @Environment(ModelFSM.self)  var modelFSM
-    
     // MARK: --- Injected Properties
     var xyGridContent: XYGridContentType
     var text: String
@@ -22,6 +16,7 @@ struct XYGridCell<XYGridContentType: XYGridPresentableProtocol & Observation.Obs
     var colNum: Int
     @Binding var rowColState: RowColState
     var tapAction: (_ row: Int)->Void
+    var expansion: ((Int) -> (() -> Void)?)? = nil
 
     // MARK: --- Local State Properties
     @State private var showRowPopUp = false
@@ -53,18 +48,7 @@ struct XYGridCell<XYGridContentType: XYGridPresentableProtocol & Observation.Obs
             // MARK: --- Row Selection
             .onTapGesture( count: 1, perform: {
                 tapAction( rowNum )
-                // FIXME: Two Sources of Truth ... need to get out of this somehow.
-                rowColState.rowWasSelected( row: rowNum )
-                
-                // FIXME: Again all part of the same HACK to get the rowNum out of here on a tap gesture
-                // FIXME: Ah!! Perhaps we can pass in a closure to perform when a row is tapped!
-                uiState.selectedStampRecord = ( modelFSM.centralViewToShow == .masterStampsView ?  rowNum : uiState.selectedStampRecord )
-                
-                uiState.selectedStampRecord = ( modelFSM.centralViewToShow == .selectedStampsView ?  rowNum : uiState.selectedStampRecord )
-                
-                uiState.selectedSourceRecord = ( modelFSM.centralViewToShow == .sourceRecordsView ?  rowNum : uiState.selectedSourceRecord )
-                
-                
+                rowColState.rowWasSelected(row: rowNum)
             }) // End OnTapGesture
         
             // This sets the Column Widths bfore the View is displayed
@@ -129,14 +113,9 @@ struct XYGridCell<XYGridContentType: XYGridPresentableProtocol & Observation.Obs
                         xyGridContent.fieldsSelectionData.setColumnWidths( fromCollection: xyGridContent.recordsCollection ) } )
                         { Text("Reset Fields") }
                     
-                    // MARK: --- Expand Row MenuItem
-                    Button ( action: {
-                        modelFSM.overrideCentralView(centralView: .subSourceRecordsView )
-                    } )
-                        { Text("Expand") }
-                    // TODO: Need to disable if there are no sub-source records
-                        .disabled(false)
-                    
+                    if let expand = expansion?(rowNum) {
+                        Button("Expand", action: expand)
+                    }
                 } // End if/else
             }) // End .contextMenu
         

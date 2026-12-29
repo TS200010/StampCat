@@ -24,13 +24,10 @@ enum _Focusable: Hashable {
 // MARK: --- XYGrid
 struct XYGridView<XYGridContentType: XYGridPresentableProtocol & Observation.Observable> : View  {
     
-    // MARK: --- Global State Properties
-    @Environment(UIState.self)   var uiState
-    @Environment(ModelFSM.self)  var modelFSM
-    
     // MARK: --- Injected Properties
     var xyGridContent: XYGridContentType
     var tapAction: (Int)->Void
+    var expansion: ((Int) -> (() -> Void)?)? = nil
     
     // MARK: --- Initialisers
 
@@ -111,7 +108,8 @@ struct XYGridView<XYGridContentType: XYGridPresentableProtocol & Observation.Obs
                                                    xyGridContent: xyGridContent,
                                                    row: i,
                                                    rowColData: $rowColState,
-                                                   tapAction: tapAction )
+                                                   tapAction: tapAction,
+                                                   expansion: expansion )
                                             .focusable( true )
                                             .onKeyPress( keys: [.downArrow, .upArrow] ) { press in
                                                 switch press.key {
@@ -125,8 +123,6 @@ struct XYGridView<XYGridContentType: XYGridPresentableProtocol & Observation.Obs
                                                             }
                                                             tapAction( rowColState.selectedRowNumber! )
                                                             rowColState.rowWasSelected( row: rowColState.selectedRowNumber! )
-                                                            uiState.selectedSourceRecord = ( rowColState.selectedRowNumber! )
-                                                            uiState.selectedStampRecord = ( rowColState.selectedRowNumber! )
                                                             focussedRow = .row(id: rowColState.selectedRowNumber ?? 0)
                                                         }
                                                     case .upArrow:
@@ -136,8 +132,6 @@ struct XYGridView<XYGridContentType: XYGridPresentableProtocol & Observation.Obs
                                                             }
                                                             tapAction( rowColState.selectedRowNumber! )
                                                             rowColState.rowWasSelected( row: rowColState.selectedRowNumber! )
-                                                            uiState.selectedSourceRecord = ( rowColState.selectedRowNumber! )
-                                                            uiState.selectedStampRecord = ( rowColState.selectedRowNumber! )
                                                             focussedRow = .row(id: rowColState.selectedRowNumber ?? 0)
                                                         }
                                                     default:

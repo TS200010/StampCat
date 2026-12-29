@@ -24,7 +24,6 @@ struct CentralViewToolbar: View {
             case .workflowView,
                  .sourceRecordsView,
                  .sourceListingView,
-                 .subSourceRecordsView,
                  .masterStampsView,
                  .selectedStampsView,
                  .selectorPolicyView,
@@ -149,7 +148,6 @@ struct CentralViewToolbar: View {
                     }
                 }
                 
-//                case .subSourceRecordsView:
 //                    HStack {
 //                        
 //                    }

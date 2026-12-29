@@ -22,7 +22,18 @@ final class SubSourceHolder: XYGridPresentableProtocol, Identifiable {
         self.fieldsSelectionData = fieldsSelectionData
     }
     
-        // Needed for testing
+    convenience init?(layout: SubSourceStore) {
+        guard layout.isSet() else { return nil }
+        let records = SourceRecordsCollection(records: layout.getSubSourceRecords())
+        let fields = records.getSetAndUsedFieldIDs()
+        guard !fields.isEmpty else { return nil }
+        self.init(recordsCollection: records,
+                  fieldsSelectionData: FieldsSelectionData(highlightColour: Color("TablePink"),
+                                                           selectedFieldsDefault: fields))
+        setColumnWidths()
+    }
+
+    // Needed for testing
     init(){
         self.recordsCollection = SourceRecordsCollection()
         self.fieldsSelectionData = FieldsSelectionData(highlightColour: Color("TablePink"), selectedFieldsDefault: [.empty])

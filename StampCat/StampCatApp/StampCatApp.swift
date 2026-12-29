@@ -50,7 +50,6 @@ struct StampCatApp: App {
         recordsCollection: SourceRecordsCollection( name: "MasterSourceStore"),
         fieldsSelectionData: FieldsSelectionData(highlightColour: Color("TableBlue"), selectedFieldsDefault: EnumAccessibleFieldID.averageFieldsDepthMint ) )
     
-    @State private var subSourceHolder = SubSourceHolder()
     
     @State private var stampStores = StampStores()
     
@@ -76,7 +75,6 @@ struct StampCatApp: App {
                 .environment( discriminatorPolicyStore )
                 .environment( sourceStore )
                 .environment( stampStores )
-                .environment( subSourceHolder )
             
                 .environment( modelFSM )
                 .environment( uiState )
@@ -145,6 +143,17 @@ struct StampCatApp: App {
             SidebarCommands()
             
         }
+
+        WindowGroup("Sub-Source Records", for: SubSourceWindow.self) { $request in
+            if let request {
+                SubSourceRecordsView(sourceKey: request.sourceKey)
+                    .environment(sourceStore)
+            } else {
+                ContentUnavailableView("No source selected", systemImage: "rectangle.grid.2x2")
+            }
+        }
+        .defaultSize(width: 820, height: 480)
+        .commandsRemoved()
 
         Settings {
             SettingsView()

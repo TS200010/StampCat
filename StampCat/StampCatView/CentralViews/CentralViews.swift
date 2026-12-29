@@ -15,7 +15,6 @@ enum CentralViews: String {
     case workflowView               = "Workflow"
     case sourceListingView          = "Source Listing"
     case sourceRecordsView          = "Source Records"
-    case subSourceRecordsView       = "Sub-Source Records"
     case masterStampsView           = "Master Stamps"
     case selectedStampsView         = "Selected Stamps"
     case catalogView                = "Stamps Catalog"

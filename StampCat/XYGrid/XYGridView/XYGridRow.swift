@@ -14,6 +14,7 @@ struct XYGridRow<XYGridContentType: XYGridPresentableProtocol & Observation.Obse
     var row: Int
     @Binding var rowColData: RowColState
     var tapAction: ( Int )->Void
+    var expansion: ((Int) -> (() -> Void)?)? = nil
     
     var body: some View {
         if xyGridContent.recordsCollection.count>0 {
@@ -29,7 +30,8 @@ struct XYGridRow<XYGridContentType: XYGridPresentableProtocol & Observation.Obse
                                        rowNum: row,
                                        colNum: col,
                                        rowColState: $rowColData,
-                                       tapAction: tapAction
+                                       tapAction: tapAction,
+                                       expansion: expansion
                             ) // End XYGridCell
                         } // End If
                     } // End ForEach
