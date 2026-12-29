@@ -90,10 +90,34 @@ final class TestSourceLayouts: XCTestCase {
         let result = try compileStampTestDSL(input, productionValidation: true)
         XCTAssertTrue(result.rejected)
         XCTAssertTrue(result.diagnosticText.contains("Stamp Layout must be specified"))
-        // Some compiler failures may prevent a collection being returned.
-        if let record = result.records?.records.first {
-            XCTAssertTrue(record.subSources.isOneByOne())
-        }
+        XCTAssertTrue(result.records?.records.isEmpty ?? true)
+    }
+
+    func testInvalidEntryReportsAllMissingPositionsAndAllowsNextSource() throws {
+        let input = """
+            MVBOOKLET incomplete
+            \(stampTestCommonFields())
+            PANEID Pane123
+            LAYOUT ROWS 2 COLUMNS 2
+            STAMP ROW 1 COLUMN 1 VI 3p Olive
+            END
+            STAMP ROW 2 COLUMN 2 VI 5p Sepia
+            END
+            END-OF-ENTRY
+            BOOKLET valid
+            \(stampTestCommonFields())
+            VALUE VI 3p
+            COLOUR Olive
+            LAYOUT ROWS 1 COLUMNS 2
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        XCTAssertTrue(result.rejected)
+        XCTAssertTrue(result.diagnosticText.contains("incomplete - Missing STAMP at ROW 1 COLUMN 2"), result.diagnosticText)
+        XCTAssertTrue(result.diagnosticText.contains("incomplete - Missing STAMP at ROW 2 COLUMN 1"), result.diagnosticText)
+        let records = try XCTUnwrap(result.records, result.diagnosticText)
+        XCTAssertEqual(records.records.map(\.recordKey), ["valid"])
     }
 
     func testSharedPaneInheritsUnsetLayout() throws {

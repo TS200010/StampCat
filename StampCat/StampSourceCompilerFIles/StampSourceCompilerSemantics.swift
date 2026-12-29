@@ -32,6 +32,8 @@ class StampSourceCompilerSemantics : SemAnalyser {
     
     private var _defaultsItem = SourceRecord( sourceType: .defaults)
     
+    // Shared by the entry and its STAMP actions until the next entry starts.
+    private var _itemHasErrors = false
     private var _itemWIP = SourceRecord( sourceType: .unset)
     
     private var _itemWIPSave = SourceRecord( sourceType: .unset)
@@ -131,6 +133,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
     @discardableResult func _check( testAttempted: Bool, message: String ) -> Bool {
         
         if testAttempted {
+            _itemHasErrors = true
             let s = "Error: \(_itemWIP.recordKey) - " + message
             StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
             return false
@@ -141,16 +144,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
     
     private func _saveItemWIP()->Void {
         
-        // Only add new records if the _itemWIP is actually defining a new pane
-        // ... rather than an existing source (eg booklet) with a pane that was defined before
-        // If just a skeleton then add a reference to an earlier record
-        // JUST SAVE THE FIRST OCCURANCE OF THE PANE
-//        if _itemWIP.isSkeleton( ) {
-//            _sourceRecordsCollectionWIP.addItemReference( from: _itemWIP )
-//        } else {
-//            _sourceRecordsCollectionWIP.add( record: _itemWIP )
-//        }
-        
+        guard !_itemHasErrors else { return }
         _sourceRecordsCollectionWIP.add( record: _itemWIP )
         let s = "Source Record created: \(_itemWIP.recordKey) with pane \(_itemWIP.paneID)"
         StampCatApp.gGlobalAlert.publish( alert: s, type: .information)
@@ -160,6 +154,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
     
     private func _startNewItem( type: sourceTypes ){
         
+        _itemHasErrors = false
         _itemWIP = SourceRecord(initValues: _defaultsItem)
         _itemWIP.sourceFileName = myCompiler?.fileBeingCompiled ?? gUnset
         _itemWIP.sourceType = type
@@ -170,6 +165,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
     
     private func _startNewItemFrom( base: SourceRecord, newRecordKey: String ){
         
+        _itemHasErrors = false
         _itemWIP = SourceRecord(initValues: base)
         _itemWIP.recordKey = newRecordKey
         myCompiler!.semStack.discardTop()
@@ -211,7 +207,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
     func _semDefaultsEnd() -> Void {
         
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        _defaultsItem = _itemWIP
+        if !_itemHasErrors { _defaultsItem = _itemWIP }
         myCompiler!.semStack.discardTop() // END-OF-ENTRY token
     }
     
@@ -251,6 +247,16 @@ class StampSourceCompilerSemantics : SemAnalyser {
             } else {
                 _check(testAttempted: !_itemWIP.subSources.isSet(),
                        message: "Stamp Layout must be specified for this source.")
+            }
+            // Validate the actual layout after pane inheritance, before recovery.
+            let layout = _itemWIP.subSources
+            if _itemWIP.sourceType.isMultiValue && layout.isSet() {
+                for row in 0..<layout.rows {
+                    for column in 0..<layout.columns {
+                        _check(testAttempted: layout.getSubSource(row: row, column: column) == nil,
+                               message: "Missing STAMP at ROW \(row + 1) COLUMN \(column + 1)")
+                    }
+                }
             }
             if !_itemWIP.subSources.isSet() {
                 try _itemWIP.subSources.createSourceLayout(rows: 1, columns: 1)
@@ -433,6 +439,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
         let baseRecordKey = myCompiler!.semStack.popAsString()
         let baseRec = _sourceRecordsCollectionWIP.findItem( key: baseRecordKey )
         if ((baseRec?.isEmpty()) == nil){
+            _itemHasErrors = true
             let error = "Cannot create variant \(newRecordKey), base \(baseRecordKey) is not already defined."
             StampCatApp.gGlobalAlert.publish(alert: "\(error)", type: .error)
             return
@@ -701,6 +708,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
 //            default:
                 _itemWIP.phWidth  = phWidths.createEnum( from: s)
         if _itemWIP.phWidth == .unset {
+            _itemHasErrors = true
             let s = "Error: Illegal phosphor width \(s)."
             StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
         }
@@ -844,6 +852,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
         
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
         if _itemWIP.currency == .unset {
+            _itemHasErrors = true
             let s = "Error: Currency has not been defined. Cannot process a Face Value before the Currency is set."
             StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
         }

@@ -167,17 +167,14 @@ final class TestPhosphor: XCTestCase {
         for paper in ["ACP", "LOWOBA", "OFPP"] {
             let result = try compileStampTestDSL(
                 paperDSL(paper, phosphor: incompatible), productionValidation: true)
-            // Production semantics report errors and normalise incompatible data.
+            // Report every incompatible field without publishing the rejected source.
             XCTAssertTrue(result.rejected, "Expected incompatible phosphor error: \(paper)")
             for field in ["Layout", "Ink", "Width", "Screen"] {
                 XCTAssertTrue(result.diagnosticText.contains("Phosphor \(field) cannot be set"),
                               result.diagnosticText)
             }
-            if let record = result.records?.records.first {
-                assertNoBandDefaults(record, paper: paper)
-            } else {
-                XCTFail("Expected the normalised source record for \(paper): \(result.diagnosticText)")
-            }
+            XCTAssertTrue(result.records?.records.isEmpty ?? true,
+                          "Rejected source must not be saved for \(paper)")
         }
     }
 }

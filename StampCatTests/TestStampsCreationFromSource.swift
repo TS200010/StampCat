@@ -63,6 +63,20 @@ final class TestStampsCreationFromSource: XCTestCase {
         XCTAssertEqual(second.paper, .acp)
     }
 
+    func testCompilerRejectsMissingMultiValuePanePosition() throws {
+        // #62: the compiler must reject the incomplete source before stamp generation.
+        let input = stampTestMultiValuePane(columns: 2, attributes: "PANEID Pane123", stamps: """
+            STAMP ROW 1 COLUMN 1 VI 3p Olive
+            END
+            """)
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        XCTAssertTrue(result.rejected, "Compiler accepted an incomplete multi-value pane")
+        XCTAssertTrue(result.diagnosticText.localizedCaseInsensitiveContains("Missing STAMP at ROW 1 COLUMN 2"),
+                      "Expected a diagnostic for the missing second position. \(result.diagnosticText)")
+        XCTAssertTrue(result.records?.records.isEmpty ?? true,
+                      "The incomplete pane must not enter the source collection")
+    }
+
     func testSingleValuePanePreservesBarcodeDateOverride() throws {
         // The date can vary even where all stamps have the same face value.
         let input = """
