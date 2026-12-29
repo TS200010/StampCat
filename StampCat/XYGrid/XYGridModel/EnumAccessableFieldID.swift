@@ -113,7 +113,6 @@ extension EnumAccessibleFieldID {
         .screenedValue,
         .securityCode,
         .size,
-        .sourceType,
         .valuePositionHorizontal,
         .valuePositionVertical,
         .valueShape,

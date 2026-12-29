@@ -29,6 +29,7 @@ struct StringList: CustomStringConvertible, Codable, Hashable {
     }
 
     private var _stringList: [ String ] = []
+    var elements: [String] { _stringList }
     
     func isSet() -> Bool {
         return !( _stringList.count == 0 )

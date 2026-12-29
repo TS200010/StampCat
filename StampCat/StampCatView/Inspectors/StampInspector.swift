@@ -10,6 +10,7 @@ import SwiftUI
 
 struct StampInspector: View {
     
+    @Environment(SourceStore.self) private var sourceStore
     @Environment(StampStores.self) var stampStores
     @Environment(UIState.self)     var uiState
     
@@ -25,7 +26,7 @@ struct StampInspector: View {
                 let stampStore = stampStores[ index ]
                 if let stampStore {
                     
-                    if uiState.selectedStampRecord <= stampStore.recordsCollection.count {
+                    if stampStore.recordsCollection.records.indices.contains(uiState.selectedStampRecord) {
 
                         Text( stampStore.recordsCollection.name )
                             .padding( [.top], 3 )
@@ -107,6 +108,13 @@ struct StampInspector: View {
                             }
                         }
                         
+                        let types = stampStore.recordsCollection[selectedRecord]
+                            .possibleSourceTypes(in: sourceStore.recordsCollection)
+                            .map(\.rawValue).sorted()
+                        if !types.isEmpty {
+                            LabeledContent("Source types", value: types.joined(separator: ", "))
+                        }
+
                         let aliases = stampStore.recordsCollection.getAliases( row: selectedRecord ).description
                         
                         Divider().padding([.leading, .trailing], 30).frame( height: 10 )

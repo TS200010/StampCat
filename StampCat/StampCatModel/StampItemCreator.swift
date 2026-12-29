@@ -19,13 +19,17 @@ struct StampItemCreator {
     
     mutating func createStampsFromSources( sourceRecordsCollection: SourceRecordsCollection ) ->  StampRecordsCollection {
         
+        // A catalogue rebuild owns a fresh set of master keys and both link directions.
+        stampRecordsWIP.removeAll()
+        masterIndex.removeAll()
         guard sourceRecordsCollection.records.count != 0 else {
             let error = StampCatError.attemptedToCreateStampsFromNoSourceRecords
             StampCatApp.gGlobalAlert.publish(alert: "\(error)", type: .error )
             return StampRecordsCollection(name: "Empty Stamp Store")
         }
         
-        for i in 0...sourceRecordsCollection.records.count-1 {
+        for i in sourceRecordsCollection.records.indices {
+            sourceRecordsCollection.records[i].stampsCreated = StampsCreated()
 
             guard sourceRecordsCollection.records[i].subSources.isSet() else {
                 let s = "Error: Source \(sourceRecordsCollection.records[i].recordKey) has no valid stamp layout."
@@ -34,20 +38,21 @@ struct StampItemCreator {
             }
 
             switch sourceRecordsCollection.records[i].sourceType{
-                case .bookletPane:
-                    let paneVarieties = _createDOPScreenComboList( record: sourceRecordsCollection.records[i] )
-                    for pv in paneVarieties {
-                        sourceRecordsCollection.records[i].dop = pv.dop
-                        sourceRecordsCollection.records[i].phScreen = pv.phScreen
-                        _createStampsFromBookletPane( using: &sourceRecordsCollection.records[i] )
+                case .bookletPane, .multiValueBookletPane:
+                    // Expand alternatives on a copy so the next rebuild sees the same source.
+                    var pane = sourceRecordsCollection.records[i]
+                    for variant in _createDOPScreenComboList(record: pane) {
+                        pane.dop = variant.dop
+                        pane.phScreen = variant.phScreen
+                        _createStampsFromBookletPane(using: &pane)
                     }
+                    sourceRecordsCollection.records[i].stampsCreated = pane.stampsCreated
 
                 case .sheet:
                     _createStampsFromSheet( using: &sourceRecordsCollection.records[i] )
                     
                 case .coil:
                     _createStampsFromCoil( using: &sourceRecordsCollection.records[i] )
-                    assert(false)
                     
                 case .prestigeBookletPane:
                     assert(false)
@@ -57,18 +62,6 @@ struct StampItemCreator {
                     
                 case .unset:
                     assert(false)
-                    
-                case .multiValueBookletPane:
-                    let dopSave = sourceRecordsCollection.records[i].dop
-                    let phScreenSave = sourceRecordsCollection.records[i].phScreen
-                    let paneVarieties = _createDOPScreenComboList( record: sourceRecordsCollection.records[i] )
-                    for pv in paneVarieties {
-                        sourceRecordsCollection.records[i].dop = pv.dop
-                        sourceRecordsCollection.records[i].phScreen = pv.phScreen
-                        _createStampsFromMultiValueBookletPane( using: &sourceRecordsCollection.records[i] )
-                    }
-                    sourceRecordsCollection.records[i].dop = dopSave
-                    sourceRecordsCollection.records[i].phScreen = phScreenSave
                     
                 case .multiValueCoil:
                 _createStampsFromMultiValueCoil( using: &sourceRecordsCollection.records[i] )
@@ -89,15 +82,8 @@ struct StampItemCreator {
     
         // MARK: --- Private methods
     
-    private func _findItem( stamp: StampRecord ) -> Bool {
-        
-        for item in stampRecordsWIP {
-            if item.isPhilatelicallyIdentical(to: stamp) {
-                return true
-            }
-        }
-        return false
-    }
+    // Only the physical signature participates in matching. Links can grow independently.
+    private var masterIndex: [StampRecord: Int] = [:]
 
     private func _createDOPScreenComboList( record: SourceRecord ) -> [ (dop:dops, phScreen:phScreens) ]{
         
@@ -139,20 +125,6 @@ struct StampItemCreator {
         return result
     }
     
-    private mutating func _addAsSourceToExistingStamp( sourceID: String, stamp: StampRecord ) -> Void {
-        
-        for i in 0...stampRecordsWIP.count-1 {
-            if stampRecordsWIP[i].isPhilatelicallyIdentical(to: stamp) {
-                stampRecordsWIP[i].sourceList.add( element: sourceID )
-                return
-            }
-        }
-        // Should not get here
-        // TODO: Better error handling
-        assert(false)
-    }
-    
-    
     private func _createEmptyStampItemArray( sourceLayout: SubSourceStore ) -> [[ StampRecord ]] {
         
         // Get the dimensions of the pane from the StampLayout
@@ -172,7 +144,6 @@ struct StampItemCreator {
         for i in 0...nRows-1 {
             for j in 0...nCols-1 {
                 _copyCommonFieldsFromSource( source: source, destination: &destination[i][j] )
-                destination[i][j].sourceList.add(element: source.recordKey)
             }
         }
     }
@@ -257,27 +228,25 @@ struct StampItemCreator {
 
     fileprivate mutating func _addStampsToStampStore( source: inout SourceRecord, stampsToAdd: inout [[StampRecord]]) {
         
-        // TODO: Passing in the SourceModel here is poor design
-        // Add the stamps (or just a reference if they already exist)
-        let nCols = source.subSources.columns
-        let nRows = source.subSources.rows
-        for i in 0...nRows-1 {
-            for j in 0...nCols-1 {
-                if ( _findItem(stamp: stampsToAdd[i][j] ) ){
-//                    print( "Added to existing Stamp" )
-                    _addAsSourceToExistingStamp( sourceID: source.recordKey, stamp: stampsToAdd[i][j] )
+        for row in stampsToAdd {
+            for candidate in row {
+                let signature = candidate.philatelicSignature
+                let index: Int
+                if let existing = masterIndex[signature] {
+                    index = existing
                 } else {
-//                    print( "New Stamp added" )
-                    stampsToAdd[i][j].recordKey = StampRecordsCollection.createNewStampRef()
-                    stampRecordsWIP.append( stampsToAdd[i][j] )
-//                    print( stampRecordsWIP.count )
+                    var master = candidate
+                    master.recordKey = StampRecordsCollection.createNewStampRef()
+                    index = stampRecordsWIP.count
+                    stampRecordsWIP.append(master)
+                    masterIndex[signature] = index
                 }
-                source.addStampThisSourceHasMade(stamp: stampsToAdd[i][j].recordKey)
+                stampRecordsWIP[index].sourceList.add(element: source.recordKey)
+                source.addStampThisSourceHasMade(stamp: stampRecordsWIP[index].recordKey)
             }
         }
     }
-    
-    
+
     mutating fileprivate func _createStampsFromBookletPane( using source: inout SourceRecord ) -> /*[[ StampRecord ]]*/ Void {
         
 //        print( source.recordKey )
@@ -324,17 +293,6 @@ struct StampItemCreator {
     
     
     
-    mutating fileprivate func _createStampsFromMultiValueBookletPane( using source: inout SourceRecord ) -> /*[[ StampRecord ]]*/ Void {
-        
-        var stampsWIP = _createEmptyStampItemArray( sourceLayout: source.subSources )
-        _copyAllCommonFieldsFromSource( source: source, destination: &stampsWIP )
-        _setEdges(source: source, destination: &stampsWIP)
-        _applySubSources(source: source, destination: &stampsWIP)
-        _addStampsToStampStore(source: &source, stampsToAdd: &stampsWIP)
-//        return stampsWIP
-    }
-    
-    
     fileprivate func _copyCommonFieldsFromSource(source: SourceRecord, destination: inout StampRecord ) -> Void {
         
         if source.backPrint                 != .unset       { destination.backPrint = source.backPrint }
@@ -374,7 +332,6 @@ struct StampItemCreator {
         if source.screenedValue             != .unset       { destination.screenedValue = source.screenedValue }
         if source.securityCode              != .unset       { destination.securityCode = source.securityCode }
         if source.size                      != .unset       { destination.size = source.size }
-        if source.sourceType                != .unset       { destination.sourceType = source.sourceType }
         if source.valuePositionVertical     != .unset       { destination.valuePositionVertical = source.valuePositionVertical }
         if source.valuePositionHorizontal   != .unset       { destination.valuePositionHorizontal = source.valuePositionHorizontal }
         if source.valueShape                != .unset       { destination.valueShape = source.valueShape }

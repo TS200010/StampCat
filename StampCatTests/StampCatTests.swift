@@ -359,11 +359,11 @@ final class RecordIdentityTests: XCTestCase {
 final class PhilatelicSignatureTests: XCTestCase {
     private let sharedPhilatelicFields: Set<String> = [
         "backPrint", "barCodeDate", "colour", "country", "denomination", "dop",
-        "ellipticalPerfType", "faceValue", "font", "gum", "headType", "issueDate",
+        "ellipticalPerfType", "faceValue", "font", "gum", "headType",
         "paper", "perfEdgesStyle", "perforation", "phLayout", "phScreen", "phInk",
         "phWidth", "portrait", "printer", "printingMethod", "regionalSymbolType",
-        "screenedValue", "securityCode", "size", "sourceType", "valuePositionHorizontal",
-        "valuePositionVertical", "valueShape", "varnish", "withdrawalDate"
+        "screenedValue", "securityCode", "size", "valuePositionHorizontal",
+        "valuePositionVertical", "valueShape", "varnish"
     ]
 
     private func checkFields<Record: EnumAccessibleRecord & Equatable>(
@@ -392,7 +392,7 @@ final class PhilatelicSignatureTests: XCTestCase {
 
     func testSourceFieldClassificationAndExclusions() {
         checkFields(SourceRecord(), relevant: sharedPhilatelicFields.union([
-            "currency", "paneID", "subSources"
+            "currency", "paneID", "subSources", "sourceType", "issueDate", "withdrawalDate"
         ]), excluded: [
             "recordKey": { $0.recordKey = "S1" },
             "name": { $0.name = "Example" },
@@ -417,7 +417,8 @@ final class PhilatelicSignatureTests: XCTestCase {
             "aliases": { $0.aliases.append(stamp: "T2") },
             "sourceList": { $0.sourceList.add(element: "S1") },
             "referenceEntry": { $0.referenceEntry.add(element: "R1") },
-            "stampList": { $0.stampList.append(stamp: "T2") },
+            "issueDate": { $0.issueDate = StampCatDate.createIssueDateFromUInts(day: 1, month: 2, year: 1980) },
+            "withdrawalDate": { $0.withdrawalDate = StampCatDate.createWithdrawalDateFromUInts(day: 1, month: 2, year: 1981) },
             "discriminator": { $0.discriminator.fields = [.printer] }
         ])
     }

@@ -184,10 +184,6 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
     
     var sourceName = String("")
     
-    var sourceType = sourceTypes()
-    
-    var stampList = StampsCreated()
-    
     var valuePositionHorizontal = valuePositionsHorizontal()
     
     var valuePositionVertical = valuePositionsVertical()
@@ -209,17 +205,15 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         self.id = UUID()
     }
     
-    init( sourceType: sourceTypes )
-    {
-        self.sourceType = sourceType
+    func isEmpty() -> Bool {
+        philatelicSignature == Self.signatureDefaults.philatelicSignature
     }
-    
-    // MARK: --- Internal Methods
-    
-    func isEmpty()->Bool {
-        return sourceType == .unset
+
+    func possibleSourceTypes(in sources: SourceRecordsCollection) -> Set<sourceTypes> {
+        let keys = Set(sourceList.elements)
+        return Set(sources.records.lazy.filter { keys.contains($0.recordKey) }.map { $0.sourceType })
     }
-    
+
     public func getCompactCodedRepresentation( form: CompactCodeableForms ) -> String {
         
         // TODO: Implement CompactCodeableForms
@@ -376,7 +370,7 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         case .sourceName:               return sourceName
         case .sourceLayout:             return EnumAccessibleFieldID.fieldNotUsed
         case .sourceList:              return sourceList.description
-        case .sourceType:               return sourceType.description
+        case .sourceType:               return EnumAccessibleFieldID.fieldNotUsed
         case .stampsCreated:            return EnumAccessibleFieldID.fieldNotUsed
         case .valuePositionVertical:    return valuePositionVertical.description
         case .valuePositionHorizontal:  return valuePositionHorizontal.description
@@ -415,7 +409,8 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         copy.aliases = defaults.aliases
         copy.sourceList = defaults.sourceList
         copy.referenceEntry = defaults.referenceEntry
-        copy.stampList = defaults.stampList
+        copy.issueDate = defaults.issueDate
+        copy.withdrawalDate = defaults.withdrawalDate
         copy.discriminator = defaults.discriminator
         return copy
     }
