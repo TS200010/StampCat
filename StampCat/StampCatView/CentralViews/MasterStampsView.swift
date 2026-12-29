@@ -13,19 +13,14 @@ struct MasterStampsView: View {
     @Environment(UIState.self)     var uiState
     @Environment(ModelFSM.self)    var modelFSM
     
-    func tapAction( rowTapped: Int ) -> Void {
-        
-        uiState.selectedStampRecord = rowTapped
-        // FIXME: Is this OK to do this. seems a bit Hacky
-        modelFSM.overrideInspector(inspector: .contextInspector)
-    }
-    
     var body: some View {
 
         let masterStore = stampStores.getMasterStore()
         
         if masterStore != nil {
-            XYGridView(xyGridContent: masterStore! , tapAction: { row in tapAction( rowTapped: row ) } )
+            XYGridView(xyGridContent: masterStore!, selection: uiState.stampSelection, onSelect: {
+                    modelFSM.overrideInspector(inspector: .contextInspector)
+                })
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
 //            Text(gNothingToShow)

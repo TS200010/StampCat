@@ -16,13 +16,6 @@ struct SelectedStampsView: View {
     
     @Environment(ModelFSM.self)    var modelFSM
     
-    func tapAction( rowTapped: Int ) -> Void {
-        
-        uiState.selectedStampRecord = rowTapped
-        // FIXME: Is this OK to do this? Seems a bit HACKy
-        modelFSM.overrideInspector(inspector: .contextInspector)
-    }
-    
     var body: some View {
         
         let selectedStampRecordsCollectionID = uiState.selectedStampStoreID
@@ -35,7 +28,9 @@ struct SelectedStampsView: View {
                 
                 if let stampStore {
                     
-                    XYGridView(xyGridContent: stampStore, tapAction: { row in tapAction( rowTapped: row ) } )
+                    XYGridView(xyGridContent: stampStore, selection: uiState.stampSelection, onSelect: {
+                        modelFSM.overrideInspector(inspector: .contextInspector)
+                    })
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                     
                 } else { Text( gNothingToShow ) }

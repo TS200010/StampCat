@@ -61,7 +61,7 @@ struct SelectorsNavigator: View {
                 buttonText: "Create Stamps from all Policies",
                 buttonAction:
                 {
-                    uiState.selectedStampRecord = 0
+                    uiState.stampSelection.selected = nil
                     for i in 0..<selectorPolicyStore.records.count {
                         uiState.selectedStampStoreID = stampStores.generateNewStampStore(selectorPolicy: &selectorPolicyStore.records[ i ] )
                         // We will drop out with the last store created being the selected one

@@ -14,7 +14,7 @@ struct XYGridRecordDetailSheet<XYGridContentType: XYGridPresentableProtocol & Ob
     
     // MARK: --- Injected Properties
     var xyGridContent: XYGridContentType
-    var row: Int
+    let recordID: GridRowID
     
     // MARK: --- Local State Properties
     
@@ -27,7 +27,9 @@ struct XYGridRecordDetailSheet<XYGridContentType: XYGridPresentableProtocol & Ob
             HStack{
                 Spacer(minLength: 20)
                 Text( xyGridContent.recordsCollection.getAllFieldNames( ) )
-                Text( xyGridContent.recordsCollection.getAllFieldValues(index: row) )
+                if let row = recordID.index(in: xyGridContent.recordsCollection) {
+                    Text(xyGridContent.recordsCollection.getAllFieldValues(index: row))
+                }
                 Spacer(minLength: 20)
             }
             Button("Done", role: .cancel ) { dismiss() }

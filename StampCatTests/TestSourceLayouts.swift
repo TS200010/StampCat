@@ -314,3 +314,68 @@ extension TestSourceLayouts {
         XCTAssertEqual(layout.getSubSource(row: 0, column: 0)?.colour, .colour(.olive))
     }
 }
+
+final class GridSelectionTests: XCTestCase {
+    func testSelectionAndScrollTargetFollowSourceAcrossSorts() throws {
+        var a = SourceRecord(sourceType: .sheet)
+        a.recordKey = "A"
+        var b = SourceRecord(sourceType: .sheet)
+        b.recordKey = "B"
+        let records = SourceRecordsCollection(records: [b, a])
+        let selection = UIState().sourceSelection
+        let columns = RowColState()
+        let fields = FieldsSelectionData(highlightColour: .blue, selectedFieldsDefault: [.recordKey])
+        let detail = records.gridRowIDs[1]
+        selection.selected = detail
+        for ascending in [true, false] {
+            columns.colWasSelected(col: 0)
+            columns.setSort(col: 0, ascending: ascending)
+            records.sort(fieldsSelectionData: fields, cols: columns.getSortingCols())
+            let target = try XCTUnwrap(selection.reconcile(with: records.gridRowIDs))
+            let row = try XCTUnwrap(selection.selected?.index(in: records))
+            XCTAssertEqual(row, ascending ? 0 : 1)
+            XCTAssertEqual(records[row].recordKey, "A")
+            XCTAssertEqual(detail.index(in: records), row)
+            XCTAssertEqual(target, records.gridRowIDs[row])
+        }
+        records.records.removeLast()
+        XCTAssertNil(selection.reconcile(with: records.gridRowIDs))
+        XCTAssertNil(selection.selected)
+        XCTAssertNil(detail.index(in: records))
+    }
+
+    func testStampSelectionIsScopedToCollection() {
+        var a = StampRecord()
+        a.recordKey = "S1"
+        var b = StampRecord()
+        b.recordKey = "S2"
+        let stamps = StampRecordsCollection(stamps: [a, b])
+        let selection = UIState().stampSelection
+        selection.selected = stamps.gridRowIDs[1]
+        stamps.records.removeFirst()
+        XCTAssertEqual(selection.reconcile(with: stamps.gridRowIDs)?.index(in: stamps), 0)
+        let replacement = StampRecordsCollection(stamps: [b])
+        XCTAssertNil(selection.selected?.index(in: replacement))
+        XCTAssertNil(selection.reconcile(with: replacement.gridRowIDs))
+        XCTAssertNil(selection.selected)
+        selection.selected = replacement.gridRowIDs[0]
+        replacement.records.removeAll()
+        XCTAssertNil(selection.reconcile(with: replacement.gridRowIDs))
+        XCTAssertNil(selection.selected)
+    }
+
+    func testSubSourceSelectionUsesOriginalCoordinate() throws {
+        var layout = SubSourceStore()
+        try layout.createSourceLayout(rows: 1, columns: 2)
+        var child = SourceRecord()
+        child.colour = .colour(.olive)
+        try layout.addIdenticalSubSources(subSource: child)
+        let holder = try XCTUnwrap(SubSourceHolder(layout: layout))
+        let records = holder.recordsCollection
+        XCTAssertEqual(Set(records.gridRowIDs).count, 2)
+        holder.selection.selected = records.gridRowIDs[0]
+        records.records.reverse()
+        XCTAssertEqual(holder.selection.selected?.index(in: records), 1)
+        XCTAssertEqual(layout.getSubSource(row: 0, column: 0)?.recordKey, gUnset)
+    }
+}

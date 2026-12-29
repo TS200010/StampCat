@@ -4,170 +4,94 @@
 //  Created by Anthony Stanners on 20/05/2023.
 //
 
-import Foundation
 import SwiftUI
 
-enum _Focusable: Hashable {
-   case none
-   case row(id: Int)
-}
-
-// TODO: Change the scrolling behaviour so thaat we do not have to scroll all the way to the right
-// TODO: ... to get to the vertical scroll bar.
-// ... perhaps can use https://betterprogramming.pub/simultaneously-scrolling-scrollviews-in-swiftui-2e8ef70ee993
-// ... Its on GitHub too
-//
-// ... and here https://stackoverflow.com/questions/71122712/swiftui-pin-headers-in-scrollview-which-has-vertical-and-horizontal-scroll-in-e
-//
-//
-
-// MARK: --- XYGrid
-struct XYGridView<XYGridContentType: XYGridPresentableProtocol & Observation.Observable> : View  {
-    
-    // MARK: --- Injected Properties
-    var xyGridContent: XYGridContentType
-    var tapAction: (Int)->Void
+struct XYGridView<Content: XYGridPresentableProtocol & Observation.Observable>: View {
+    let xyGridContent: Content
+    let selection: GridSelection
+    var onSelect: () -> Void = {}
     var expansion: ((Int) -> (() -> Void)?)? = nil
-    
-    // MARK: --- Initialisers
 
-    // MARK: --- Local State Properties
-    // FIXME: Why is RowColState this not in UIState?
     @State private var rowColState = RowColState()
+    @State private var detail: GridRowID?
+    @FocusState private var gridFocused: Bool
 
-    // TODO: Focussed is not working correctly. We can select and our row cursor moves up and down
-    // ... but the focus is lost once the cursor moves.
-//    @FocusState private var focused: EnumAccessibleRecord.ID?
-    @FocusState private var focussedRow: _Focusable?
-
-    
-    // MARK: --- Local Properties
-
-    
-    
-    // MARK: --- Constants
-//    let frameHeight: CGFloat = 25
-//    let leadingPadding: CGFloat = 5
-    
-    // MARK: --- Helpers
-    private func _createGrid(nCols: Int) -> [GridItem]{
-        
-        var g:[GridItem] = []
-        for i in 0...nCols-1{
-            g.append(GridItem(.fixed(xyGridContent.fieldsSelectionData.getWidthOf(column: i)), spacing: 0))
-        }
-        return g
+    private func select(_ id: GridRowID) {
+        selection.selected = id
+        rowColState.rowWasSelected()
+        gridFocused = true
+        onSelect()
     }
-    
-    // MARK: --- The body
+
+    private func header(_ count: Int) -> some View {
+        HStack(spacing: 0) {
+            ForEach(0..<count, id: \.self) { column in
+                let name = xyGridContent.fieldsSelectionData.getField(atIndex: column).description
+                let arrow = rowColState.isAscending(col: column) ? "▲" : "▼"
+                let prefix = rowColState.colIsSortedCol(col: column)
+                    ? "\(arrow)\(rowColState.sortColumn(col: column)) " : ""
+                XYGridTitleCell(xyGridContent: xyGridContent, text: prefix + name,
+                                colNum: column, rowColState: $rowColState)
+            }
+        }
+    }
+
     var body: some View {
-        
-        let nRows: Int = xyGridContent.recordsCollection.count
-        let nCols: Int = xyGridContent.fieldsSelectionData.selectedFields.count
-
-        if (nCols > 0) && (nRows > 0) {
-            let columns = _createGrid(nCols: nCols)
-
-            // MARK: --- Show this View
-            VStack (spacing: 0) {
-                
-                ScrollView ( .horizontal ) {
-                    
-                    // MARK: Headings
-                    HStack (spacing: 0) {
-                        
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 0 ){
-                            
-                            ForEach((0...nCols-1), id: \.self) { i in
-                                let colName = xyGridContent.fieldsSelectionData.getField( atIndex: i ).description
-                                let colPrefix = ( rowColState.isAscending( col: i ) ? "\u{25b2}" : "\u{25bc}") + String(rowColState.sortColumn( col: i ))
-                                let colHeader = ( rowColState.colIsSortedCol( col: i ) ? (colPrefix + " " + colName) : colName)
-                                XYGridTitleCell(xyGridContent: xyGridContent,
-                                                text: colHeader,
-                                                colNum: i,
-                                                rowColState: $rowColState
-                                )
-                            }
-                        }
-                    }
-
-                    // MARK: Data
-                    ScrollViewReader { proxy in
-                        
-                        ScrollView ( .vertical ) {
-                            
-                            Spacer(minLength: 3)
-                            
-                            LazyVGrid( columns: columns, alignment: .leading, spacing: 0 ) {
-                                
-                                VStack( spacing: 0 ) {
-                                    
-                                    ForEach( (0...nRows-1), id: \.self) { i in
-                                        
-                                        XYGridRow( nCols: nCols,
-                                                   xyGridContent: xyGridContent,
-                                                   row: i,
-                                                   rowColData: $rowColState,
-                                                   tapAction: tapAction,
-                                                   expansion: expansion )
-                                            .focusable( true )
-                                            .onKeyPress( keys: [.downArrow, .upArrow] ) { press in
-                                                switch press.key {
-                                                    case .downArrow:
-                                                        if rowColState.selectedRowNumber != nil {
-                                                            // FIXME: This is all a mess like tapGesture
-                                                            // FIXME: Multiple sources of truth that does not even work!
-                                                            if rowColState.selectedRowNumber! < nRows-1 {
-                                                                rowColState.selectedRowNumber! += 1
-
-                                                            }
-                                                            tapAction( rowColState.selectedRowNumber! )
-                                                            rowColState.rowWasSelected( row: rowColState.selectedRowNumber! )
-                                                            focussedRow = .row(id: rowColState.selectedRowNumber ?? 0)
-                                                        }
-                                                    case .upArrow:
-                                                        if rowColState.selectedRowNumber != nil {
-                                                            if rowColState.selectedRowNumber! >= 1 {
-                                                                rowColState.selectedRowNumber! -= 1
-                                                            }
-                                                            tapAction( rowColState.selectedRowNumber! )
-                                                            rowColState.rowWasSelected( row: rowColState.selectedRowNumber! )
-                                                            focussedRow = .row(id: rowColState.selectedRowNumber ?? 0)
-                                                        }
-                                                    default:
-                                                        break
-                                                }
-                                                return .handled
-                                            }
-                                            .focused( $focussedRow, equals: .row(id: rowColState.selectedRowNumber ?? 0 ) )
-
-//                                            .focused( $focussedRow, equals: .row(id: rowColState.selectedRowNumber ?? 0) )
-//                                            .focused( $focussedRow, equals: .row(id: 10) )
-
-//                                            .onAppear {
-//                                                focussedRow = .row(id: 1)
-//                                                print( "\(String(describing: focussedRow))" )
-//                                            }
+        let rows = xyGridContent.recordsCollection.gridRowIDs
+        let columns = xyGridContent.fieldsSelectionData.selectedFields.count
+        Group {
+            if rows.isEmpty || columns == 0 {
+                Text(gNothingToShow)
+            } else {
+                ScrollView(.horizontal) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        header(columns)
+                        ScrollViewReader { proxy in
+                            ScrollView(.vertical) {
+                                VStack(spacing: 0) {
+                                    ForEach(Array(rows.enumerated()), id: \.element) { index, id in
+                                        XYGridRow(nCols: columns, xyGridContent: xyGridContent,
+                                                  row: index, rowColData: $rowColState,
+                                                  selected: selection.selected == id,
+                                                  tapAction: { select(id) },
+                                                  showDetail: { detail = id },
+                                                  expansion: expansion)
+                                            .id(id)
                                     }
-                                    // .id( UUID()) // This may speed things up per Hudson - HackingWithSwift
                                 }
-
+                                // Keep one focus target throughout a held key, including repeats.
+                                .focusable()
+                                .focusEffectDisabled()
+                                .focused($gridFocused)
+                                .onKeyPress(keys: [.downArrow, .upArrow], phases: [.down, .repeat]) { press in
+                                    guard let selected = selection.selected,
+                                          let index = rows.firstIndex(of: selected) else { return .ignored }
+                                    let next = index + (press.key == .downArrow ? 1 : -1)
+                                    guard rows.indices.contains(next) else { return .handled }
+                                    select(rows[next])
+                                    proxy.scrollTo(rows[next])
+                                    return .handled
+                                }
+                            }
+                            .onChange(of: rows, initial: true) { _, current in
+                                if let target = selection.reconcile(with: current) {
+                                    gridFocused = true
+                                    proxy.scrollTo(target, anchor: .center)
+                                } else {
+                                    gridFocused = false
+                                }
                             }
                         }
                     }
                 }
-            }                                             
-//            .onAppear { DispatchQueue.main.async {
-//                focussedRow = _Focusable.row(id: 1)
-//                focussedRow = _Focusable.none
-//                let v = _Focusable.row(id:1)
-//                print(v)
-//                print( "\(String(describing: $focussedRow))" )
-//            }
-//            }
-        } else {
-            Text( gNothingToShow )
+            }
+        }
+        .onChange(of: rows, initial: true) { _, current in
+            if let detail, !current.contains(detail) { self.detail = nil }
+            if current.isEmpty { selection.selected = nil }
+        }
+        .sheet(item: $detail) { id in
+            XYGridRecordDetailSheet(xyGridContent: xyGridContent, recordID: id)
         }
     }
 }
-    

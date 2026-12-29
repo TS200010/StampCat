@@ -13,14 +13,6 @@ struct CentralView: View {
     @Environment(UIState.self)     var uiState
     @Environment(ModelFSM.self)    var modelFSM
     
-    func tapAction( rowTapped: Int ) -> Void {
-        uiState.selectedStampRecord = rowTapped
-        // FIXME: Is this OK to do this. seems a bit HACKy
-        modelFSM.overrideInspector(inspector: .contextInspector)
-    }
-    
-    
-//    @ViewBuilder
     var body: some View {
         
         VStack (spacing: 0) {

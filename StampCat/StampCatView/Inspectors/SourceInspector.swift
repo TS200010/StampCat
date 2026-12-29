@@ -15,7 +15,15 @@ struct SourceInspector: View {
     
     var body: some View {
         
-        VStack /*( spacing: 0 )*/ {
+        if let row = uiState.sourceSelection.selected?.index(in: sourceStore.recordsCollection) {
+            details(row: row)
+        } else {
+            Text("Select a source record")
+        }
+    }
+
+    private func details(row: Int) -> some View {
+        VStack {
             
             Text("Source Records")
                 .padding( [.top], 3 )
@@ -24,7 +32,7 @@ struct SourceInspector: View {
                     .frame( width: 100, alignment: .trailing )
                     .foregroundColor( Color( nsColor: .secondaryLabelColor ))
                 
-                Text("\(uiState.selectedSourceRecord)")
+                Text("\(row)")
                     .frame( width: 200, alignment: .leading )
                 
                 Text(" of ... to implement")
@@ -37,7 +45,6 @@ struct SourceInspector: View {
                 .frame( width: 300, alignment: .leading )
                 .foregroundColor( Color( nsColor: .secondaryLabelColor ))
             
-            let row: Int = uiState.selectedSourceRecord
             let values: [ String ] = sourceStore.recordsCollection.getRecordAsTable( row: row )
             let names:  [ String ] = sourceStore.recordsCollection.getFieldNamesAsTable()
 

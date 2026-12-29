@@ -16,11 +16,11 @@ class UIState {
     
     var selectedSourceFile: URL? = URL(string: defaultURL)
     
-    var selectedSourceRecord: Int = 0
+    let sourceSelection = GridSelection()
     
     var selectedStampStoreID: StampStore.ID?
       
-    var selectedStampRecord: Int = 0
+    let stampSelection = GridSelection()
 
     var selectedTaxonomyId: Taxonomy.ID?
     
@@ -34,9 +34,9 @@ class UIState {
         
         selectedNavigator = .startupNavigator
         selectedSourceFile = URL(string: UIState.defaultURL)
-        selectedSourceRecord = 0
+        sourceSelection.selected = nil
         selectedStampStoreID = nil
-        selectedStampRecord = 0
+        stampSelection.selected = nil
         selectedTaxonomyId = nil
         selectedSelectorPolicyID = nil
         selectedDiscriminatorPolicyID = nil

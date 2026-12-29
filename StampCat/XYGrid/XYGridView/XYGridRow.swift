@@ -13,7 +13,9 @@ struct XYGridRow<XYGridContentType: XYGridPresentableProtocol & Observation.Obse
     var xyGridContent: XYGridContentType
     var row: Int
     @Binding var rowColData: RowColState
-    var tapAction: ( Int )->Void
+    var selected: Bool
+    var tapAction: () -> Void
+    var showDetail: () -> Void
     var expansion: ((Int) -> (() -> Void)?)? = nil
     
     var body: some View {
@@ -30,7 +32,9 @@ struct XYGridRow<XYGridContentType: XYGridPresentableProtocol & Observation.Obse
                                        rowNum: row,
                                        colNum: col,
                                        rowColState: $rowColData,
+                                       selected: selected,
                                        tapAction: tapAction,
+                                       showDetail: showDetail,
                                        expansion: expansion
                             ) // End XYGridCell
                         } // End If

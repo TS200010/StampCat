@@ -10,6 +10,7 @@ import SwiftUI
 
 struct StampInspector: View {
     
+    @Environment(ModelFSM.self) private var modelFSM
     @Environment(SourceStore.self) private var sourceStore
     @Environment(StampStores.self) var stampStores
     @Environment(UIState.self)     var uiState
@@ -18,15 +19,14 @@ struct StampInspector: View {
         
         VStack ( spacing: 0 ) {
             
-            Text("We are Here")
-            
-            let index = uiState.selectedStampStoreID
+            let index = modelFSM.centralViewToShow == .masterStampsView
+                ? stampStores.masterId : uiState.selectedStampStoreID
             if let index {
                 
                 let stampStore = stampStores[ index ]
                 if let stampStore {
                     
-                    if stampStore.recordsCollection.records.indices.contains(uiState.selectedStampRecord) {
+                    if let selectedRecord = uiState.stampSelection.selected?.index(in: stampStore.recordsCollection) {
 
                         Text( stampStore.recordsCollection.name )
                             .padding( [.top], 3 )
@@ -38,7 +38,7 @@ struct StampInspector: View {
                                 .foregroundColor( Color( nsColor: .secondaryLabelColor ))
                             
                             
-                            Text("\(uiState.selectedStampRecord)")
+                            Text("\(selectedRecord)")
                                 .frame( width: 200, alignment: .leading )
                                 .font( .system(size: 10) )
                             
@@ -87,7 +87,6 @@ struct StampInspector: View {
                             .frame( width: 300, alignment: .leading )
                             .foregroundColor( Color( nsColor: .secondaryLabelColor ))
                         
-                        let selectedRecord: Int = uiState.selectedStampRecord
                         let names: [ String ]   = stampStore.recordsCollection.getFieldNamesAsTable()
                         let values: [ String ]  = stampStore.recordsCollection.getRecordAsTable( row: selectedRecord )
                         

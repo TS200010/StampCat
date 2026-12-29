@@ -13,6 +13,7 @@ final class SubSourceHolder: XYGridPresentableProtocol, Identifiable {
     
     typealias XYGridPresentableCollection = SourceRecordsCollection
     
+    let selection = GridSelection()
     var recordsCollection: SourceRecordsCollection
     
     var fieldsSelectionData: FieldsSelectionData
@@ -27,6 +28,10 @@ final class SubSourceHolder: XYGridPresentableProtocol, Identifiable {
         let records = SourceRecordsCollection(records: layout.getSubSourceRecords())
         let fields = records.getSetAndUsedFieldIDs()
         guard !fields.isEmpty else { return nil }
+        // Assign coordinates only to display copies, after discovering visible fields.
+        for index in records.records.indices {
+            records.records[index].recordKey = "R\(index / layout.columns + 1)C\(index % layout.columns + 1)"
+        }
         self.init(recordsCollection: records,
                   fieldsSelectionData: FieldsSelectionData(highlightColour: Color("TablePink"),
                                                            selectedFieldsDefault: fields))

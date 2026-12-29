@@ -29,7 +29,7 @@ struct SubSourceRecordsView: View {
         Group {
             if let holder {
                 // XYGrid owns selection locally. This window has no main inspector.
-                XYGridView(xyGridContent: holder, tapAction: { _ in })
+                XYGridView(xyGridContent: holder, selection: holder.selection)
                     .id(holder.id)
             } else {
                 ContentUnavailableView("Sub-source records unavailable",

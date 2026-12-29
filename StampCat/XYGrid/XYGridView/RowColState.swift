@@ -18,14 +18,43 @@ struct OrdinalSortedCol {
 }
 
 
+// Keys are unique within a collection, not across different stamp lists.
+struct GridRowID: Identifiable, Hashable {
+    let collectionID: UUID
+    let key: RecordKey
+    var id: Self { self }
+
+    func index<C: EnumAccessibleRecordsCollection>(in collection: C) -> Int? {
+        guard collection.id == collectionID else { return nil }
+        return collection.records.firstIndex { $0.recordKey == key }
+    }
+}
+
+extension EnumAccessibleRecordsCollection {
+    var gridRowIDs: [GridRowID] {
+        records.map { GridRowID(collectionID: id, key: $0.recordKey) }
+    }
+}
+
+@Observable final class GridSelection {
+    var selected: GridRowID?
+
+    // Called on reordering, filtering and collection replacement, including empty lists.
+    func reconcile(with rows: [GridRowID]) -> GridRowID? {
+        guard let selected else { return nil }
+        guard rows.contains(selected) else {
+            self.selected = nil
+            return nil
+        }
+        return selected
+    }
+}
+
 @Observable class RowColState{
 
-    private var isRowSelected: Bool = false
     private var isColSelected: Bool = false
     private var highlight: Bool = true
-            var selectedRowNumber: Int? = nil
     private var selectedColNumber: Int? = nil
-            var isRowShowingDetailSheet: Bool = false
     private var sortedCols: [ OrdinalSortedCol? ] = [ ]
     
     func getSortingCols() -> [ OrdinalSortedCol? ] {
@@ -78,9 +107,9 @@ struct OrdinalSortedCol {
         return highlight
     }
     
-    func highlightCell( row: Int, col: Int ) -> Bool {
+    func highlightCell( selected: Bool, col: Int ) -> Bool {
         
-        if ( isRowSelected && selectedRowNumber==row ) || ( isColSelected && selectedColNumber==col ) {
+        if selected || ( isColSelected && selectedColNumber==col ) {
             return true
         }
         return false
@@ -99,21 +128,17 @@ struct OrdinalSortedCol {
         return false
     }
     
-    func rowWasSelected( row: Int ) {
+    func rowWasSelected() {
         
-        isRowSelected = true
         isColSelected = false
         highlight = true
-        selectedRowNumber = row
         selectedColNumber = nil
     }
     
     func colWasSelected( col: Int ) {
         
-        isRowSelected = false
         isColSelected = true
         highlight = false
-        selectedRowNumber = nil
         selectedColNumber = col
     }
 }
