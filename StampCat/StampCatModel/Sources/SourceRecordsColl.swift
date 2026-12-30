@@ -359,8 +359,10 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
                 if let offset = headers.firstIndex(where: {$0 == sourceID}) {
                     sourceIDColumn = offset
                 } else {
-                    // FIXME: Should be an error here
-                    assert( false )
+                    let error = "Error: No *SOURCEID preprocessor directive."
+                    StampCatApp.gGlobalAlert.publish(alert: "\(error)", type: .fatalError )
+                    currRow += 1
+                    continue
                 }
                 
                 // Prettify the headers so they display nicely
