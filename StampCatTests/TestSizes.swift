@@ -11,6 +11,14 @@ import XCTest
 
 final class TestSizes: XCTestCase {
     
+    func test20x24SizeAliases() throws {
+        for alias in ["SZ20x24", "Sz20x24", "SZ21x24", "Sz21x24"] {
+            let record = try compileStampTestDSL(stampAttributeTestDSL("SIZE \(alias)")).requireSingleRecord()
+            XCTAssertEqual(record.size, .sz20x24, alias)
+            XCTAssertEqual(record.size.description, "20x24mm", alias)
+        }
+    }
+
     func testSizes() throws -> Void {
         let previousRunningTests = gRunningTests
         gRunningTests = true

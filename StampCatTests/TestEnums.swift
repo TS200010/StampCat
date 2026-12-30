@@ -535,6 +535,8 @@ final class TestEnums: XCTestCase {
             testSimpleEnum( strIn: "UNSET",                expectedStr: "Unset",             enumIn: sizes.unset,           expectedEnumCCVal: 0 )
             testSimpleEnum( strIn: "SZ20x24",              expectedStr: "20x24mm",           enumIn: sizes.sz20x24,         expectedEnumCCVal: 1 )
             testSimpleEnum( strIn: "Sz20x24",              expectedStr: "20x24mm",           enumIn: sizes.sz20x24,         expectedEnumCCVal: 1 )
+            testSimpleEnum( strIn: "SZ21x24",              expectedStr: "20x24mm",           enumIn: sizes.sz20x24,         expectedEnumCCVal: 1 )
+            testSimpleEnum( strIn: "Sz21x24",              expectedStr: "20x24mm",           enumIn: sizes.sz20x24,         expectedEnumCCVal: 1 )
             testSimpleEnum( strIn: "SZ24x20",              expectedStr: "24x20mm",           enumIn: sizes.sz24x20,         expectedEnumCCVal: 2 )
             testSimpleEnum( strIn: "Sz24x20",              expectedStr: "24x20mm",           enumIn: sizes.sz24x20,         expectedEnumCCVal: 2 )
             testSimpleEnum( strIn: "SZ29x34",              expectedStr: "29½x34½mm",         enumIn: sizes.sz29x34,         expectedEnumCCVal: 4 )

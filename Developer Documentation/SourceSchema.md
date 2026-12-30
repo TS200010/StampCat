@@ -65,6 +65,7 @@ There is no independent denomination-type column in the DSL: the first token in 
 
 ### Important semantic aliases and limitations
 
+- `SIZE SZ21x24` and `SIZE Sz21x24` are aliases for `SIZE SZ20x24`; they map to the existing `20x24mm` model value.
 - `GUM PVAL` and `GUM PVAC` are accepted but map to the same `PVA` model value. `PAPER NFCP` maps to `OFNP`. These are existing implementation mappings, not a direction to discard differing evidence.
 - `PRINTMETHOD` and `PRINTING-METHOD` are keyword aliases; `GRAVURE` and `LITHO` map to `PHOTOGRAVURE` and `LITHOGRAPHY` respectively.
 - `PHWIDTH 0mm` maps to not relevant. Other numeric widths may be tokenised but are rejected by the semantic mapping unless enumerated above.

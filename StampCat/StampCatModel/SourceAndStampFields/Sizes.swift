@@ -40,6 +40,8 @@ extension sizes {
         switch from {
         case "SZ20x24": return .sz20x24
         case "Sz20x24": return .sz20x24
+        case "SZ21x24": return .sz20x24
+        case "Sz21x24": return .sz20x24
         case "SZ24x20": return .sz24x20
         case "Sz24x20": return .sz24x20
         case "SZ24x24": return .sz24x24

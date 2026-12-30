@@ -75,10 +75,7 @@ BOOKLET DB20(2)
 	MBPCPANECAT:        DP119
 	MBPCREF:            DB20pg1
 	# :                 £1.90 T3 N
-	NAME:               Window Bk. £1.90 T3 N. 19p. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              VI 19p
-	COLOUR:             Flame
+	NAME:               Window Bk. £1.90 T3 N. . . .
 	ISSUEDATE:          11-Oct-88
 	#:                  36A
 END-OF-ENTRY
@@ -88,10 +85,7 @@ BOOKLET DB20(2)var
 	MBPCPANECAT:        DP119var
 	MBPCREF:            Mentioned
 	# :                 £1.90 T3 N
-	NAME:               Window Bk. £1.90 T3 N. 19p. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              VI 19p
-	COLOUR:             Flame
+	NAME:               Window Bk. £1.90 T3 N. . . .
 	ISSUEDATE:          11-Oct-88
 	#:                  36A
 END-OF-ENTRY
@@ -101,10 +95,7 @@ BOOKLET DB20(3)
 	MBPCPANECAT:        DP119
 	MBPCREF:            DB20pg1
 	# :                 £1.90 T3
-	NAME:               Window Bk. £1.90 T3. 19p. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              VI 19p
-	COLOUR:             Flame
+	NAME:               Window Bk. £1.90 T3. . . .
 	ISSUEDATE:          11-Oct-88
 	#:                  36A
 END-OF-ENTRY
@@ -114,10 +105,7 @@ BOOKLET DB20(3)var
 	MBPCPANECAT:        DP119var
 	MBPCREF:            Mentioned
 	# :                 £1.90 T3
-	NAME:               Window Bk. £1.90 T3. 19p. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              VI 19p
-	COLOUR:             Flame
+	NAME:               Window Bk. £1.90 T3. . . .
 	ISSUEDATE:          11-Oct-88
 	#:                  36A
 END-OF-ENTRY
@@ -492,10 +480,7 @@ BOOKLET DB20(9)D
 	MBPCPANECAT:        DP159A
 	MBPCREF:            DB20pg2
 	# :                 Black BC. NVI
-	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             DeepFlame
+	NAME:               Window Bk. Black BC. NVI. . . .
 	ISSUEDATE:          05-Mar-91
 	#:                  393
 END-OF-ENTRY
@@ -623,10 +608,7 @@ BOOKLET DB20(10)B
 	MBPCPANECAT:        DP160
 	MBPCREF:            DB20pg2
 	# :                 Black BC. NVI
-	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             DeepFlame
+	NAME:               Window Bk. Black BC. NVI. . . .
 	ISSUEDATE:          1991
 	#:                  391
 END-OF-ENTRY
@@ -636,10 +618,7 @@ BOOKLET DB20(10)C
 	MBPCPANECAT:        DP160A
 	MBPCREF:            DB20pg2
 	# :                 Black BC. NVI
-	NAME:               Window Bk. Black BC. NVI. 1st. DeepFlame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             DeepFlame
+	NAME:               Window Bk. Black BC. NVI. . . .
 	ISSUEDATE:          13-Mar-91
 	#:                  393
 END-OF-ENTRY
@@ -707,10 +686,7 @@ BOOKLET DB20(12)
 	MBPCPANECAT:        DP159A
 	MBPCREF:            DB20pg2
 	# :                 Black BC. NVI
-	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Black BC. NVI. . . .
 	ISSUEDATE:          06-Aug-91
 	#:                  398
 END-OF-ENTRY
@@ -720,10 +696,7 @@ BOOKLET DB20(13)
 	MBPCPANECAT:        DP160A
 	MBPCREF:            DB20pg2
 	# :                 Black BC. NVI
-	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Black BC. NVI. . . .
 	ISSUEDATE:          06-Aug-91
 	#:                  398
 END-OF-ENTRY
@@ -762,10 +735,7 @@ BOOKLET DB20(15)
 	MBPCPANECAT:        DP159A
 	MBPCREF:            DB20pg3
 	# :                 Olympic. NVI
-	NAME:               Window Bk. Olympic. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Olympic. NVI. . . .
 	ISSUEDATE:          21-Jan-92
 	#:                  401
 END-OF-ENTRY
@@ -775,10 +745,7 @@ BOOKLET DB20(16)
 	MBPCPANECAT:        DP160A
 	MBPCREF:            DB20pg3
 	# :                 Olympic. NVI
-	NAME:               Window Bk. Olympic. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Olympic. NVI. . . .
 	ISSUEDATE:          21-Jan-92
 	#:                  401
 END-OF-ENTRY
@@ -788,10 +755,7 @@ BOOKLET DB20(17)
 	MBPCPANECAT:        DP159A
 	MBPCREF:            DB20pg3
 	# :                 Black BC. NVI
-	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Black BC. NVI. . . .
 	ISSUEDATE:          22-Sep-92
 	#:                  409
 END-OF-ENTRY
@@ -801,10 +765,7 @@ BOOKLET DB20(17)A
 	MBPCPANECAT:        DP159A
 	MBPCREF:            DB20pg3
 	# :                 Black BC. NVI
-	NAME:               Window Bk. Black BC. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Black BC. NVI. . . .
 	ISSUEDATE:          11-Dec-92
 	#:                  40C
 END-OF-ENTRY
@@ -843,10 +804,7 @@ BOOKLET DB20(17)C
 	MBPCPANECAT:        DP159D
 	MBPCREF:            DB20pg3
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          31-Mar-93
 	#:                  413
 END-OF-ENTRY
@@ -856,10 +814,7 @@ BOOKLET DB20(18)
 	MBPCPANECAT:        DP160A
 	MBPCREF:            DB20pg3
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          22-Sep-92
 	#:                  409
 END-OF-ENTRY
@@ -869,10 +824,7 @@ BOOKLET DB20(18)A
 	MBPCPANECAT:        DP160A
 	MBPCREF:            DB20pg3
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          19-Dec-92
 	#:                  40C
 END-OF-ENTRY
@@ -882,10 +834,7 @@ BOOKLET DB20(19)
 	MBPCPANECAT:        DP161A
 	MBPCREF:            DB20pg3
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          22-Sep-92
 	#:                  409
 END-OF-ENTRY
@@ -1009,10 +958,7 @@ BOOKLET DB20(23)
 	MBPCPANECAT:        DP200
 	MBPCREF:            DB20pg4
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          17-Aug-93
 	#:                  418
 END-OF-ENTRY
@@ -1022,10 +968,7 @@ BOOKLET DB20(23)A
 	MBPCPANECAT:        DP200
 	MBPCREF:            DB20pg4
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          22-Dec-93
 	#:                  41C
 END-OF-ENTRY
@@ -1092,10 +1035,7 @@ BOOKLET DB20(24)
 	MBPCPANECAT:        DP195
 	MBPCREF:            DB20pg4
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          17-Aug-93
 	#:                  418
 END-OF-ENTRY
@@ -1105,10 +1045,7 @@ BOOKLET DB20(25)
 	MBPCPANECAT:        DP195
 	MBPCREF:            DB20pg4
 	# :                 Rupert. NVI
-	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Rupert. NVI. . . .
 	ISSUEDATE:          01-Nov-93
 	#:                  41B
 END-OF-ENTRY
@@ -1118,10 +1055,7 @@ BOOKLET DB20(25)A
 	MBPCPANECAT:        DP195
 	MBPCREF:            DB20pg4
 	# :                 Rupert. NVI
-	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Rupert. NVI. . . .
 	ISSUEDATE:          27-Jan-94
 	#:                  421
 END-OF-ENTRY
@@ -1185,10 +1119,7 @@ BOOKLET DB20(27)
 	MBPCPANECAT:        DP195
 	MBPCREF:            DB20pg4
 	# :                 Free Postcards. NVI
-	NAME:               Window Bk. Free Postcards. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Free Postcards. NVI. . . .
 	ISSUEDATE:          22-Feb-94
 	#:                  422
 END-OF-ENTRY
@@ -1198,10 +1129,7 @@ BOOKLET DB20(28)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg4
 	# :                 Rupert. NVI
-	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Rupert. NVI. . . .
 	ISSUEDATE:          01-Jul-94
 	#:                  427
 END-OF-ENTRY
@@ -1211,10 +1139,7 @@ BOOKLET DB20(28)A
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg4
 	# :                 Rupert. NVI
-	NAME:               Window Bk. Rupert. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Rupert. NVI. . . .
 	ISSUEDATE:          01-Jul-94
 	#:                  427
 END-OF-ENTRY
@@ -1224,10 +1149,7 @@ BOOKLET DB20(29)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 Stampers Padlock. NVI
-	NAME:               Window Bk. Stampers Padlock. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Stampers Padlock. NVI. . . .
 	ISSUEDATE:          20-Sep-94
 	#:                  429
 END-OF-ENTRY
@@ -1237,10 +1159,7 @@ BOOKLET DB20(30)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 Stampers Globe. NVI
-	NAME:               Window Bk. Stampers Globe. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Stampers Globe. NVI. . . .
 	ISSUEDATE:          20-Sep-94
 	#:                  429
 END-OF-ENTRY
@@ -1250,10 +1169,7 @@ BOOKLET DB20(31)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 Stampers Birthday. NVI
-	NAME:               Window Bk. Stampers Birthday. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Stampers Birthday. NVI. . . .
 	ISSUEDATE:          20-Sep-94
 	#:                  429
 END-OF-ENTRY
@@ -1263,10 +1179,7 @@ BOOKLET DB20(32)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 Stampers Whats Happening. NVI
-	NAME:               Window Bk. Stampers Whats Happening. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Stampers Whats Happening. NVI. . . .
 	ISSUEDATE:          20-Sep-94
 	#:                  429
 END-OF-ENTRY
@@ -1276,10 +1189,7 @@ BOOKLET DB20(33)
 	MBPCPANECAT:        DP208
 	MBPCREF:            DB20pg5
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          02-Sep-94
 	#:                  429
 END-OF-ENTRY
@@ -1345,10 +1255,7 @@ BOOKLET DB20(34)
 	MBPCPANECAT:        DP200B
 	MBPCREF:            DB20pg5
 	# :                 Block Illus. NVI
-	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Block Illus. NVI. . . .
 	ISSUEDATE:          10-Jan-95
 	#:                  431
 END-OF-ENTRY
@@ -1358,10 +1265,7 @@ BOOKLET DB20(34)A
 	MBPCPANECAT:        DP200B
 	MBPCREF:            DB20pg5
 	# :                 Block Illus. NVI
-	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Block Illus. NVI. . . .
 	ISSUEDATE:          21-Jun-95
 	#:                  436
 END-OF-ENTRY
@@ -1371,10 +1275,7 @@ BOOKLET DB20(35)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 Block Illus. NVI
-	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Block Illus. NVI. . . .
 	ISSUEDATE:          10-Jan-95
 	#:                  431
 END-OF-ENTRY
@@ -1384,10 +1285,7 @@ BOOKLET DB20(35)A
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 Block Illus. NVI
-	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Block Illus. NVI. . . .
 	ISSUEDATE:          09-Aug-95
 	#:                  438
 END-OF-ENTRY
@@ -1397,10 +1295,7 @@ BOOKLET DB20(36)
 	MBPCPANECAT:        DP208A
 	MBPCREF:            DB20pg5
 	# :                 Block Illus. NVI
-	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Block Illus. NVI. . . .
 	ISSUEDATE:          10-Jan-95
 	#:                  431
 END-OF-ENTRY
@@ -1410,10 +1305,7 @@ BOOKLET DB20(36)A
 	MBPCPANECAT:        DP208B
 	MBPCREF:            DB20pg5
 	# :                 Blue BC. NVI
-	NAME:               Window Bk. Blue BC. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Blue BC. NVI. . . .
 	ISSUEDATE:          26-Jun-95
 	#:                  436
 END-OF-ENTRY
@@ -1423,10 +1315,7 @@ BOOKLET DB20(37)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 Thorntons Promo. NVI
-	NAME:               Window Bk. Thorntons Promo. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Thorntons Promo. NVI. . . .
 	ISSUEDATE:          14-Feb-95
 	#:                  432
 END-OF-ENTRY
@@ -1436,10 +1325,7 @@ BOOKLET DB20(38)
 	MBPCPANECAT:        DP195A
 	MBPCREF:            DB20pg5
 	# :                 WH Smith Promo. NVI
-	NAME:               Window Bk. WH Smith Promo. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. WH Smith Promo. NVI. . . .
 	ISSUEDATE:          24-Apr-95
 	#:                  434
 END-OF-ENTRY
@@ -1449,10 +1335,7 @@ BOOKLET DB20(39)
 	MBPCPANECAT:        DP200B
 	MBPCREF:            DB20pg5
 	# :                 Sainsburys Promo. NVI
-	NAME:               Window Bk. Sainsburys Promo. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Sainsburys Promo. NVI. . . .
 	ISSUEDATE:          26-Jun-95
 	#:                  436
 END-OF-ENTRY
@@ -1575,10 +1458,7 @@ BOOKLET DB20(43)
 	MBPCPANECAT:        DP200D
 	MBPCREF:            DB20pg7
 	# :                 Olympics. NVI
-	NAME:               Window Bk. Olympics. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Olympics. NVI. . . .
 	ISSUEDATE:          Feb-92
 	#:                  402
 END-OF-ENTRY
@@ -1588,10 +1468,7 @@ BOOKLET DB20(43)A
 	MBPCPANECAT:        DP200D
 	MBPCREF:            DB20pg7
 	# :                 Olympics. No Bars. NVI
-	NAME:               Window Bk. Olympics. No Bars. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Olympics. No Bars. NVI. . . .
 	ISSUEDATE:          Aug-96
 	#:                  448
 END-OF-ENTRY
@@ -1601,10 +1478,7 @@ BOOKLET DB20(44)
 	MBPCPANECAT:        DP195B
 	MBPCREF:            DB20pg7
 	# :                 Olympics. No Initial. NVI
-	NAME:               Window Bk. Olympics. No Initial. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Olympics. No Initial. NVI. . . .
 	ISSUEDATE:          06-Feb-96
 	#:                  442
 END-OF-ENTRY
@@ -1614,10 +1488,7 @@ BOOKLET DB20(45)
 	MBPCPANECAT:        DP195B
 	MBPCREF:            DB20pg7
 	# :                 Olympics/WH Smith. No Initial. NVI
-	NAME:               Window Bk. Olympics/WH Smith. No Initial. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Olympics/WH Smith. No Initial. NVI. . . .
 	ISSUEDATE:          15-Jul-96
 	#:                  447
 END-OF-ENTRY
@@ -1627,10 +1498,7 @@ BOOKLET DB20(46)
 	MBPCPANECAT:        DP195B
 	MBPCREF:            DB20pg7
 	# :                 Olympics. w/Initial. NVI
-	NAME:               Window Bk. Olympics. w/Initial. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Olympics. w/Initial. NVI. . . .
 	ISSUEDATE:          06-Aug-96
 	#:                  448
 END-OF-ENTRY
@@ -1640,10 +1508,7 @@ BOOKLET DB20(47)
 	MBPCPANECAT:        DP195B
 	MBPCREF:            DB20pg7
 	# :                 Cake Promo. NVI
-	NAME:               Window Bk. Cake Promo. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Cake Promo. NVI. . . .
 	ISSUEDATE:          09-Sep-96
 	#:                  449
 END-OF-ENTRY
@@ -1653,10 +1518,7 @@ BOOKLET DB20(47)A
 	MBPCPANECAT:        DP195B
 	MBPCREF:            DB20pg7
 	# :                 Cake Promo w/Black Square. NVI
-	NAME:               Window Bk. Cake Promo w/Black Square. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Cake Promo w/Black Square. NVI. . . .
 	ISSUEDATE:          09-Sep-96
 	#:                  449
 END-OF-ENTRY
@@ -1666,10 +1528,7 @@ BOOKLET DB20(48)
 	MBPCPANECAT:        DP195B
 	MBPCREF:            DB20pg8
 	# :                 ASDA Promo. NVI
-	NAME:               Window Bk. ASDA Promo. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. ASDA Promo. NVI. . . .
 	ISSUEDATE:          07-Oct-96
 	#:                  44A
 END-OF-ENTRY
@@ -1679,10 +1538,7 @@ BOOKLET DB20(49)
 	MBPCPANECAT:        DP200D
 	MBPCREF:            DB20pg8
 	# :                 Block Illus. NVI
-	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x2.
-	LAYOUT:             ROWS 2 COLUMNS 2
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Block Illus. NVI. . . .
 	ISSUEDATE:          04-Feb-97
 	#:                  452
 END-OF-ENTRY
@@ -1749,10 +1605,7 @@ BOOKLET DB20(50)
 	MBPCPANECAT:        DP195B
 	MBPCREF:            DB20pg8
 	# :                 Block Illus. NVI
-	NAME:               Window Bk. Block Illus. NVI. 1st. Flame. 2x5.
-	LAYOUT:             ROWS 2 COLUMNS 5
-	VALUE:              NVI FIRST
-	COLOUR:             Flame
+	NAME:               Window Bk. Block Illus. NVI. . . .
 	ISSUEDATE:          04-Feb-97
 	#:                  452
 END-OF-ENTRY
