@@ -365,6 +365,11 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
                     }
                     hasEntries = true
                     if isDefaults {
+                        if let dateField = StampCatDate.Field(header: cells[0].uppercased()),
+                           dateField.parse(cells[1]) == nil {
+                            throw StampCatError.invalidDirectiveBlock(directive, row: currRow,
+                                reason: "Invalid \(dateField.rawValue) '\(cells[1])'.")
+                        }
                         let field = cells[0].padding(toLength: max(20, cells[0].count),
                                                      withPad: " ", startingAt: 0)
                         strWIP += "\t\(field)\t\(cells[1])\n"
@@ -447,8 +452,10 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
         let labels = headers.map { ($0 + ":").padding(toLength: max(20, $0.count + 2),
                                                      withPad: " ", startingAt: 0) }
 
-        let issueDateColumns = columns.filter { headers[$0] == "ISSUEDATE" || headers[$0] == "ISSUE-DATE" }
-        for i in currRow..<rows.count {
+        let dateColumns = columns.compactMap { index in
+            StampCatDate.Field(header: headers[index]).map { (index, $0) }
+        }
+        rowsLoop: for i in currRow..<rows.count {
             let cols = rows[ i ].components( separatedBy: "," )
             
             // Skip Empty Rows
@@ -473,12 +480,13 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
                 continue
             }
             // Reject malformed date text before it can stop the DSL lexer for the entire file.
-            if let invalid = issueDateColumns.first(where: { index in
-                guard cols.indices.contains(index), !cols[index].isEmpty else { return false }
-                return BaseDate.parseIssueDate(synonyms[cols[index]] ?? cols[index]) == nil
-            }) {
-                onRejectedRow("CSV row \(i + 1) - \(key) - Rejected. Invalid ISSUEDATE '\(cols[invalid])'.")
-                continue
+            for (index, field) in dateColumns where cols.indices.contains(index) {
+                let raw = cols[index]
+                if raw.isEmpty { continue }
+                guard field.parse(synonyms[raw] ?? raw) != nil else {
+                    onRejectedRow("CSV row \(i + 1) - \(key) - Rejected. Invalid \(field.rawValue) '\(raw)'.")
+                    continue rowsLoop
+                }
             }
             guard let usid = USID(from: key, in: ids) else {
                 let reason = USID.isOpenMachinID(key) ? "Duplicate" : "Invalid"

@@ -77,9 +77,19 @@ There is no independent denomination-type column in the DSL: the first token in 
 
 ## 3. Dates
 
-Store dates as text to preserve their actual precision and avoid Excel changing them. The current lexer and `BaseDate` code implement full `yyyy-m-d` / `yyyy-mm-dd`, `dd-Mmm-yy` and month-only `Mmm-yy` formats, for example `1980-10-22` or `Nov-80`. A month-only date has no established day; do not manufacture one. A year-only token is recognised by the lexer but rejected by the current date constructor.
+Store dates as text to preserve their precision in Excel. Issue, withdrawal and barcode dates accept years from 1840 through 2199 inclusive. Use four digits for years before 1967 or after 2066.
 
-The full-date validator currently restricts years to 1967–2023; the two-digit-year conversion also uses 2023 as its cut-off. Extend and test date support before importing dates outside the representable range. Issue dates in all three formats must fall within that range. Full issue dates must be valid Gregorian dates, including leap days. The barcode date is not the official issue date; see [Source and stamp fields](SourceAndStampFields.md).
+| Precision | Examples |
+|---|---|
+| Year | 1840, 1967, 2048, 2199 |
+| Month | Nov-80, Feb-2100 |
+| Day | 1980-10-22, 1967-6-5, 29-Feb-00, 29-Feb-2048 |
+
+A year alone satisfies the research issue date requirement. StampCat leaves unknown months and days unspecified. In named-month dates, 67–99 map to 1967–1999 and 00–66 map to 2000–2066. For example, `Dec-66` means December 2066, while `Jan-67` means January 1967.
+
+Full dates must be valid Gregorian dates. For example, 2000 was a leap year and 2100 will not be. A blank optional field remains unset. A malformed date rejects the affected record. A malformed CSV default stops the import because it can affect every record.
+
+The barcode date is not the official issue date; see [Source and stamp fields](SourceAndStampFields.md).
 
 ## 4. Colour tokens
 

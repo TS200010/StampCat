@@ -177,8 +177,8 @@ final class TestCompactCoding: XCTestCase {
     }
 
     func testKnownCompactCodes() {
-        // Independently calculated words: 558665, 1139076441203237921, 9236617, 37929.
-        let code = "28p9 . -eP-PVXSgx . zf29 . 9gF"
+        // Independently calculated words: 558665, 103810489554896417, 9236617, 37929.
+        let code = "28p9 . 5MPNspUgox . zf29 . 9gF"
         let stamp = example()
         checkFields(stamp, decode(code))
         let words = stamp.getCompactCodedRepresentation(form: .full).components(separatedBy: " . ")
@@ -203,7 +203,7 @@ final class TestCompactCoding: XCTestCase {
         stamp.valuePositionVertical = .high
         stamp.valueShape = .thick
         // Word 4 includes portrait and varnish. Word 5 includes edges 0x76 and all variants.
-        let known = "28p9 . -eP-PVXSgx . zf29 . FkF . lkKMF"
+        let known = "28p9 . 5MPNspUgox . zf29 . FkF . lkKMF"
         XCTAssertEqual(stamp.getCompactCodedRepresentation(form: .full), known)
         checkFields(stamp, decode(known))
         checkFields(stamp, roundTrip(stamp))
@@ -268,7 +268,12 @@ final class TestCompactCoding: XCTestCase {
         XCTAssertEqual(parts.reduce(0, |), FaceValue.fullMask)
         check([FaceValue.fullMask, countries.mask, StampColour.mask])
         check([scDay.mask, scMonth.mask, scYear.mask])
-        check([StampCatDate.issueDateMask, StampCatDate.withdrawalDateMask, StampCatDate.barCodeDateMask])
+        XCTAssertEqual(scYear.mask.nonzeroBitCount, 11)
+        XCTAssertEqual(scDay.mask | scMonth.mask | scYear.mask, 0xFFFFF)
+        let dates = [StampCatDate.issueDateMask, StampCatDate.withdrawalDateMask, StampCatDate.barCodeDateMask]
+        check(dates)
+        XCTAssertEqual(dates.map(\.nonzeroBitCount), [20, 20, 20])
+        XCTAssertEqual(dates.reduce(0, |), (UInt64(1) << 60) - 1)
         check([gums.mask, papers.mask, phLayouts.mask, phInks.mask, phWidths.mask, printers.mask, printingMethods.mask])
         check([backPrints.mask, ellipticalPerfTypes.mask, perforations.mask, portraits.mask,
                securityCodes.mask, sizes.mask, varnishes.mask])

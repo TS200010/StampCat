@@ -20,11 +20,11 @@ struct StampSourceCompilerTokenList : TokenListTraits {
         ("[0-9].[0-9]mm",                   { (s:String) in return .terminalSymbol(.Width(s)) } ),
         ("1[0-9].[0-9]mm",                  { (s:String) in return .terminalSymbol(.Width(s)) } ),
         ("[0-9]{4}-[0-9]{1,2}-[0-9]{1,2}",  { (s:String) in return .terminalSymbol(.Date(s)) } ),
-        ("[0-9]{2}-[A-Z]{1}[a-z]{2}-[0-9]{2}",
+        ("[0-9]{2}-[A-Z]{1}[a-z]{2}-(?:[0-9]{4}|[0-9]{2})",
                                             { (s:String) in return .terminalSymbol(.Date(s)) } ),
-        ("[A-Z]{1}[a-z]{2}-[0-9]{2}",       { (s:String) in return .terminalSymbol(.Date(s)) } ),
-        ("19[0-9]{2}",                      { (s:String) in return .terminalSymbol(.Date(s)) } ),
-        ("20[0-9]{2}",                      { (s:String) in return .terminalSymbol(.Date(s)) } ),
+        ("[A-Z]{1}[a-z]{2}-(?:[0-9]{4}|[0-9]{2})",       { (s:String) in return .terminalSymbol(.Date(s)) } ),
+        ("1[89][0-9]{2}",                      { (s:String) in return .terminalSymbol(.Date(s)) } ),
+        ("2[01][0-9]{2}",                      { (s:String) in return .terminalSymbol(.Date(s)) } ),
         ("[A-Z][A-Za-z][0-9]{2}x[0-9]{2}",  { (s:String) in return .terminalSymbol(.ExactKeyword(s)) } ), // Sizes
         ("PERF[0-9]{2}x([0-9]){2}E*",       { (s:String) in return .terminalSymbol(.ExactKeyword(s)) } ), // For Perfs
         ("P[0-9]{2}x([0-9]){2}E*",          { (s:String) in return .terminalSymbol(.ExactKeyword(s)) } ), // For Perfs

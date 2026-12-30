@@ -32,8 +32,8 @@ A common barcode date can be given on the source record. Each stamp inherits thi
 - Determine when the encoded date is useful for distinguishing stamp varieties in screening.
 - Do not infer barcode dates from issue dates or invent dates to fill missing evidence.
 
-### Deferred implementation
+### Date storage and validation
 
-- Barcode-date compact coding is not implemented; review it with the wider compact-code allocation.
-- Unit tests for date parsing, both DSL aliases, unset and not-relevant states, inheritance, and subsource overrides are deferred to the unit-test review.
-- The current `BaseDate` year range is 1967–2023. Review that range for the wider catalogue scope; it has not been changed as part of barcode-date support.
+Issue, withdrawal and barcode dates share the [catalogue date rules](SourceSchema.md#3-dates). Each date uses 5 bits for the day, 4 for the month and 11 for the year. The date word holds the issue date in bits 0–19, withdrawal date in bits 20–39 and barcode date in bits 40–59. Bits 60–63 are free. Zero represents an unset date, and the all-ones code is reserved for a barcode date marked as not relevant. A zero day preserves month-only precision. A zero month and day preserve year-only precision. Invalid calendar dates decode as unset.
+
+The year field stores a one-based catalogue index. 1840 is 1 and 2199 is 360. Month and day are stored directly for every year. Regenerate compact codes from the source records when upgrading from the previous absolute-year format.

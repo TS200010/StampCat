@@ -13,10 +13,9 @@ struct BaseDate: Equatable, CustomStringConvertible, Codable, Hashable {
     private var month: UInt = 0
     private var year: UInt = 0
     
-    private static let firstMachinYear = 1967
-    private static let lastMachinYear = 2023
-    
-    static let monthFromNumber = [ "000", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ]
+    static let catalogueYears: ClosedRange<UInt> = 1840...2199
+    private static let twoDigitYearRange: ClosedRange<UInt> = 1967...2066
+    private static let compactYearBase = catalogueYears.lowerBound - 1
     
     static let monthLookup: [ String: UInt ] = [
         "Jan":1, "Feb":2, "Mar":3, "Apr":4, "May":5, "Jun":6,
@@ -39,195 +38,75 @@ struct BaseDate: Equatable, CustomStringConvertible, Codable, Hashable {
         }
     }
 
-    // MARK: *** Required for using types to be CompactCodeableEnum conformanant
-    public var compactCodedDate: UInt64 { get {
-        var ccidWIP: UInt64 = 0
-        ccidWIP.setBits(mask: scDay.mask,   newValue: UInt64( day ) )
-        ccidWIP.setBits(mask: scMonth.mask, newValue: UInt64( month ) )
-        ccidWIP.setBits(mask: scYear.mask,  newValue: UInt64( year ) )
-        return ccidWIP
-    }}
-    
-    // Only used in Unit Testing and recreating
-    // MARK: *** createDateFromUInts(UInt:UInt:UInt:)BaseDate
-    public static func createDateFromUInts( day: UInt, month: UInt, year: UInt ) -> BaseDate {
-        var dateWIP = BaseDate()
-        dateWIP.day = day
-        dateWIP.month = month
-        dateWIP.year = year
-        return dateWIP
+    // One-based year index keeps year-only 1840 distinct from unset (zero).
+    var compactCodedDate: UInt64 {
+        guard Self.catalogueYears.contains(year) else { return 0 }
+        var code: UInt64 = 0
+        code.setBits(mask: scDay.mask, newValue: UInt64(day))
+        code.setBits(mask: scMonth.mask, newValue: UInt64(month))
+        code.setBits(mask: scYear.mask, newValue: UInt64(year - Self.compactYearBase))
+        return code
     }
-    
-    
-    // Issue dates retain month-only precision. A zero day in a full date is invalid.
-    static func parseIssueDate(_ text: String) -> BaseDate? {
+
+    static func decodeCompact(_ code: UInt64) -> BaseDate? {
+        let day = UInt(code.getBits(mask: scDay.mask))
+        let month = UInt(code.getBits(mask: scMonth.mask))
+        let year = compactYearBase + UInt(code.getBits(mask: scYear.mask))
+        return validated(day: day, month: month, year: year)
+    }
+
+    static func parse(_ text: String) -> BaseDate? {
         let parts = text.components(separatedBy: "-")
         func number(_ part: String, digits: ClosedRange<Int>) -> UInt? {
             guard digits.contains(part.count), part.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
             return UInt(part)
         }
 
+        func namedYear(_ token: String) -> UInt? {
+            if let year = number(token, digits: 4...4) { return year }
+            guard let yy = number(token, digits: 2...2) else { return nil }
+            // Keep historical two-digit dates stable when the catalogue expands.
+            let year = yy <= twoDigitYearRange.upperBound % 100 ? 2000 + yy : 1900 + yy
+            return twoDigitYearRange.contains(year) ? year : nil
+        }
+
         let year: UInt
         let month: UInt
         let day: UInt
-        if parts.count == 3, let yyyy = number(parts[0], digits: 4...4) {
-            guard let mm = number(parts[1], digits: 1...2),
-                  let dd = number(parts[2], digits: 1...2) else { return nil }
-            (year, month, day) = (yyyy, mm, dd)
-        } else {
-            guard parts.count == 2 || parts.count == 3,
-                  let mm = monthLookup[parts[parts.count - 2]],
-                  let yy = parts.last, number(yy, digits: 2...2) != nil,
-                  let yyyy = try? _process2DigitYear(yearIn: yy) else { return nil }
-            year = yyyy
-            month = mm
-            if parts.count == 2 {
-                day = 0
+        switch parts.count {
+        case 1:
+            guard let yyyy = number(parts[0], digits: 4...4) else { return nil }
+            (year, month, day) = (yyyy, 0, 0)
+        case 2:
+            guard let mm = monthLookup[parts[0]], let yyyy = namedYear(parts[1]) else { return nil }
+            (year, month, day) = (yyyy, mm, 0)
+        case 3:
+            if let yyyy = number(parts[0], digits: 4...4) {
+                guard let mm = number(parts[1], digits: 1...2), mm > 0,
+                      let dd = number(parts[2], digits: 1...2), dd > 0 else { return nil }
+                (year, month, day) = (yyyy, mm, dd)
             } else {
-                guard let dd = number(parts[0], digits: 2...2) else { return nil }
-                day = dd
+                guard let dd = number(parts[0], digits: 2...2), dd > 0,
+                      let mm = monthLookup[parts[1]], let yyyy = namedYear(parts[2]) else { return nil }
+                (year, month, day) = (yyyy, mm, dd)
             }
+        default:
+            return nil
         }
-        guard (firstMachinYear...lastMachinYear).contains(Int(year)) else { return nil }
-        if parts.count == 3 {
-            let components = DateComponents(calendar: Calendar(identifier: .gregorian),
-                                            year: Int(year), month: Int(month), day: Int(day))
+        guard catalogueYears.contains(year) else { return nil }
+        return validated(day: day, month: month, year: year)
+    }
+
+    // Zero month and day preserve year precision. Zero day alone preserves month precision.
+    static func validated(day: UInt, month: UInt, year: UInt) -> BaseDate? {
+        guard catalogueYears.contains(year), month <= 12, day <= 31 else { return nil }
+        if day != 0 {
+            guard month != 0 else { return nil }
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+            let components = DateComponents(calendar: calendar, year: Int(year), month: Int(month), day: Int(day))
             guard components.isValidDate else { return nil }
         }
-        return createDateFromUInts(day: day, month: month, year: year)
+        return BaseDate(day: day, month: month, year: year)
     }
-
-    // MARK: createDateFromString(_:String)BaseDate
-    public static func createDateFromString(_ str: String ) -> BaseDate {
-        // Date in to following formats are processed:
-        //  yyyy-mm-dd (format1)
-        //  dd-mmm-yy  (format2)
-        //  mmm-yy     (format3)
-        
-        var dateWIP = BaseDate()
-        
-        let dateElements = str.split(separator: "-")
-        if (dateElements.count < 2 ) {
-            let s = "Date is invalid (\(str))"
-            StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-            return dateWIP
-        }
-        
-        enum dateFormats { case format1, format2, format3 }
-        
-        // Assume .format1
-        var format: dateFormats = .format1
-        
-        // If first element not a number then must be .format3
-        if UInt(dateElements[0]) ?? 0 == 0 {
-            format = .format3
-        }
-        
-        // If second element not a number must be .format2
-        if UInt(dateElements[1]) ?? 0 == 0 {
-            format = .format2
-        }
-
-        switch format {
-            
-        case .format1:
-            dateWIP.year = UInt(dateElements[ 0 ]) ?? 0
-            dateWIP.month = UInt(dateElements[ 1 ]) ?? 0
-            dateWIP.day = UInt(dateElements[ 2 ]) ?? 0
-            if !dateWIP._isValid(){
-                let s = "Date is invalid (\(str))"
-                StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-            }
-            
-        case .format2:
-            dateWIP.day = UInt(dateElements[ 0 ]) ?? 0
-            dateWIP.month = monthLookup[ String( dateElements[ 1 ] ) ] ?? 0
-            do {
-                try dateWIP.year = _process2DigitYear( yearIn: String( dateElements[ 2 ] ) )
-            } catch {
-                let s = "Date is invalid (\(str))"
-                StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-            }
-            
-        case .format3:
-            dateWIP.day = 0
-            dateWIP.month = monthLookup[ String( dateElements[ 0 ] ) ] ?? 0
-            do {
-                try dateWIP.year = _process2DigitYear( yearIn: String( dateElements[ 1 ] ) )
-            } catch {
-                let s = "Date is invalid (\(str))"
-                StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
-            }
-            
-        }
-    
-        return dateWIP
-    }
-    
-    // MARK: *** Helpers
-    
-    // MARK: _process2DigitYear(String:)UInt
-    private static func _process2DigitYear( yearIn: String ) throws ->  UInt {
-        var yearWIP: UInt
-        if let val = UInt( yearIn ) {
-            yearWIP = val + 2000
-            // Range is 00 to 99 so we have to convert this to 19xx to 20xx
-            if yearWIP > BaseDate.lastMachinYear {
-                yearWIP = yearWIP - 100
-            }
-        } else {
-            throw StampCatError.invalidDate( yearIn )
-        }
-        return yearWIP
-    }
-    
-    // MARK: *** _isValid()Bool
-    private mutating func _isValid()->Bool{
-        if !(year>=BaseDate.firstMachinYear && year<=BaseDate.lastMachinYear) {
-            _resetDate()
-            return false
-        }
-        switch month {
-        case 0:
-            if day>0 { _resetDate(); return false }
-        case 1:
-            if day>31 { _resetDate(); return false }
-        case 2:
-            // TODO: non leap year test
-            if day>29 { _resetDate(); return false }
-        case 3:
-            if day>31 { _resetDate(); return false }
-        case 4:
-            if day>30 { _resetDate(); return false }
-        case 5:
-            if day>31 { _resetDate(); return false }
-        case 6:
-            if day>30 { _resetDate(); return false }
-        case 7:
-            if day>31 { _resetDate(); return false }
-        case 8:
-            if day>31 { _resetDate(); return false }
-        case 9:
-            if day>30 { _resetDate(); return false }
-        case 10:
-            if day>31 { _resetDate(); return false }
-        case 11:
-            if day>30 { _resetDate(); return false }
-        case 12:
-            if day>31 { _resetDate(); return false }
-        default:
-            _resetDate()
-            return false
-        }
-     return true
-    }
-    
-    private mutating func _resetDate(){
-        day = 0
-        month = 0
-        year = 0
-    }
-    
 }
-
-

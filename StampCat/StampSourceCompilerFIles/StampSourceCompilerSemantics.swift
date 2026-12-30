@@ -596,27 +596,24 @@ class StampSourceCompilerSemantics : SemAnalyser {
     }
     
 
-    func _semAddBarCodeDate() -> Void {
-        semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        let s = myCompiler!.semStack.popAsString()
-        _itemWIP.barCodeDate.setBarCodeDateFromString( from: s )
-        myCompiler!.semStack.discardTop() // BARCODEDATE or BARCODE-DATE token
-    }
-
-    func _semAddIssueDate() -> Void {
-        
-        semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        let s = myCompiler!.semStack.popAsString()
-        myCompiler!.semStack.discardTop() // ISSUEDATE token
-        guard let date = BaseDate.parseIssueDate(s) else {
-            _check(testAttempted: true, message: "Rejected. Invalid ISSUEDATE '\(s)'.")
+    private func addDate(_ field: StampCatDate.Field) {
+        let text = myCompiler!.semStack.popAsString()
+        myCompiler!.semStack.discardTop()
+        guard let date = field.parse(text) else {
+            _check(testAttempted: true, message: "Rejected. Invalid \(field.rawValue) '\(text)'.")
             return
         }
-        _itemWIP.issueDate = .issueDate(date)
-        
+        switch field {
+        case .issue: _itemWIP.issueDate = date
+        case .withdrawal: _itemWIP.withdrawalDate = date
+        case .barcode: _itemWIP.barCodeDate = date
+        }
     }
-    
-    
+
+    func _semAddBarCodeDate() { addDate(.barcode) }
+    func _semAddIssueDate() { addDate(.issue) }
+    func _semAddWithdrawalDate() { addDate(.withdrawal) }
+
     func _semAddNotes() -> Void {
         
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
@@ -957,15 +954,6 @@ class StampSourceCompilerSemantics : SemAnalyser {
         let s = myCompiler!.semStack.popAsString()
         _itemWIP.varnish = varnishes.createEnum( from: s.uppercased())
         myCompiler!.semStack.discardTop() // VARNISH token
-    }
-    
-    
-    func _semAddWithdrawalDate() -> Void {
-        
-        semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        let s = myCompiler!.semStack.popAsString()
-        _itemWIP.withdrawalDate.setWithdrawalDateFromString( from: s )
-        myCompiler!.semStack.discardTop() // WITHDRAWAL-DATE token
     }
     
     

@@ -53,16 +53,16 @@ extension StampCatDate: CustomStringConvertible{
     }
     
     static func createIssueDateFromUInts( day: UInt, month: UInt, year: UInt ) -> StampCatDate {
-        let idX = BaseDate.createDateFromUInts(day: day, month: month, year: year)
-        return .issueDate( idX )
+        guard let date = BaseDate.validated(day: day, month: month, year: year) else { return StampCatDate() }
+        return .issueDate(date)
     }
     static func createWithdrawalDateFromUInts( day: UInt, month: UInt, year: UInt ) -> StampCatDate {
-        let idX = BaseDate.createDateFromUInts(day: day, month: month, year: year)
-        return .withdrawalDate( idX )
+        guard let date = BaseDate.validated(day: day, month: month, year: year) else { return StampCatDate() }
+        return .withdrawalDate(date)
     }
     static func createBarCodeDateFromUInts( day: UInt, month: UInt, year: UInt ) -> StampCatDate {
-        let idX = BaseDate.createDateFromUInts(day: day, month: month, year: year)
-        return .barCodeDate( idX )
+        guard let date = BaseDate.validated(day: day, month: month, year: year) else { return StampCatDate() }
+        return .barCodeDate(date)
     }
 }
 
@@ -81,12 +81,9 @@ extension StampCatDate {
     }
 
     private static func decodeDate(_ value: UInt64, as wrap: (BaseDate) -> StampCatDate) -> StampCatDate {
-        guard value != 0 else { return StampCatDate() }
-        return wrap(BaseDate.createDateFromUInts(
-            day: UInt(value.getBits(mask: scDay.mask)),
-            month: UInt(value.getBits(mask: scMonth.mask)),
-            year: UInt(value.getBits(mask: scYear.mask))
-        ))
+        guard value != 0, value <= notRelaventCode,
+              let date = BaseDate.decodeCompact(value) else { return StampCatDate() }
+        return wrap(date)
     }
 
     static func reCreateIssueDateFromCompactCode(val: UInt64) -> StampCatDate {
@@ -103,28 +100,48 @@ extension StampCatDate {
     }
 }
 
-// MARK: *** SetDateFromString(from:)Bool
 extension StampCatDate {
-    mutating func setIssueDateFromString( from: String ) -> Void {
-        guard let date = BaseDate.parseIssueDate(from) else {
-            self = .unset(gUnset)
-            StampCatApp.gGlobalAlert.publish(alert: "Invalid issue date '\(from)'.", type: .error)
-            return
+    enum Field: String {
+        case issue = "ISSUEDATE"
+        case withdrawal = "WITHDRAWALDATE"
+        case barcode = "BARCODEDATE"
+
+        init?(header: String) {
+            switch header {
+            case "ISSUE-DATE": self = .issue
+            case "WITHDRAWAL-DATE": self = .withdrawal
+            case "BARCODE-DATE": self = .barcode
+            default: self.init(rawValue: header)
+            }
         }
-        self = .issueDate(date)
-    }
-    mutating func setWithdrawalDateFromString( from: String ) -> Void {
-        self = .withdrawalDate( BaseDate.createDateFromString( from ) )
-    }
-    mutating func setBarCodeDateFromString( from: String ) -> Void {
-        let value = from.trimmingCharacters(in: .whitespacesAndNewlines)
-        switch value.uppercased() {
-        case "NOT-RELAVENT", "NOTRELAVENT", "NOT RELAVENT":
-            self = .notRelavent
-        case "", gUnset.uppercased():
-            self = .unset(gUnset)
-        default:
-            self = .barCodeDate(BaseDate.createDateFromString(value))
+
+        func parse(_ text: String) -> StampCatDate? {
+            let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            if self == .barcode && ["NOT-RELAVENT", "NOTRELAVENT", "NOT RELAVENT"].contains(value.uppercased()) {
+                return .notRelavent
+            }
+            guard let date = BaseDate.parse(value) else { return nil }
+            switch self {
+            case .issue: return .issueDate(date)
+            case .withdrawal: return .withdrawalDate(date)
+            case .barcode: return .barCodeDate(date)
+            }
         }
     }
+
+    private mutating func setDate(_ text: String, field: Field) {
+        let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if value.isEmpty || value.uppercased() == gUnset.uppercased() {
+            self = StampCatDate()
+        } else if let date = field.parse(value) {
+            self = date
+        } else {
+            self = StampCatDate()
+            StampCatApp.gGlobalAlert.publish(alert: "Invalid \(field.rawValue) '\(text)'.", type: .error)
+        }
+    }
+
+    mutating func setIssueDateFromString(from text: String) { setDate(text, field: .issue) }
+    mutating func setWithdrawalDateFromString(from text: String) { setDate(text, field: .withdrawal) }
+    mutating func setBarCodeDateFromString(from text: String) { setDate(text, field: .barcode) }
 }

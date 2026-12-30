@@ -18,7 +18,7 @@ final class TestBarCodeDate: XCTestCase {
         let issue = StampCatDate.createIssueDateFromUInts(day: 1, month: 1, year: 1970)
         let withdrawal = StampCatDate.createWithdrawalDateFromUInts(day: 30, month: 12, year: 2023)
         let barcodeCases: [(StampCatDate, UInt64)] = [
-            (unset, 0), (.notRelavent, 0xFFFFF), (june15, 0b11111100111_0110_01111)
+            (unset, 0), (.notRelavent, 0xFFFFF), (june15, 0b00010111000_0110_01111)
         ]
 
         for issueDate in [unset, issue] {
@@ -33,8 +33,8 @@ final class TestBarCodeDate: XCTestCase {
                     let words = code.components(separatedBy: " . ")
                     guard words.count == 5 else { return XCTFail("Unexpected compact code: \(code)") }
                     var expected = barcodeCode << 40
-                    if issueDate.isSet() { expected |= 0b11110110010_0001_00001 }
-                    if withdrawalDate.isSet() { expected |= 0b11111100111_1100_11110 << 20 }
+                    if issueDate.isSet() { expected |= 0b00010000011_0001_00001 }
+                    if withdrawalDate.isSet() { expected |= 0b00010111000_1100_11110 << 20 }
                     XCTAssertEqual(words[1].decode64(), expected)
 
                     let decoded = StampRecord.createStampItemRecordFromCompactCode(code: code)

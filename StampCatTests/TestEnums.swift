@@ -302,32 +302,32 @@ final class TestEnums: XCTestCase {
         do {
             testDate(.createIssueDateFromUInts(day: 1, month: 1, year: 1970),
                      mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
-                     expectedStr: "1970-1-1", expectedEnumCCVal: 0b11110110010_0001_00001)
-            testDate(.createIssueDateFromUInts(day: 6, month: 6, year: 1962),
+                     expectedStr: "1970-1-1", expectedEnumCCVal: 0b00010000011_0001_00001)
+            testDate(.createIssueDateFromUInts(day: 6, month: 6, year: 1967),
                      mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
-                     expectedStr: "1962-6-6", expectedEnumCCVal: 0b11110101010_0110_00110)
-            testDate(.createIssueDateFromUInts(day: 17, month: 9, year: 1950),
+                     expectedStr: "1967-6-6", expectedEnumCCVal: 0b00010000000_0110_00110)
+            testDate(.createIssueDateFromUInts(day: 17, month: 9, year: 2199),
                      mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
-                     expectedStr: "1950-9-17", expectedEnumCCVal: 0b11110011110_1001_10001)
+                     expectedStr: "2199-9-17", expectedEnumCCVal: 0b00101101000_1001_10001)
             testDate(.createIssueDateFromUInts(day: 31, month: 12, year: 2023),
                      mask: StampCatDate.issueDateMask, decode: StampCatDate.reCreateIssueDateFromCompactCode,
-                     expectedStr: "2023-12-31", expectedEnumCCVal: 0b11111100111_1100_11111)
+                     expectedStr: "2023-12-31", expectedEnumCCVal: 0b00010111000_1100_11111)
         }
         
         // MARK: Withdrawal Date
         do {
             testDate(.createWithdrawalDateFromUInts(day: 2, month: 1, year: 1970),
                      mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
-                     expectedStr: "1970-1-2", expectedEnumCCVal: 0b11110110010_0001_00010)
-            testDate(.createWithdrawalDateFromUInts(day: 7, month: 6, year: 1962),
+                     expectedStr: "1970-1-2", expectedEnumCCVal: 0b00010000011_0001_00010)
+            testDate(.createWithdrawalDateFromUInts(day: 7, month: 6, year: 1967),
                      mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
-                     expectedStr: "1962-6-7", expectedEnumCCVal: 0b11110101010_0110_00111)
-            testDate(.createWithdrawalDateFromUInts(day: 18, month: 9, year: 1950),
+                     expectedStr: "1967-6-7", expectedEnumCCVal: 0b00010000000_0110_00111)
+            testDate(.createWithdrawalDateFromUInts(day: 18, month: 9, year: 2199),
                      mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
-                     expectedStr: "1950-9-18", expectedEnumCCVal: 0b11110011110_1001_10010)
+                     expectedStr: "2199-9-18", expectedEnumCCVal: 0b00101101000_1001_10010)
             testDate(.createWithdrawalDateFromUInts(day: 30, month: 12, year: 2023),
                      mask: StampCatDate.withdrawalDateMask, decode: StampCatDate.reCreateWithdrawalDateFromCompactCode,
-                     expectedStr: "2023-12-30", expectedEnumCCVal: 0b11111100111_1100_11110)
+                     expectedStr: "2023-12-30", expectedEnumCCVal: 0b00010111000_1100_11110)
         }
         
         // MARK: Papers
