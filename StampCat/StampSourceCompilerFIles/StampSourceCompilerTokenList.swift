@@ -29,9 +29,10 @@ struct StampSourceCompilerTokenList : TokenListTraits {
         ("PERF[0-9]{2}x([0-9]){2}E*",       { (s:String) in return .terminalSymbol(.ExactKeyword(s)) } ), // For Perfs
         ("P[0-9]{2}x([0-9]){2}E*",          { (s:String) in return .terminalSymbol(.ExactKeyword(s)) } ), // For Perfs
         ("[0-9]B",                          { (s:String) in return .terminalSymbol(.ExactKeyword(s)) } ), // For Ph Bands
-        ("[A-Za-z][a-z][a-zA-Z0-9\\&\\-]*",   { (s:String) in return .terminalSymbol(.Identifier(s)) }),
+        ("S-[0-9]{6}(?=\\s|$|#)",           { (s:String) in return .terminalSymbol(.Identifier(s)) }), // For Machin source IDs
+        ("[A-Za-z][a-z][a-zA-Z0-9\\&\\-]*", { (s:String) in return .terminalSymbol(.Identifier(s)) }),
         ("[A-Z][A-Z0-9][A-Z0-9\\-\\:]*",    { (s:String) in return .terminalSymbol(.ExactKeyword(s)) }),
-        ("[A-Z](?=\\s|$|#|:)",    { (s:String) in return .terminalSymbol(.ExactKeyword(s)) }),
+        ("[A-Z](?=\\s|$|#|:)",              { (s:String) in return .terminalSymbol(.ExactKeyword(s)) }),
         ("£[0-9./-]*",                      { (s:String) in return .terminalSymbol(.Amount(s)) } ),
         ("[0-9]{1,2} 1/2p",                 { (s:String) in return .terminalSymbol(.Amount(s)) } ),
         ("1/2d",                            { (s:String) in return .terminalSymbol(.Amount(s)) } ),

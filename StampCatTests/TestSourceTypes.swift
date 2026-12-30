@@ -11,6 +11,63 @@ import XCTest
 
 final class TestSourceTypes: XCTestCase {
 
+    func testOpenMachinSourceIDTokens() {
+        // Token equality ignores identifier payloads; check the captured text explicitly.
+        for input in ["S-000001", "S-123456", "S-999999"] {
+            for suffix in ["", " ", "\n", "# Comment\n"] {
+                let lexer = Lexer(stringToParse: input + suffix, tokenList: StampSourceCompilerTokenList())
+                guard case .terminalSymbol(.Identifier(let identifier)) = lexer.advanceToNextToken() else {
+                    XCTFail("Expected an identifier for \(input)")
+                    continue
+                }
+                XCTAssertEqual(identifier, input)
+            }
+        }
+
+        // A longer or otherwise malformed ID must not match a valid ID prefix.
+        for input in ["S-00001", "S-0000017", "S-000001A", "S-000001.1"] {
+            let lexer = Lexer(stringToParse: input, tokenList: StampSourceCompilerTokenList())
+            if case .terminalSymbol(.Identifier(let identifier)) = lexer.advanceToNextToken() {
+                XCTFail("Unexpected source ID token: \(identifier) from \(input)")
+            }
+        }
+    }
+
+    func testOpenMachinSourceIDsCompile() throws {
+        let cases: [(String, sourceTypes)] = [
+            ("SHEET", .sheet), ("BOOKLET", .bookletPane),
+            ("COIL", .coil), ("MULTIVALUEBOOKLET", .multiValueBookletPane),
+            ("MULTIVALUECOIL", .multiValueCoil), ("PRESTIGEBOOKLET", .prestigeBookletPane)
+        ]
+        for (keyword, sourceType) in cases {
+            let input = """
+            \(keyword) S-000001
+            SIZE SZ21x24
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+            let record = try compileStampTestDSL(input).requireSingleRecord()
+            XCTAssertEqual(record.recordKey, "S-000001", keyword)
+            XCTAssertEqual(record.id, "S-000001", keyword)
+            XCTAssertEqual(record.sourceType, sourceType, keyword)
+            XCTAssertEqual(record.size, .sz20x24, keyword)
+        }
+
+        let result = try compileStampTestDSL("""
+            SHEET S-000001
+            SIZE SZ20x24
+            END-OF-ENTRY
+            VARIANT S-000001 TOCREATE S-000002
+            SIZE SZ24x24
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """)
+        XCTAssertFalse(result.rejected, result.diagnosticText)
+        let records = try XCTUnwrap(result.records).records
+        XCTAssertEqual(records.map(\.recordKey), ["S-000001", "S-000002"])
+        XCTAssertEqual(records.map(\.size), [.sz20x24, .sz24x24])
+    }
+
     func testSourceTypes() -> Void {
         let previousRunningTests = gRunningTests
         gRunningTests = true

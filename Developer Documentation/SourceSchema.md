@@ -14,6 +14,8 @@ A source row describes a physical production source. Use the following logical m
 | SourceType | Enumeration: `SHEET`, `BOOKLET`, `MULTIVALUEBOOKLET`, `PRESTIGEBOOKLET`, `COIL`, `MULTIVALUECOIL` | Selects the corresponding DSL entry. In current StampCat, the booklet kinds denote panes. |
 | Provenance | Text | Open Machin evidence references. Initially `Ref-nn`; on later field additions or amendments, `<Ref-nn><Field>`. Not currently a DSL keyword or a stored SourceRecord field. |
 
+The OpenMachin-Test trial convention uses `S-` followed by six decimal digits (starting at `S-000001`). The DSL lexer recognises this form as an identifier, preserving all six digits. Allocation and uniqueness validation remain the responsibility of the research/import workflow.
+
 The identifier must not be generated from a proprietary catalogue number. The existing CSV importer decorates repeated candidate IDs with a dot suffix using `UniqueSourceID`; this is not an immutable identifier assignment policy for Open Machin and must not be used to silently repair duplicate IDs.
 
 The DSL also supports `DEFAULTS` (a compilation directive, not a physical source) and `VARIANT baseID TOCREATE newID` (copy an existing source and apply overrides). Booklet and coil type keyword aliases are accepted by the grammar. How to represent physical booklets with several panes, variants, and a deletion or withdrawal operation in the research workbook is a separate design decision; do not treat defaults or variants as distinct source types.
