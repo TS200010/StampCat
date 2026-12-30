@@ -25,7 +25,7 @@ extension denominations: CustomStringConvertible {
         case .unset:
             return self.rawValue
         case .vi:
-            return "Value Indicated"
+            return "Value Shown"
         case .nvi:
             return "No Value Indicated"
         case .si:

@@ -9,6 +9,25 @@ import Foundation
 
 
 class Constructor {
+
+    // ItemsDataOpts refers to one rule per field. Each alternative of that
+    // rule starts with an accepted spelling, including aliases.
+    static let sourceFieldNames: Set<String> = {
+        let constructor = Constructor()
+        constructor.setSubjectMatterGrammer(input: "StampsGrammer", type: .resource)
+        guard let grammar = constructor._subjectMatterGrammer as? Grammer,
+              let options = grammar.getRule(name: "ItemsDataOpts") else { return [] }
+
+        var fields = Set<String>()
+        for case .ruleReference(let name) in options.productionStarts {
+            guard let rule = grammar.getRule(name: name) else { continue }
+            for case .terminalSymbol(.ExactKeyword(let field)) in rule.productionStarts {
+                fields.insert(field)
+            }
+        }
+        return fields
+    }()
+
     
     // MARK: --- Static properties and methods
     

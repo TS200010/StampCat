@@ -59,6 +59,44 @@ struct BaseDate: Equatable, CustomStringConvertible, Codable, Hashable {
     }
     
     
+    // Issue dates retain month-only precision. A zero day in a full date is invalid.
+    static func parseIssueDate(_ text: String) -> BaseDate? {
+        let parts = text.components(separatedBy: "-")
+        func number(_ part: String, digits: ClosedRange<Int>) -> UInt? {
+            guard digits.contains(part.count), part.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
+            return UInt(part)
+        }
+
+        let year: UInt
+        let month: UInt
+        let day: UInt
+        if parts.count == 3, let yyyy = number(parts[0], digits: 4...4) {
+            guard let mm = number(parts[1], digits: 1...2),
+                  let dd = number(parts[2], digits: 1...2) else { return nil }
+            (year, month, day) = (yyyy, mm, dd)
+        } else {
+            guard parts.count == 2 || parts.count == 3,
+                  let mm = monthLookup[parts[parts.count - 2]],
+                  let yy = parts.last, number(yy, digits: 2...2) != nil,
+                  let yyyy = try? _process2DigitYear(yearIn: yy) else { return nil }
+            year = yyyy
+            month = mm
+            if parts.count == 2 {
+                day = 0
+            } else {
+                guard let dd = number(parts[0], digits: 2...2) else { return nil }
+                day = dd
+            }
+        }
+        guard (firstMachinYear...lastMachinYear).contains(Int(year)) else { return nil }
+        if parts.count == 3 {
+            let components = DateComponents(calendar: Calendar(identifier: .gregorian),
+                                            year: Int(year), month: Int(month), day: Int(day))
+            guard components.isValidDate else { return nil }
+        }
+        return createDateFromUInts(day: day, month: month, year: year)
+    }
+
     // MARK: createDateFromString(_:String)BaseDate
     public static func createDateFromString(_ str: String ) -> BaseDate {
         // Date in to following formats are processed:

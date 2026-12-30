@@ -9,34 +9,12 @@ import XCTest
 
 final class TestUSID: XCTestCase {
 
-    func testUSID() throws {
-        
-        var success: Bool = false
-        if let id = USID(from: "testID") {
-            success = true
-        }
-        XCTAssert( success )
-        
-        success = false
-        if let id = USID(from: "testID.") {
-            success = true
-        }
-        XCTAssert( !success )   // This should fail as '.' in
-        
-        if let id = USID(from: "USID") {
-            XCTAssert( id.value == "USID")
-        }
-        
-        if let id = USID(from: "USID") {
-            XCTAssert( id.value == "USID.1")
-        }
-        
-        if let id = USID(from: "USID") {
-            XCTAssert( id.value == "USID.2")
-        }
-
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+    func testUSID() {
+        let ids = USID.Registry()
+        XCTAssertNil(USID(from: "testID.", in: ids))
+        XCTAssertEqual(USID(from: "USID", in: ids)?.value, "USID")
+        XCTAssertEqual(USID(from: "USID", in: ids)?.value, "USID.1")
+        XCTAssertEqual(USID(from: "USID", in: ids)?.value, "USID.2")
+        XCTAssertEqual(USID(from: "USID", in: USID.Registry())?.value, "USID")
     }
-
-
 }

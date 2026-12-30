@@ -15,39 +15,33 @@ class UniqueSourceID: CustomStringConvertible {
     
     var value: String = ""
     
-    private static var _USIDDict: [ String : Bool ] = [:]
-    
-    init?( from candidateID: String ) {
-        
-        let separator = "."
-        // We are going to use "." as a deliminter to separate our USID decoration from the base ID
-        // ... so we cannot accept candidateID's that already contain a "."
-        if candidateID.contains( separator ) {
-            return nil
-        }
-        
-        if let _ = UniqueSourceID._USIDDict[ candidateID ]  {
-            // We fall right through and decorate the supplied candidateID until we get something unique
-        } else {
-            UniqueSourceID._USIDDict[ candidateID ] = true
+    final class Registry {
+        fileprivate var used = Set<String>()
+    }
+
+    static func isOpenMachinID(_ id: String) -> Bool {
+        id.count == 8 && id.hasPrefix("S-") && id.dropFirst(2).allSatisfy { $0.isASCII && $0.isNumber }
+    }
+
+    init?(from candidateID: String, in registry: Registry) {
+        guard !candidateID.contains(".") else { return nil }
+        if registry.used.insert(candidateID).inserted {
             value = candidateID
             return
         }
-        
-        for char in "123456789abcdefghijklmnopqrstuvwxyz" {
-            let attemptedID = candidateID + "." + String( char )
-            if let _ = UniqueSourceID._USIDDict[ attemptedID ]  {
-                // We fall through and try again
-            } else {
-                UniqueSourceID._USIDDict[ attemptedID ] = true
-                value = attemptedID
+
+        // Only legacy references may be disambiguated by adding a suffix.
+        guard !Self.isOpenMachinID(candidateID) else { return nil }
+        for suffix in "123456789abcdefghijklmnopqrstuvwxyz" {
+            let decorated = candidateID + "." + String(suffix)
+            if registry.used.insert(decorated).inserted {
+                value = decorated
                 return
             }
         }
         return nil
     }
-    
-    
+
     static func getBaseID( id: String ) -> String {
         
         return id.components(separatedBy: ".").first ?? ""

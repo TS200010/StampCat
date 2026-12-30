@@ -11,6 +11,8 @@ class ProductionRule {
     private weak var myLexer: Lexer?
     private weak var myParser: Parser?
     private var productions: [ Production ]
+
+    var productionStarts: [Token] { productions.compactMap(\.firstElement) }
     
     init(){
         name = "EmptyPR"

@@ -37,7 +37,7 @@ extension URL {
 //        print( self )
 //        print( self.pathExtension )
 //        print( self.lastPathComponent)
-        return self.pathExtension == "csv"
+        return pathExtension.lowercased() == "csv"
     }}
     
 }

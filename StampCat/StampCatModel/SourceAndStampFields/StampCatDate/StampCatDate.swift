@@ -106,7 +106,12 @@ extension StampCatDate {
 // MARK: *** SetDateFromString(from:)Bool
 extension StampCatDate {
     mutating func setIssueDateFromString( from: String ) -> Void {
-        self = .issueDate( BaseDate.createDateFromString( from ) )
+        guard let date = BaseDate.parseIssueDate(from) else {
+            self = .unset(gUnset)
+            StampCatApp.gGlobalAlert.publish(alert: "Invalid issue date '\(from)'.", type: .error)
+            return
+        }
+        self = .issueDate(date)
     }
     mutating func setWithdrawalDateFromString( from: String ) -> Void {
         self = .withdrawalDate( BaseDate.createDateFromString( from ) )

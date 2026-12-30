@@ -20,6 +20,13 @@ enum StampCatError : Error {
     case invalidDate( String )
     case invalidID( String )
     case noHeadersDefined
+    case invalidDirectiveBlock(String, row: Int, reason: String)
+    case unknownImportDirective(String, row: Int)
+    case invalidCSVHeaders([String])
+    case unavailableCSVGrammar
+    case noSourceIDDefined
+    case missingSourceIDColumn(String)
+    case noContentsDefined
     
     var description: String { get {
         switch self {
@@ -59,6 +66,27 @@ enum StampCatError : Error {
             
         case .noHeadersDefined:
             return "Error: No headers have been defined."
+
+        case .invalidDirectiveBlock(let directive, let row, let reason):
+            return "Row \(row) - Invalid \(directive) block. \(reason) Import stopped."
+
+        case .unknownImportDirective(let directive, let row):
+            return "Row \(row) - Unknown import directive '\(directive)'. Import stopped."
+
+        case .invalidCSVHeaders(let problems):
+            return "Invalid CSV *HEADERS:\n" + problems.joined(separator: "\n")
+
+        case .unavailableCSVGrammar:
+            return "Cannot validate CSV headers because the stamp grammar could not be loaded."
+
+        case .noSourceIDDefined:
+            return "Error: Missing or empty *SOURCEID directive."
+
+        case .missingSourceIDColumn(let column):
+            return "Error: Column '\(column)' specified by *SOURCEID was not found in *HEADERS."
+
+        case .noContentsDefined:
+            return "Error: No *CONTENTS preprocessor directive."
             
         }
         

@@ -87,7 +87,7 @@ final class EnumAccessibleToAndFrom: XCTestCase {
         XCTAssert(ssDBref.recordsCollection[0].colour.description == "Flame")
         XCTAssert(ssDBref.recordsCollection[0].country.description == "Great Britain")
         XCTAssert(ssDBref.recordsCollection[0].currency.description == "£p")
-        XCTAssert(ssDBref.recordsCollection[0].denomination.description == "Value Indicated")
+        XCTAssertEqual(ssDBref.recordsCollection[0].denomination.description, "Value Shown")
         XCTAssert(ssDBref.recordsCollection[0].dop.description == "Up")
         XCTAssert(ssDBref.recordsCollection[0].ellipticalPerfType.description == "Sausage")
         XCTAssert(ssDBref.recordsCollection[0].faceValue.description == "£3")

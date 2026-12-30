@@ -56,7 +56,7 @@ final class TestEnums: XCTestCase {
             var fv = FaceValue()
             fv = FaceValue.constructFaceValue(from: valIn, currency: curr, denomination: denom)
             let s = denom.description + curr.description + fv.description
-            XCTAssert(s==expectedStr)
+            XCTAssertEqual(s, expectedStr)
             // Create CC Value of fv
             let ccVal = fv.compactCodedValue
             XCTAssert( ccVal==expectedEnumCCVal )
@@ -208,23 +208,23 @@ final class TestEnums: XCTestCase {
         
         // MARK: FaceValue
         do {
-            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1/2d",  expectedStr: "Value Indicated£sd½d",  expectedEnumCCVal: 0b0_0000000_1_01_01 )
-            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1d",    expectedStr: "Value Indicated£sd1d",  expectedEnumCCVal: 0b0_0000001_0_01_01 )
-            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "10d",   expectedStr: "Value Indicated£sd10d", expectedEnumCCVal: 0b0_0001010_0_01_01 )
-            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1/-",   expectedStr: "Value Indicated£sd1/-", expectedEnumCCVal: 0b0_0001100_0_01_01 )
-            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1/6",   expectedStr: "Value Indicated£sd1/6", expectedEnumCCVal: 0b0_0010010_0_01_01 )
-            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "10/-",  expectedStr: "Value Indicated£sd10/-",expectedEnumCCVal: 0b0_1111000_0_01_01 )
-            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "£1",    expectedStr: "Value Indicated£sd£1",  expectedEnumCCVal: 0b1_1110000_0_01_01 )
+            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1/2d",  expectedStr: "Value Shown£sd½d",  expectedEnumCCVal: 0b0_0000000_1_01_01 )
+            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1d",    expectedStr: "Value Shown£sd1d",  expectedEnumCCVal: 0b0_0000001_0_01_01 )
+            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "10d",   expectedStr: "Value Shown£sd10d", expectedEnumCCVal: 0b0_0001010_0_01_01 )
+            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1/-",   expectedStr: "Value Shown£sd1/-", expectedEnumCCVal: 0b0_0001100_0_01_01 )
+            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "1/6",   expectedStr: "Value Shown£sd1/6", expectedEnumCCVal: 0b0_0010010_0_01_01 )
+            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "10/-",  expectedStr: "Value Shown£sd10/-",expectedEnumCCVal: 0b0_1111000_0_01_01 )
+            testFaceValue( denomIn: "VI", currIn: "LSD", valIn: "£1",    expectedStr: "Value Shown£sd£1",  expectedEnumCCVal: 0b1_1110000_0_01_01 )
             
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "1/2p",   expectedStr: "Value Indicated£p½p",     expectedEnumCCVal: 0b00_0000000_1_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "1p",     expectedStr: "Value Indicated£p1p",     expectedEnumCCVal: 0b00_0000001_0_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "1 1/2p", expectedStr: "Value Indicated£p1½p",    expectedEnumCCVal: 0b00_0000001_1_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "10p",    expectedStr: "Value Indicated£p10p",    expectedEnumCCVal: 0b00_0001010_0_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "99p",    expectedStr: "Value Indicated£p99p",    expectedEnumCCVal: 0b00_1100011_0_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£1",     expectedStr: "Value Indicated£p£1",     expectedEnumCCVal: 0b00_1100100_0_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£1.20",  expectedStr: "Value Indicated£p£1.20",  expectedEnumCCVal: 0b00_1111000_0_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£4.44",  expectedStr: "Value Indicated£p£4.44",  expectedEnumCCVal: 0b11_0111100_0_10_01 )
-            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£10.00", expectedStr: "Value Indicated£p£10",
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "1/2p",   expectedStr: "Value Shown£p½p",     expectedEnumCCVal: 0b00_0000000_1_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "1p",     expectedStr: "Value Shown£p1p",     expectedEnumCCVal: 0b00_0000001_0_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "1 1/2p", expectedStr: "Value Shown£p1½p",    expectedEnumCCVal: 0b00_0000001_1_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "10p",    expectedStr: "Value Shown£p10p",    expectedEnumCCVal: 0b00_0001010_0_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "99p",    expectedStr: "Value Shown£p99p",    expectedEnumCCVal: 0b00_1100011_0_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£1",     expectedStr: "Value Shown£p£1",     expectedEnumCCVal: 0b00_1100100_0_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£1.20",  expectedStr: "Value Shown£p£1.20",  expectedEnumCCVal: 0b00_1111000_0_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£4.44",  expectedStr: "Value Shown£p£4.44",  expectedEnumCCVal: 0b11_0111100_0_10_01 )
+            testFaceValue( denomIn: "VI", currIn: "DECIMAL", valIn: "£10.00", expectedStr: "Value Shown£p£10",
                    expectedEnumCCVal: 0b11_1110_1000_0_10_01 )
             
             testFaceValue( denomIn: "NVI", currIn: "DECIMAL", valIn: "FIRST",       expectedStr: "No Value Indicated£pFirst",

@@ -16,7 +16,7 @@ A source row describes a physical production source. Use the following logical m
 
 The Open Machin source ID convention uses `S-` followed by six decimal digits (starting at `S-000001`). The DSL lexer recognises this form as an identifier, preserving all six digits. Allocation and uniqueness validation remain the responsibility of the research/import workflow.
 
-The identifier must not be generated from a proprietary catalogue number. The existing CSV importer decorates repeated candidate IDs with a dot suffix using `UniqueSourceID`; this is not an immutable identifier assignment policy for Open Machin and must not be used to silently repair duplicate IDs.
+The identifier must not be generated from a proprietary catalogue number. Within a single import, including across files, the first occurrence of an Open Machin ID is retained and later occurrences are rejected and logged. A new import starts with a fresh ID registry. Dot suffixes are reserved for legacy references.
 
 The DSL also supports `DEFAULTS` (a compilation directive, not a physical source) and `VARIANT baseID TOCREATE newID` (copy an existing source and apply overrides). Booklet and coil type keyword aliases are accepted by the grammar. How to represent physical booklets with several panes, variants, and a deletion or withdrawal operation in the research workbook is a separate design decision; do not treat defaults or variants as distinct source types.
 
@@ -79,7 +79,7 @@ There is no independent denomination-type column in the DSL: the first token in 
 
 Store dates as text to preserve their actual precision and avoid Excel changing them. The current lexer and `BaseDate` code implement full `yyyy-m-d` / `yyyy-mm-dd`, `dd-Mmm-yy` and month-only `Mmm-yy` formats, for example `1980-10-22` or `Nov-80`. A month-only date has no established day; do not manufacture one. A year-only token is recognised by the lexer but rejected by the current date constructor.
 
-The full-date validator currently restricts years to 1967–2023; the two-digit-year conversion also uses 2023 as its cut-off. Extend and test date support before importing dates outside the representable range. Calendar checking is not exhaustive (e.g. leap years). The barcode date is not the official issue date; see [Source and stamp fields](SourceAndStampFields.md).
+The full-date validator currently restricts years to 1967–2023; the two-digit-year conversion also uses 2023 as its cut-off. Extend and test date support before importing dates outside the representable range. Issue dates in all three formats must fall within that range. Full issue dates must be valid Gregorian dates, including leap days. The barcode date is not the official issue date; see [Source and stamp fields](SourceAndStampFields.md).
 
 ## 4. Colour tokens
 
@@ -136,7 +136,9 @@ The compiler collects catalogue and reference strings; these fields are distinct
 
 ## 8. Research completeness versus compilation completeness
 
-Research records must be permitted to be partial. The current DSL semantic checks require a number of attributes for a complete source (including value/colour, country, currency, printer, printing method, gum, size, perforation and a layout; phosphor information is conditional on the paper). A valid research workbook may not yet contain all of them.
+CSV research imports require a nonempty ID in the column named by *SOURCEID, a VALUE, an ISSUEDATE and a COLOUR. Other research fields may be incomplete. When CURRENCY is absent, the importer uses the amount notation to parse VI values and leaves the currency field unset.
+
+The current DSL semantic checks require a number of attributes for a complete source (including value/colour, country, currency, printer, printing method, gum, size, perforation and a layout; phosphor information is conditional on the paper). A valid research workbook may not yet contain all of them.
 
 The semantic analyser also applies certain defaults and relationships during compilation, including DOP not relevant for lithographic printing and restrictions on phosphor fields for particular papers. Those inferred values must not be silently inserted as independently evidenced facts in research workbooks.
 

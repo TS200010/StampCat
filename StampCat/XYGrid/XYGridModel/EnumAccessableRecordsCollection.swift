@@ -244,7 +244,7 @@ extension EnumAccessibleRecordsCollection {
     /// Merges another Collection into this Collection.
     /// If a duplicate Record is found, a GlobalAlert is created. The new Record replaces the one already in this Collection.
     /// - Parameter from: The Collection to merge in.
-    func merge( from: some EnumAccessibleRecordsCollection ) -> Void {
+    func merge(from: some EnumAccessibleRecordsCollection, summary: String? = nil) -> Void {
         
         func _tryAddingRecord( rec: EnumAccessibleRecord ) -> Void {
             //FIXME: Need to compare content as well as just keys?
@@ -279,7 +279,7 @@ extension EnumAccessibleRecordsCollection {
             _tryAddingRecord(rec: item)
         }
         
-        let info = "Source (\(from.name)) merged into (\(name))."
+        let info = summary ?? "Source (\(from.name)) merged into (\(name))."
         StampCatApp.gGlobalAlert.publish(alert: "\(info)", type: .information )
     }
     

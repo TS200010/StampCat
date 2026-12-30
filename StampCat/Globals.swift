@@ -66,6 +66,15 @@ class GlobalAlert: ObservableObject{
     @Published var isFatalAlert: Bool = false
     
     private var isErrorAlert: Bool = false
+    @Published var showImportErrors = false
+    private var errorCount = 0
+
+    // The toolbar consumes isErrorAlert independently of the import.
+    func reportingImportErrors(_ operation: () -> Void) {
+        let initialCount = errorCount
+        operation()
+        showImportErrors = errorCount > initialCount && !isFatalAlert
+    }
     
     @Published var alertLog: [LogEntry] = []
     
@@ -114,6 +123,7 @@ class GlobalAlert: ObservableObject{
             }
         }
         if type == .error {
+            errorCount += 1
             self.isErrorAlert = true
         }
     }

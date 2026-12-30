@@ -98,7 +98,9 @@ struct SourcesNavigator: View {
             FSMActionButton ( stepNo: "  \u{2462}",
                 buttonText: "Import/Create Master Sources List",
                 buttonAction: {
-                    sourceStore.recordsCollection.importAndGenerateMasterSourcesList( )
+                    StampCatApp.gGlobalAlert.reportingImportErrors {
+                        sourceStore.recordsCollection.importAndGenerateMasterSourcesList()
+                    }
                     sourceStore.fieldsSelectionData.setColumnWidths( fromCollection: sourceStore.recordsCollection )
                     modelFSM.changeState( trigger: .generateMasterSourcesList )
                 },
@@ -115,7 +117,9 @@ struct SourcesNavigator: View {
             FSMActionButton ( stepNo: "  \u{2462}",
                 buttonText: "Generate Master Sources List",
                 buttonAction: {
-                    sourceStore.recordsCollection.generateMasterSourcesList( )
+                    StampCatApp.gGlobalAlert.reportingImportErrors {
+                        sourceStore.recordsCollection.generateMasterSourcesList()
+                    }
                     sourceStore.fieldsSelectionData.setColumnWidths( fromCollection: sourceStore.recordsCollection )
                     modelFSM.changeState( trigger: .generateMasterSourcesList )
                 },

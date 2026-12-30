@@ -434,3 +434,295 @@ extension TestStampsCreationFromSource {
         }
     }
 }
+
+final class TestCSVImport: XCTestCase {
+    private func importTestFolder() throws -> URL {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        addTeardownBlock { try FileManager.default.removeItem(at: folder) }
+        return folder
+    }
+
+    private let sampleCSV = ["*CONTENTS,SHEET", "*SOURCEID,ID", "*HEADERS",
+                             "ID,VALUE,COLOUR,ISSUEDATE", "S-000001,VI 3d,Violet,1967-08-08"]
+        .joined(separator: "\r\n")
+
+    func testFolderImportsOnlyCSVFilesOnRepeatedRuns() throws {
+        let folder = try importTestFolder()
+        let nested = folder.appendingPathComponent("Sheets")
+        try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: true)
+        try sampleCSV.write(to: nested.appendingPathComponent("1967.CSV"), atomically: true, encoding: .utf8)
+        for name in ["1967.xlsx", "notes.txt", "README.md"] {
+            try "unrelated".write(to: folder.appendingPathComponent(name), atomically: true, encoding: .utf8)
+        }
+        let alerts = StampCatApp.gGlobalAlert
+        for _ in 0..<2 {
+            let master = SourceRecordsCollection()
+            master.sourceURL = folder
+            alerts.reportingImportErrors { master.importAndGenerateMasterSourcesList() }
+            XCTAssertFalse(alerts.showImportErrors)
+            XCTAssertEqual(master.records.map(\.recordKey), ["S-000001"])
+            XCTAssertTrue(FileManager.default.fileExists(atPath: nested.appendingPathComponent("1967.txt").path))
+        }
+    }
+
+    func testFailedTextWriteSkipsFileAndReportsDestination() throws {
+        let folder = try importTestFolder()
+        let source = folder.appendingPathComponent("1967.csv")
+        let blocked = folder.appendingPathComponent("1967.txt")
+        try sampleCSV.write(to: source, atomically: true, encoding: .utf8)
+        try FileManager.default.createDirectory(at: blocked, withIntermediateDirectories: true)
+        try "keep".write(to: blocked.appendingPathComponent("marker"), atomically: true, encoding: .utf8)
+        let master = SourceRecordsCollection()
+        master.sourceURL = source
+        let alerts = StampCatApp.gGlobalAlert
+        defer {
+            alerts.showImportErrors = false
+            _ = alerts.consumeErrorAlert()
+        }
+        alerts.reportingImportErrors { master.importAndGenerateMasterSourcesList() }
+        XCTAssertTrue(alerts.showImportErrors)
+        XCTAssertTrue(master.records.isEmpty)
+        let message = try XCTUnwrap(alerts.alertLog.last?.entry)
+        XCTAssertTrue(message.contains("1967.csv"), message)
+        XCTAssertTrue(message.contains(blocked.path), message)
+        XCTAssertTrue(message.contains("Failed to write"), message)
+    }
+
+    func testDirectNonCSVSelectionReportsAnError() throws {
+        let folder = try importTestFolder()
+        let file = folder.appendingPathComponent("1967.xlsx")
+        try "unrelated".write(to: file, atomically: true, encoding: .utf8)
+        let master = SourceRecordsCollection()
+        master.sourceURL = file
+        let alerts = StampCatApp.gGlobalAlert
+        defer { _ = alerts.consumeErrorAlert() }
+        master.importAndGenerateMasterSourcesList()
+        XCTAssertTrue(alerts.alertLog.last?.entry.contains("Select a CSV file") == true)
+    }
+
+    func testInvalidDirectiveBlocksStopBeforeRecords() {
+        let headers = ["*HEADERS", "ID,COLOUR", ",Sepia"]
+        let cases: [([String], Int)] = [
+            ([], 3), (["COUNTRY,GB"], 3), (["COUNTRY,GB", ""], 3),
+            (headers, 3), ([",,,"] + headers, 3),
+            (["COUNTRY"] + headers, 4), ([" ,GB"] + headers, 4),
+            (["COUNTRY,GB", "GUM,  "] + headers, 5),
+            (["COUNTRY,GB,extra"] + headers, 4)
+        ]
+        for directive in ["*DEFAULTS", "*SYNONYMS"] {
+            for (tail, row) in cases {
+                let csv = (["*CONTENTS,SHEET", "*SOURCEID,ID", directive] + tail)
+                    .joined(separator: "\r\n")
+                XCTAssertThrowsError(try SourceRecordsCollection.parseCSV(csv) { _ in
+                    XCTFail("Reached data after a malformed block")
+                }) { error in
+                    guard case StampCatError.invalidDirectiveBlock(let name, let line, let reason) = error else {
+                        return XCTFail("Unexpected error \(error)")
+                    }
+                    XCTAssertEqual(name, directive)
+                    XCTAssertEqual(line, row)
+                    XCTAssertFalse(reason.isEmpty)
+                }
+            }
+        }
+    }
+
+    func testPaddedDirectiveBlocksWithBlankSeparators() throws {
+        let csv = ["*CONTENTS,SHEET", "*SOURCEID,ID", "*DEFAULTS,,,", "COUNTRY,GB,,",
+                   "*SYNONYMS,,,", "Shade,COLOUR,,", ",,,", "V,Violet,,",
+                   "*HEADERS", "ID,Shade", "S-000001,V"].joined(separator: "\r\n")
+        let result = try SourceRecordsCollection.parseCSV(csv)
+        XCTAssertTrue(result.hasPrefix("DEFAULTS\n\tCOUNTRY             \tGB\nEND-OF-ENTRY\n\nSHEET S-000001\n"))
+        XCTAssertTrue(result.contains("COLOUR:             Violet"))
+    }
+
+    func testUnknownDirectiveStopsBeforeProcessingRecords() {
+        let csv = ["*CONTENTS,SHEET", "*SOURCEID,ID", "*PANEIDD,REF",
+                   "*HEADERS", "ID,COLOUR", "S-000001,Violet", ",Sepia"]
+            .joined(separator: "\r\n")
+        let ids = USID.Registry()
+        XCTAssertThrowsError(try SourceRecordsCollection.parseCSV(csv, ids: ids) { _ in
+            XCTFail("Data rows should not be processed after an unknown directive")
+        }) { error in
+            guard let failure = error as? StampCatError,
+                  case .unknownImportDirective("*PANEIDD", row: 3) = failure else {
+                return XCTFail("Unexpected error \(error)")
+            }
+            XCTAssertEqual(failure.description, "Row 3 - Unknown import directive '*PANEIDD'. Import stopped.")
+        }
+        XCTAssertEqual(USID(from: "S-000001", in: ids)?.value, "S-000001")
+    }
+
+    func testResearchImportMinimumFields() throws {
+        let previous = gRunningTests
+        gRunningTests = false
+        defer {
+            gRunningTests = previous
+            _ = StampCatApp.gGlobalAlert.consumeErrorAlert()
+        }
+        let csv = ["*SOURCEID,SourceID", "*CONTENTS,SHEET", "*HEADERS",
+                   "SourceID,VALUE,ISSUEDATE,COLOUR",
+                   "S-000001,VI 3d,1967-08-08,Violet",
+                   "S-000002,VI 4d,1967-06-05,Sepia",
+                   "S-000003,VI 9d,1967-08-08,DarkGreen",
+                   "S-000004,VI 1/-,1967-06-05,PaleViolet",
+                   "S-000005,VI 1/6,1967-08-08,BlueAndDeepBlue",
+                   "S-000006,VI 1/9,1967-06-05,OrangeAndBlack",
+                   ",VI 3d,1967-08-08,Violet",
+                   "S-000008,,1967-06-05,Sepia",
+                   "S-000009,VI 9d,,DarkGreen",
+                   "S-000010,VI 1/-,1967-06-05",
+                   "S-000011,VI 3p,1971-02-15,Olive"].joined(separator: "\r\n")
+        var errors: [String] = []
+        let text = try SourceRecordsCollection.parseCSV(csv) { errors.append($0) }
+        let batch = try XCTUnwrap(SourceRecordsCollection.compileResearchCSV(text))
+        XCTAssertEqual(errors, ["CSV row 11 - Rejected. Missing SOURCEID in column 1."])
+        XCTAssertEqual(batch.acceptedCount, 7)
+        XCTAssertEqual(batch.rejectedCount, 3)
+        XCTAssertTrue(batch.records.allSatisfy { $0.currency == .unset && $0.faceValue.isSet() })
+        XCTAssertEqual(batch.records.first?.faceValue, FaceValue.constructFaceValue(from: "3d", currency: .lsd, denomination: .vi))
+        XCTAssertEqual(batch.records.last?.faceValue, FaceValue.constructFaceValue(from: "3p", currency: .decimal, denomination: .vi))
+    }
+
+    func testFinalCompilationStillRequiresCompleteRecords() throws {
+        let csv = ["*SOURCEID,SOURCEID", "*CONTENTS,SHEET", "*HEADERS",
+                   "SourceID,COUNTRY,CURRENCY,VALUE,COLOUR,ISSUEDATE,SIZE,PRINTMETHOD,NOTES",
+                   "S-000001,GB,LSD,VI 3d,Violet,1967-08-08,SZ21x24,,",
+                   "S-000002,GB,LSD,VI 4d,Sepia,1967-06-05,SZ21x24,,"]
+            .joined(separator: "\r\n")
+        let result = try compileStampTestDSL(SourceRecordsCollection.parseCSV(csv), productionValidation: true)
+        let batch = try XCTUnwrap(result.records, result.diagnosticText)
+        XCTAssertTrue(batch.records.isEmpty)
+        let errors = result.messages.filter { $0.contains("Missing required fields") }
+        XCTAssertEqual(errors.count, 2)
+        for id in ["S-000001", "S-000002"] {
+            XCTAssertTrue(errors.contains("Error: \(id) - Rejected. Missing required fields: PRINTER, PRINTMETHOD, GUM, PHLAYOUT, PHINK, PHWIDTH, PHSCREEN, PERF."), result.diagnosticText)
+        }
+        let master = SourceRecordsCollection()
+        let alerts = StampCatApp.gGlobalAlert
+        let start = alerts.alertLog.count
+        master.mergeValidatedSources(batch, filename: "1967.csv")
+        XCTAssertEqual(alerts.alertLog.dropFirst(start).map(\.entry),
+                       ["1967.csv — 0 accepted, 2 rejected. No records imported."])
+    }
+
+    func testPartialImportReportsCountsAndKeepsValidRecord() throws {
+        let input = """
+        SHEET S-000001
+        \(stampTestCommonFields())
+        VALUE VI 3p
+        COLOUR Olive
+        END-OF-ENTRY
+        SHEET S-000002
+        COUNTRY GB
+        END-OF-ENTRY
+        END-OF-STAMPS
+        """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        let batch = try XCTUnwrap(result.records, result.diagnosticText)
+        let master = SourceRecordsCollection()
+        master.mergeValidatedSources(batch, filename: "mixed.csv")
+        XCTAssertEqual(master.records.map(\.recordKey), ["S-000001"])
+        XCTAssertEqual(StampCatApp.gGlobalAlert.alertLog.last?.entry, "mixed.csv — 1 accepted, 1 rejected.")
+    }
+
+    func testUnsupportedHeadersReportedTogetherBeforeReadingRows() {
+        let csv = "*CONTENTS,SHEET\r\n*SOURCEID,ID\r\n*HEADERS\r\nID,SourceType,Country,Provenance\r\nA"
+        XCTAssertThrowsError(try SourceRecordsCollection.parseCSV(csv)) { error in
+            guard case StampCatError.invalidCSVHeaders(let problems) = error else {
+                return XCTFail("Unexpected error \(error)")
+            }
+            XCTAssertEqual(problems.count, 2)
+            XCTAssertTrue(problems.first?.contains("Column 2 'SourceType' is not a supported stamp field. Remove 'SourceType'") == true)
+            XCTAssertTrue(problems.first?.contains("*CONTENTS") == true)
+            XCTAssertTrue(problems.last?.contains("Column 4 'Provenance'") == true)
+        }
+    }
+
+    func testCSVHeaderSynonymsAndPane() throws {
+        let csv = ["*CONTENTS,BOOKLET", "*SOURCEID,MBPCCAT", "*PANEID,MBPCPANECAT",
+                   "*SYNONYMS", "Method,PRINTING-METHOD", "ShortName,# ", "*HEADERS",
+                   "MBPCCat,MBPCPaneCat,Method,ShortName", "DB20,DP119,Litho,IgnoreMe"]
+            .joined(separator: "\r\n")
+        let output = try SourceRecordsCollection.parseCSV(csv)
+        XCTAssertTrue(output.contains("PRINTING-METHOD:"))
+        XCTAssertTrue(output.contains("PANEID:             DP119"))
+        XCTAssertFalse(output.contains("IgnoreMe"))
+    }
+
+    func testDuplicateOpenMachinIDsWithinAndAcrossFiles() throws {
+        let header = ["*CONTENTS,SHEET", "*SOURCEID,ID", "*HEADERS", "ID,VALUE,COLOUR,ISSUEDATE"]
+        let first = "S-000001,VI 3d,Violet,1967-08-08"
+        let duplicate = "S-000001,VI 4d,Sepia,1967-06-05"
+        let next = "S-000002,VI 9d,DarkGreen,1967-08-08"
+        let ids = USID.Registry()
+        var errors: [String] = []
+        let file1 = (header + [first, duplicate, next]).joined(separator: "\r\n")
+        let text = try SourceRecordsCollection.parseCSV(file1, ids: ids) { errors.append($0) }
+        XCTAssertEqual(errors, ["CSV row 6 - Rejected. Duplicate SOURCEID 'S-000001'."])
+        XCTAssertTrue(text.contains("Violet"))
+        XCTAssertFalse(text.contains("Sepia"))
+        XCTAssertFalse(text.contains("S-000001."))
+        let batch = try XCTUnwrap(SourceRecordsCollection.compileResearchCSV(text))
+        XCTAssertEqual(batch.records.map(\.recordKey), ["S-000001", "S-000002"])
+
+        let file2 = (header + [duplicate]).joined(separator: "\r\n")
+        let second = try SourceRecordsCollection.parseCSV(file2, ids: ids) { errors.append($0) }
+        XCTAssertEqual(second, "END-OF-STAMPS\n\n")
+        XCTAssertEqual(errors.count, 2)
+        XCTAssertEqual(errors.last, "CSV row 5 - Rejected. Duplicate SOURCEID 'S-000001'.")
+        let retry = try SourceRecordsCollection.parseCSV(file2)
+        XCTAssertTrue(retry.hasPrefix("SHEET S-000001\n"))
+    }
+
+    func testOpenMachinRetryPreservesSourceIDs() throws {
+        let csv = ["*SOURCEID,SOURCEID", "*CONTENTS,SHEET", "*HEADERS",
+                   "SourceID,COUNTRY", "S-000001,GB", "S-000002,GB"]
+            .joined(separator: "\r\n")
+        let first = try SourceRecordsCollection.parseCSV(csv)
+        let retry = try SourceRecordsCollection.parseCSV(csv)
+        XCTAssertEqual(retry, first)
+        XCTAssertTrue(retry.hasPrefix("SHEET S-000001\n"))
+        XCTAssertTrue(retry.contains("\nSHEET S-000002\n"))
+        XCTAssertFalse(retry.contains("PANEID:"))
+    }
+
+    func testMissingOrBlankSourceIDWithEmptyHeader() {
+        for directive in ["", "*SOURCEID\r\n", "*SOURCEID,\r\n", "*SOURCEID,   \r\n"] {
+            let csv = "*CONTENTS,SHEET\r\n\(directive)*HEADERS\r\nREF,,ID\r\nA,,B"
+            XCTAssertThrowsError(try SourceRecordsCollection.parseCSV(csv)) { error in
+                guard case StampCatError.noSourceIDDefined = error else {
+                    return XCTFail("Unexpected error \(error)")
+                }
+            }
+        }
+    }
+
+    func testMissingNominatedColumnStopsImport() {
+        let csv = "*CONTENTS,SHEET\r\n*SOURCEID,ID\r\n*HEADERS\r\nREF,,CODE\r\nA,,B\r\nC,,D"
+        XCTAssertThrowsError(try SourceRecordsCollection.parseCSV(csv)) { error in
+            guard case StampCatError.missingSourceIDColumn("ID") = error else {
+                return XCTFail("Unexpected error \(error)")
+            }
+        }
+    }
+
+    func testMissingOrEmptyContents() {
+        for directive in ["", "*CONTENTS\r\n", "*CONTENTS, \r\n"] {
+            XCTAssertThrowsError(try SourceRecordsCollection.parseCSV(
+                "\(directive)*SOURCEID,ID\r\n*HEADERS\r\nID,REF\r\nA,B")) { error in
+                guard case StampCatError.noContentsDefined = error else {
+                    return XCTFail("Unexpected error \(error)")
+                }
+            }
+        }
+    }
+
+    func testNonFirstSourceIDWithoutPaneID() throws {
+        let csv = "*CONTENTS,SHEET\r\n*SOURCEID,ID\r\n*HEADERS\r\nCOUNTRY,,ID\r\nGB,,CSVTEST95"
+        let output = try SourceRecordsCollection.parseCSV(csv)
+        XCTAssertTrue(output.hasPrefix("SHEET CSVTEST95\n"))
+        XCTAssertFalse(output.contains("PANEID:"))
+    }
+}

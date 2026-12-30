@@ -463,18 +463,29 @@ final class TestDates: XCTestCase {
     END-OF-STAMPS
     """
         t(s: testStr)
-        ssDBrec = SourceRecord(sourceType: .bookletPane)
-        ssDBrec.issueDate = StampCatDate.createIssueDateFromUInts( day: 0, month: 0, year: 0 )
-        ssDBrec.recordKey  = "bref"
-        ssDBref.appendRecord( record: ssDBrec)
-        XCTAssert(ssDB.recordsCollection == ssDBref.recordsCollection)
-        s1 = ssDB.recordsCollection[0].issueDate.description
-        XCTAssert(s1=="Not Set")
-        
-        
-        
+        XCTAssertTrue(ssDB.recordsCollection.records.isEmpty)
     }
-    
-    
-    
+
+    func testIssueDatePrecisionAndCalendar() {
+        for text in ["1967-02-29", "31-Apr-70", "00-Jan-67", "1967-0-1", "1967-1-0",
+                     "1967-13-1", "Foo-70", "Oct-24", "1967", "1967-12", "2024-01-01"] {
+            XCTAssertNil(BaseDate.parseIssueDate(text), text)
+        }
+        XCTAssertEqual(BaseDate.parseIssueDate("Oct-99")?.description, "1999-10")
+        XCTAssertEqual(BaseDate.parseIssueDate("29-Feb-00")?.description, "2000-2-29")
+        XCTAssertEqual(BaseDate.parseIssueDate("1968-2-29")?.description, "1968-2-29")
+        XCTAssertEqual(BaseDate.parseIssueDate("2023-12-31")?.description, "2023-12-31")
+    }
+
+    func testBadIssueDatesDoNotStopLaterRows() throws {
+        let csv = ["*CONTENTS,SHEET", "*SOURCEID,ID", "*HEADERS", "ID,VALUE,COLOUR,ISSUE-DATE",
+                   "S-000001,VI 3d,Violet,1967-02-29", "S-000002,VI 4d,Sepia,unknown",
+                   "S-000003,VI 9d,DarkGreen,1967-08-08"].joined(separator: "\r\n")
+        var errors: [String] = []
+        let text = try SourceRecordsCollection.parseCSV(csv) { errors.append($0) }
+        XCTAssertEqual(errors, ["CSV row 5 - S-000001 - Rejected. Invalid ISSUEDATE '1967-02-29'.",
+                                "CSV row 6 - S-000002 - Rejected. Invalid ISSUEDATE 'unknown'."])
+        let batch = try XCTUnwrap(SourceRecordsCollection.compileResearchCSV(text))
+        XCTAssertEqual(batch.records.map(\.recordKey), ["S-000003"])
+    }
 }

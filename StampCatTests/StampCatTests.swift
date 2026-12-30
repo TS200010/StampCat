@@ -425,6 +425,39 @@ final class PhilatelicSignatureTests: XCTestCase {
 }
 
 final class GlobalAlertTests: XCTestCase {
+    func testImportNoticeOnlyAppearsAfterErrorsInCurrentRun() {
+        let alerts = GlobalAlert()
+        alerts.publish(alert: "Earlier error", type: .error)
+        alerts.reportingImportErrors {
+            alerts.publish(alert: "Imported", type: .information)
+        }
+        XCTAssertFalse(alerts.showImportErrors)
+        alerts.reportingImportErrors {
+            alerts.publish(alert: "First record rejected", type: .error)
+            alerts.publish(alert: "Second record rejected", type: .error)
+            XCTAssertTrue(alerts.consumeErrorAlert())
+            XCTAssertFalse(alerts.showImportErrors)
+            alerts.publish(alert: "0 accepted, 2 rejected", type: .information)
+        }
+        XCTAssertTrue(alerts.showImportErrors)
+        alerts.showImportErrors = false
+        alerts.reportingImportErrors {}
+        XCTAssertFalse(alerts.showImportErrors)
+    }
+
+    func testFatalImportAlertTakesPrecedenceOverCompletionNotice() {
+        let count = GlobalAlert.fatalErrorCount
+        defer { GlobalAlert.fatalErrorCount = count }
+        let alerts = GlobalAlert()
+        alerts.reportingImportErrors {
+            alerts.publish(alert: "Rejected", type: .error)
+            alerts.publish(alert: "Invalid headers", type: .fatalError)
+        }
+        XCTAssertTrue(alerts.isFatalAlert)
+        XCTAssertFalse(alerts.showImportErrors)
+    }
+
+
     func testImportLogPreservesFirstFatalMessageUntilDismissed() {
         let count = GlobalAlert.fatalErrorCount
         defer { GlobalAlert.fatalErrorCount = count }

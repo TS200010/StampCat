@@ -12,6 +12,8 @@ class Production {
     private weak var myParser:  Parser?
     private var mySemanticAnalyser: SemAnalyser?
     private var elementList: [ Token ]
+
+    var firstElement: Token? { elementList.first }
     private static var errorWIP = false
 
     init( _ name: String, elements: Token...){

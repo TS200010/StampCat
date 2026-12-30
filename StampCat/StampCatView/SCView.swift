@@ -47,13 +47,40 @@ struct SCView: View {
                         )
                     }
                 } .if( gViewCheck ) { view in view.border( .red )}
-                  .alert(alertTypes.fatalError.rawValue, isPresented: $gGlobalAlert.isFatalAlert) {
-                     Button("OK", role: .cancel ) {
-                        gGlobalAlert.reset()
-                        modelFSM.overrideInspector(inspector: .log)
+                .alert("Import completed with errors", isPresented: $gGlobalAlert.showImportErrors) {
+                    Button("Show Log") {
+                        modelFSM.overrideCentralView(centralView: .logView)
                     }
+                    .keyboardShortcut(.defaultAction)
+                    Button("Close", role: .cancel) {}
                 } message: {
-                    Text(verbatim: gGlobalAlert.fatalMessage)
+                    Text("Check the log for details and the results of the import.")
+                }
+                .sheet(isPresented: $gGlobalAlert.isFatalAlert, onDismiss: {
+                    gGlobalAlert.reset()
+                    modelFSM.overrideInspector(inspector: .log)
+                }) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Label(alertTypes.fatalError.rawValue, systemImage: "exclamationmark.triangle.fill")
+                            .font(.headline)
+                            .symbolRenderingMode(.multicolor)
+
+                        let message = Text(verbatim: gGlobalAlert.fatalMessage)
+                            .textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        ViewThatFits(in: .vertical) {
+                            message
+                            ScrollView { message }
+                        }
+                        .frame(maxHeight: 320)
+
+                        Button("OK") { gGlobalAlert.isFatalAlert = false }
+                            .keyboardShortcut(.defaultAction)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                    .padding(24)
+                    .frame(width: 560)
                 }
                 
                 Spacer()

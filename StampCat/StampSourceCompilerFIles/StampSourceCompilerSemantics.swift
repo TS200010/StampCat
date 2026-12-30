@@ -43,7 +43,15 @@ class StampSourceCompilerSemantics : SemAnalyser {
 
     // MARK: --- Initialisers
 
-    init( ){
+    enum Validation {
+        case researchImport
+        case finalCompilation
+    }
+
+    private let validation: Validation
+
+    init(validation: Validation = .finalCompilation) {
+        self.validation = validation
         self.myCompiler = nil
         semActions["SemAddBackPrint"]                   = { ()->() in self._semAddBackPrint( ) }
         semActions["SemAddBarCodeDate"]                 = { ()->() in self._semAddBarCodeDate( ) }
@@ -151,7 +159,11 @@ class StampSourceCompilerSemantics : SemAnalyser {
 
     private func _saveItemWIP()->Void {
         
-        guard !_itemHasErrors else { return }
+        guard !_itemHasErrors else {
+            _sourceRecordsCollectionWIP.rejectedCount += 1
+            return
+        }
+        _sourceRecordsCollectionWIP.acceptedCount += 1
         _sourceRecordsCollectionWIP.add( record: _itemWIP )
         let s = "Source Record created: \(_itemWIP.recordKey) with pane \(_itemWIP.paneID)"
         StampCatApp.gGlobalAlert.publish( alert: s, type: .information)
@@ -244,6 +256,14 @@ class StampSourceCompilerSemantics : SemAnalyser {
             _itemWIP.copyUnsetFields( from: rec )
         }
         
+        // Several checks can refer to the same CSV field (e.g. VALUE).
+        var missingFields: [String] = []
+        func require(_ field: String, isSet: Bool) {
+            if !isSet && !missingFields.contains(field) {
+                missingFields.append(field)
+            }
+        }
+
         // Initial checks
         if _itemWIP.sourceType != .defaults {
             
@@ -252,13 +272,13 @@ class StampSourceCompilerSemantics : SemAnalyser {
                 try _setDefaultSheetLayoutIfNeeded()
                 _check(testAttempted: !_itemWIP.subSources.isOneByOne(),
                        message: "Stamp Layout must be 1x1 for sheets.")
-            } else {
+            } else if validation == .finalCompilation {
                 _check(testAttempted: !_itemWIP.subSources.isSet(),
                        message: "Stamp Layout must be specified for this source.")
             }
             // Validate the actual layout after pane inheritance, before recovery.
             let layout = _itemWIP.subSources
-            if _itemWIP.sourceType.isMultiValue && layout.isSet() {
+            if validation == .finalCompilation && _itemWIP.sourceType.isMultiValue && layout.isSet() {
                 for row in 0..<layout.rows {
                     for column in 0..<layout.columns {
                         _check(testAttempted: layout.getSubSource(row: row, column: column) == nil,
@@ -266,20 +286,20 @@ class StampSourceCompilerSemantics : SemAnalyser {
                     }
                 }
             }
-            if !_itemWIP.subSources.isSet() {
+            if validation == .finalCompilation && !_itemWIP.subSources.isSet() {
                 try _itemWIP.subSources.createSourceLayout(rows: 1, columns: 1)
             }
 
             // Check that a Face Value is set
-            _check( testAttempted: !_itemWIP.faceValue.isSet(), message: "Face Value not set.")
+            require("VALUE", isSet: _itemWIP.faceValue.isSet())
             
             // Check the Colour is set
-            _check( testAttempted: !_itemWIP.colour.isSet(), message: "Colour not set.")
+            require("COLOUR", isSet: _itemWIP.colour.isSet())
         }
         
         // Supply the common value and colour only at positions without an explicit STAMP.
         // An explicit subsource may override other fields even in a single-value source.
-        if !_itemWIP.sourceType.isMultiValue && _itemWIP.sourceType != .defaults {
+        if !_itemWIP.sourceType.isMultiValue && _itemWIP.sourceType != .defaults && _itemWIP.subSources.isSet() {
             var s = SourceRecord()
             s.colour = _itemWIP.colour
             s.faceValue = _itemWIP.faceValue
@@ -323,28 +343,35 @@ class StampSourceCompilerSemantics : SemAnalyser {
         // If edgePerf not set default to torn
         // TODO: .....
         
-        // Run remaining checks
-        if _itemWIP.sourceType != .defaults {
+        // CSV rows already have a validated source ID. Research may be incomplete.
+        if validation == .researchImport && _itemWIP.sourceType != .defaults {
+            require("ISSUEDATE", isSet: _itemWIP.issueDate.isSet())
+        } else if _itemWIP.sourceType != .defaults {
             if _itemWIP.subSources.isOneByOne() {
-                _check( testAttempted: !_itemWIP.denomination.isSet(), message: "Denomination not set.")
-                _check( testAttempted: !_itemWIP.colour.isSet(), message: "Colour not set.")
+                require("VALUE", isSet: _itemWIP.denomination.isSet())
+                require("COLOUR", isSet: _itemWIP.colour.isSet())
             }
-            _check( testAttempted: !_itemWIP.country.isSet(), message: "Country not set.")
-            _check( testAttempted: !_itemWIP.currency.isSet(), message: "Currency not set.")
-            _check( testAttempted: !_itemWIP.printer.isSet(), message: "Printer not set.")
-            _check( testAttempted: !_itemWIP.printingMethod.isSet(), message: "PrintingMethod not set.")
-            _check( testAttempted: !_itemWIP.gum.isSet(), message: "Gum not set.")
+            require("COUNTRY", isSet: _itemWIP.country.isSet())
+            require("CURRENCY", isSet: _itemWIP.currency.isSet())
+            require("PRINTER", isSet: _itemWIP.printer.isSet())
+            require("PRINTMETHOD", isSet: _itemWIP.printingMethod.isSet())
+            require("GUM", isSet: _itemWIP.gum.isSet())
             
             if _itemWIP.paper.mayHavePhBands() {
-                _check( testAttempted: !_itemWIP.phLayout.isSet(), message: "Phosphor Layout not set.")
-                _check( testAttempted: !_itemWIP.phInk.isSet(), message: "Phosphor Ink not set.")
-                _check( testAttempted: !_itemWIP.phWidth.isSet(), message: "Phosphor Width not set.")
-                _check( testAttempted: !_itemWIP.phScreen.isSet(), message: "Phosphor Screen not set.")
+                require("PHLAYOUT", isSet: _itemWIP.phLayout.isSet())
+                require("PHINK", isSet: _itemWIP.phInk.isSet())
+                require("PHWIDTH", isSet: _itemWIP.phWidth.isSet())
+                require("PHSCREEN", isSet: _itemWIP.phScreen.isSet())
             }
-            _check( testAttempted: !_itemWIP.size.isSet(), message: "Size not set.")
-            _check( testAttempted: !_itemWIP.perforation.isSet(), message: "Perforations not set.")
+            require("SIZE", isSet: _itemWIP.size.isSet())
+            require("PERF", isSet: _itemWIP.perforation.isSet())
         }
         
+        if !missingFields.isEmpty {
+            let fields = missingFields.joined(separator: ", ")
+            _check(testAttempted: true, message: "Rejected. Missing required fields: \(fields).")
+        }
+
         myCompiler!.semStack.discardTop() // END-OF-ENTRY token
     }
     
@@ -580,8 +607,12 @@ class StampSourceCompilerSemantics : SemAnalyser {
         
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
         let s = myCompiler!.semStack.popAsString()
-        _itemWIP.issueDate.setIssueDateFromString( from: s )
         myCompiler!.semStack.discardTop() // ISSUEDATE token
+        guard let date = BaseDate.parseIssueDate(s) else {
+            _check(testAttempted: true, message: "Rejected. Invalid ISSUEDATE '\(s)'.")
+            return
+        }
+        _itemWIP.issueDate = .issueDate(date)
         
     }
     
@@ -861,7 +892,7 @@ class StampSourceCompilerSemantics : SemAnalyser {
     func _semAddValue() throws -> Void {
         
         semanticsTrace( s:"SEM:------------------------ \(#function)" )
-        if _itemWIP.currency == .unset {
+        if validation == .finalCompilation && _itemWIP.currency == .unset {
             _itemHasErrors = true
             let s = "Error: Currency has not been defined. Cannot process a Face Value before the Currency is set."
             StampCatApp.gGlobalAlert.publish( alert: s, type: .error)
@@ -871,7 +902,12 @@ class StampSourceCompilerSemantics : SemAnalyser {
         if ( _itemWIP.denomination != .vi ) {
             _itemWIP.currency = .decimal
         }
-        _itemWIP.faceValue = FaceValue.constructFaceValue(from: fv, currency: _itemWIP.currency, denomination: _itemWIP.denomination )
+        // Decode the amount without recording an inferred currency as research data.
+        var valueCurrency = _itemWIP.currency
+        if validation == .researchImport && valueCurrency == .unset {
+            valueCurrency = fv.hasSuffix("d") || (fv.contains("/") && !fv.hasSuffix("p")) ? .lsd : .decimal
+        }
+        _itemWIP.faceValue = FaceValue.constructFaceValue(from: fv, currency: valueCurrency, denomination: _itemWIP.denomination)
         myCompiler!.semStack.discardTop() // VALUE token
     }
 
