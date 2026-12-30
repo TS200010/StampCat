@@ -14,7 +14,6 @@ final class TestStampsCreationFromSource: XCTestCase {
         let input = """
             SHEET sref
             \(stampTestCommonFields())
-            LAYOUT ROWS 1 COLUMNS 1
             VALUE VI 3p
             COLOUR Olive
             BARCODEDATE NOT-RELAVENT

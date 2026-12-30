@@ -78,19 +78,102 @@ final class TestSourceLayouts: XCTestCase {
         XCTAssertNotNil(layout.getSubSource(row: 1, column: 2))
     }
 
-    func testMissingLayoutRecovery() throws {
+    func testSheetDefaultsToOneLogicalPosition() throws {
+        for layout in ["", "LAYOUT ROWS 1 COLUMNS 1"] {
+            let input = """
+                SHEET sref
+                \(stampTestCommonFields())
+                VALUE VI 3p
+                COLOUR Olive
+                \(layout)
+                END-OF-ENTRY
+                END-OF-STAMPS
+                """
+            let source = try compileStampTestDSL(input, productionValidation: true).requireSingleRecord()
+            XCTAssertTrue(source.subSources.isOneByOne())
+            let stamp = try XCTUnwrap(source.subSources.getSubSource(row: 0, column: 0))
+            XCTAssertEqual(stamp.faceValue, source.faceValue)
+            XCTAssertEqual(stamp.colour, source.colour)
+        }
+    }
+
+    func testImplicitSheetLayoutPreservesStampOverride() throws {
         let input = """
-            BOOKLET bref
+            SHEET sref
             \(stampTestCommonFields())
             VALUE VI 3p
             COLOUR Olive
+            BARCODEDATE 2023-6-15
+            STAMP ROW 1 COLUMN 1 VI 3p Olive
+            BARCODEDATE 2023-6-16
+            END
+            END-OF-ENTRY
+            END-OF-STAMPS
+            """
+        let result = try compileStampTestDSL(input, productionValidation: true)
+        let source = try result.requireSingleRecord()
+        XCTAssertTrue(source.subSources.isOneByOne())
+        let stamp = try XCTUnwrap(source.subSources.getSubSource(row: 0, column: 0))
+        let commonDate = StampCatDate.createBarCodeDateFromUInts(day: 15, month: 6, year: 2023)
+        let overrideDate = StampCatDate.createBarCodeDateFromUInts(day: 16, month: 6, year: 2023)
+        XCTAssertEqual(source.barCodeDate, commonDate)
+        XCTAssertEqual(stamp.barCodeDate, overrideDate)
+        var creator = StampItemCreator()
+        let stamps = creator.createStampsFromSources(sourceRecordsCollection: try XCTUnwrap(result.records)).records
+        XCTAssertEqual(stamps.count, 1)
+        XCTAssertEqual(try XCTUnwrap(stamps.first).barCodeDate, overrideDate)
+    }
+
+    func testSheetRejectsExplicitNonOneByOneLayout() throws {
+        for layout in ["LAYOUT ROWS 1 COLUMNS 2", "LAYOUT ROWS 2 COLUMNS 1"] {
+            let input = """
+                SHEET sref
+                \(stampTestCommonFields())
+                VALUE VI 3p
+                COLOUR Olive
+                \(layout)
+                END-OF-ENTRY
+                END-OF-STAMPS
+                """
+            let result = try compileStampTestDSL(input, productionValidation: true)
+            XCTAssertTrue(result.rejected, layout)
+            XCTAssertTrue(result.diagnosticText.contains("Stamp Layout must be 1x1 for sheets"), result.diagnosticText)
+            XCTAssertTrue(result.records?.records.isEmpty ?? true)
+        }
+    }
+
+    func testImplicitSheetLayoutRejectsOutOfRangeStamp() throws {
+        let input = """
+            SHEET sref
+            \(stampTestCommonFields())
+            VALUE VI 3p
+            COLOUR Olive
+            STAMP ROW 1 COLUMN 2 VI 3p Olive
+            END
             END-OF-ENTRY
             END-OF-STAMPS
             """
         let result = try compileStampTestDSL(input, productionValidation: true)
         XCTAssertTrue(result.rejected)
-        XCTAssertTrue(result.diagnosticText.contains("Stamp Layout must be specified"))
+        XCTAssertTrue(result.diagnosticText.contains("STAMP row or column is outside the source layout"), result.diagnosticText)
         XCTAssertTrue(result.records?.records.isEmpty ?? true)
+    }
+
+    func testMissingLayoutRecovery() throws {
+        for keyword in ["BOOKLET", "COIL"] {
+            let input = """
+                \(keyword) bref
+                \(stampTestCommonFields())
+                VALUE VI 3p
+                COLOUR Olive
+                END-OF-ENTRY
+                END-OF-STAMPS
+                """
+            let result = try compileStampTestDSL(input, productionValidation: true)
+            XCTAssertTrue(result.rejected, keyword)
+            XCTAssertTrue(result.diagnosticText.contains("Stamp Layout must be specified"), result.diagnosticText)
+            XCTAssertTrue(result.records?.records.isEmpty ?? true)
+        }
     }
 
     func testInvalidEntryReportsAllMissingPositionsAndAllowsNextSource() throws {

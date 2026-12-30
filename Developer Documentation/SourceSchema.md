@@ -10,11 +10,11 @@ A source row describes a physical production source. Use the following logical m
 
 | Column | Type / values | Meaning and implementation |
 | --- | --- | --- |
-| SourceID | Non-empty text | Immutable physical-source identifier; emitted as the identifier following the source-type keyword. The project-wide ID format is still to be agreed. |
+| SourceID | Non-empty text | Immutable physical-source identifier; emitted as the identifier following the source-type keyword. The Open Machin ID format is specified below. |
 | SourceType | Enumeration: `SHEET`, `BOOKLET`, `MULTIVALUEBOOKLET`, `PRESTIGEBOOKLET`, `COIL`, `MULTIVALUECOIL` | Selects the corresponding DSL entry. In current StampCat, the booklet kinds denote panes. |
 | Provenance | Text | Open Machin evidence references. Initially `Ref-nn`; on later field additions or amendments, `<Ref-nn><Field>`. Not currently a DSL keyword or a stored SourceRecord field. |
 
-The OpenMachin-Test trial convention uses `S-` followed by six decimal digits (starting at `S-000001`). The DSL lexer recognises this form as an identifier, preserving all six digits. Allocation and uniqueness validation remain the responsibility of the research/import workflow.
+The Open Machin source ID convention uses `S-` followed by six decimal digits (starting at `S-000001`). The DSL lexer recognises this form as an identifier, preserving all six digits. Allocation and uniqueness validation remain the responsibility of the research/import workflow.
 
 The identifier must not be generated from a proprietary catalogue number. The existing CSV importer decorates repeated candidate IDs with a dot suffix using `UniqueSourceID`; this is not an immutable identifier assignment policy for Open Machin and must not be used to silently repair duplicate IDs.
 
@@ -39,7 +39,7 @@ A blank attribute is unknown/unset: do not emit a DSL clause for it or insert an
 | GUM | `SA`, `GA`, `PVA`, `PVAD` | No |
 | HEADTYPE | `TYPE-A1`, `TYPE-A2`, `TYPE-A3`, `TYPE-B1`, `TYPE-B2`, `TYPE-B3`, `TYPE-C`, `TYPE-D` | Yes |
 | ISSUEDATE | Date (see §3) | No |
-| LAYOUT | `ROWS n COLUMNS n`, positive integers | No |
+| LAYOUT | `ROWS n COLUMNS n`, positive integers; omit for sheets (implicit 1×1) | No |
 | NAME | Text | No |
 | NOTES | Text | No |
 | PANEID | Text; existing identifier of a pane | No |
@@ -123,7 +123,7 @@ END
 
 This is an illustrative fragment; other source details and closing directives are omitted. Common attributes are inherited from the physical source and an explicitly set position attribute overrides the common value. An unknown position attribute must not replace a known common attribute.
 
-The current sheet representation requires a 1×1 logical layout; this represents the stamp characteristics, not a claim that the physical sheet contains only one stamp. The layout for booklets and coils must be explicitly defined for compilation. The layout of the XLSX subsource table, handling of multiple panes in a physical booklet and mapping to DSL blocks remain to be agreed before implementation.
+StampCat automatically establishes a 1×1 logical layout for sheets when the layout is omitted. Open Machin sheet workbooks should omit the LAYOUT column: this is an internal representation of stamp characteristics, not the researched physical sheet arrangement or quantity. The DSL still accepts an explicit 1×1 layout for sheets, but rejects other dimensions. The layout for booklets and coils must be explicitly defined for compilation. The layout of the XLSX subsource table, handling of multiple panes in a physical booklet and mapping to DSL blocks remain to be agreed before implementation.
 
 ## 7. Optional catalogue and reference layer
 
@@ -146,4 +146,4 @@ Do not treat a partial research row as a fully validated compiled source. Requir
 
 [SourceRecordsColl.swift](../StampCat/StampCatModel/Sources/SourceRecordsColl.swift) currently imports CSV rather than XLSX. It uses `*CONTENTS`, `*SOURCEID`, `*DEFAULTS`, `*SYNONYMS`, `*HEADERS`, `*PANEID` and `*POSTOFFICEID` directives; it emits non-empty cells as DSL clauses. Workbook-specific aliases found in existing CSV files are not universal DSL columns. It does not itself enforce this schema, safely parse quoted CSV cells, preserve independent provenance, or support arbitrary structured subsource rows.
 
-Before the schema becomes the executable contract for Open Machin, establish the physical-source ID format, the exact placement of source and subsource rows in XLSX files, the initial required column order and provenance ingestion, and the incremental-update rules. When the DSL or semantic mappings change, review and update this schema alongside them.
+Before the schema becomes the executable contract for Open Machin, establish the exact placement of source and subsource rows in XLSX files, the initial required column order and provenance ingestion, and the incremental-update rules. When the DSL or semantic mappings change, review and update this schema alongside them.

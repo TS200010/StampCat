@@ -142,6 +142,13 @@ class StampSourceCompilerSemantics : SemAnalyser {
     }
     
     
+    /// A sheet represents its common stamp characteristics with one logical position.
+    private func _setDefaultSheetLayoutIfNeeded() throws {
+        if _itemWIP.sourceType == .sheet && !_itemWIP.subSources.isSet() {
+            try _itemWIP.subSources.createSourceLayout(rows: 1, columns: 1)
+        }
+    }
+
     private func _saveItemWIP()->Void {
         
         guard !_itemHasErrors else { return }
@@ -240,8 +247,9 @@ class StampSourceCompilerSemantics : SemAnalyser {
         // Initial checks
         if _itemWIP.sourceType != .defaults {
             
-            // A missing layout must be diagnosed before recovering to an empty 1x1 grid.
+            // Sheets implicitly use one logical position; other sources still require a layout.
             if _itemWIP.sourceType == .sheet {
+                try _setDefaultSheetLayoutIfNeeded()
                 _check(testAttempted: !_itemWIP.subSources.isOneByOne(),
                        message: "Stamp Layout must be 1x1 for sheets.")
             } else {
@@ -802,6 +810,8 @@ class StampSourceCompilerSemantics : SemAnalyser {
         let subSource = _itemWIP
         _itemWIP = _itemWIPSave
 
+        // Allow an explicit STAMP at (1,1) in a sheet without a LAYOUT clause.
+        try _setDefaultSheetLayoutIfNeeded()
         guard let row, let column,
               row > 0, row <= _itemWIP.subSources.rows,
               column > 0, column <= _itemWIP.subSources.columns else {
