@@ -154,8 +154,73 @@ The semantic analyser also applies certain defaults and relationships during com
 
 Do not treat a partial research row as a fully validated compiled source. Required-field checks for final compilation and the permitted research gaps are separate concerns.
 
-## 9. Existing CSV importer and outstanding decisions
+## 9. Preprocessor directives
 
-[SourceRecordsColl.swift](../StampCat/StampCatModel/Sources/SourceRecordsColl.swift) currently imports CSV rather than XLSX. It uses `*CONTENTS`, `*SOURCEID`, `*DEFAULTS`, `*SYNONYMS`, `*HEADERS`, `*PANEID` and `*POSTOFFICEID` directives; it emits non-empty cells as DSL clauses. Workbook-specific aliases found in existing CSV files are not universal DSL columns. It does not itself enforce this schema, safely parse quoted CSV cells, preserve independent provenance, or support arbitrary structured subsource rows.
+The [current importer](../StampCat/StampCatModel/Sources/SourceRecordsColl.swift) reads directives at the top of a CSV file before converting the data rows to DSL. The examples use spreadsheet cells so the layout is visible. XLSX support is still under discussion.
 
-Before the schema becomes the executable contract for Open Machin, establish the exact placement of source and subsource rows in XLSX files, the initial required column order and provenance ingestion, and the incremental-update rules. When the DSL or semantic mappings change, review and update this schema alongside them.
+### 9.1 Minimum layout
+
+Start in cell A1. Enter each directive exactly as shown, with the asterisk first and no leading spaces. Put its argument in column B on the same row. `*HEADERS` takes the **next non-comment row** as the column headings.
+
+| Row | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| 1 | `*CONTENTS` | SHEET | | |
+| 2 | `*SOURCEID` | ID | | |
+| 3 | `*HEADERS` | | | |
+| 4 | ID | VALUE | COLOUR | ISSUEDATE |
+| 5 | S-000001 | VI 3d | Violet | 1967-08-08 |
+
+Here `SHEET` applies to every record. Omit the `SourceType` column. Keep the `ID` column because it supplies the identifier for each record. The name in B2 selects the column, while A5 contains the actual identifier.
+
+### 9.2 Directive syntax
+
+| Column A | Required | Column B or following rows | Effect |
+| --- | --- | --- | --- |
+| `*CONTENTS` | Yes | Source type in B, e.g. `SHEET` | Starts each DSL record with this type. |
+| `*SOURCEID` | Yes | Column name in B, e.g. `ID` | Uses the first matching column as the source identifier. |
+| `*DEFAULTS` | No | Following rows contain field in A and default value in B | Writes a DSL defaults block. |
+| `*SYNONYMS` | No | Following rows contain alias in A and replacement in B | Replaces matching headings and ordinary data values. |
+| `*PANEID` | No | Column name in B | Also emits the original non-empty cell as `PANEID` when processing that field. The original field is retained. |
+| `*POSTOFFICEID` | No | Code in B, e.g. `C`, `S` or `T` | The importer accepts the directive and reads the code without applying it to records. The meanings are under investigation in [#98](https://github.com/TS200010/StampCat/issues/98). |
+| `*HEADERS` | Yes | Column headings on the next non-comment row | Defines the columns used to interpret data rows. |
+
+Use the order shown in the example below. The importer also accepts `*SOURCEID` before `*CONTENTS`. Keep directive rows together. Outside a block or the heading row, the first non-comment row without a leading `*` ends directive processing, even if it is blank.
+
+### 9.3 Defaults and synonyms
+
+Each block needs at least one entry. Fill only A and B on each entry row. Both values are required. Blank rows within the block and empty trailing cells are allowed. The next directive ends the block.
+
+| Row | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| 1 | `*CONTENTS` | SHEET | | |
+| 2 | `*SOURCEID` | ID | | |
+| 3 | `*DEFAULTS` | | | |
+| 4 | COUNTRY | GB | | |
+| 5 | `*SYNONYMS` | | | |
+| 6 | Shade | COLOUR | | |
+| 7 | V | Violet | | |
+| 8 | `*HEADERS` | | | |
+| 9 | ID | VALUE | Shade | ISSUEDATE |
+| 10 | S-000001 | VI 3d | V | 1967-08-08 |
+
+This sets the default country to `GB`. The heading `Shade` becomes `COLOUR` and the cell `V` becomes `Violet`. Define heading aliases before `*HEADERS`. Matching is case-sensitive and applies across columns. The importer trims headings before lookup and uppercases the result. It looks up ordinary data values exactly as entered. Use the resolved heading in `*SOURCEID` and `*PANEID`.
+
+### 9.4 Comments
+
+Only a `#` at the very start of a row marks the whole row as a comment. Place it in the first character position of column A. Comment rows can appear anywhere, including within directive blocks and between `*HEADERS` and the headings. Error messages retain the original row numbers.
+
+There are no trailing comments. A value such as `Ref #42` is preserved in full, and later cells are still processed.
+
+A heading such as `#unused` in a later column skips only that column. The synonym `ShortName,#` also skips the column headed `ShortName`.
+
+### 9.5 Validation and data rows
+
+- Unknown directives, missing or empty required settings, a missing nominated source ID column, malformed blocks and unsupported field headings stop the import.
+- A dedicated ID column may have an arbitrary name. If a recognised field outside column A supplies the ID, the importer also emits that field. Empty headings are ignored as fields.
+- Blank data rows and rows beginning with `TODO` in column A are skipped. Empty cells emit no field. A missing, invalid or duplicate ID rejects the individual record.
+- An invalid date in a defaults block stops the import. An invalid date in a data row rejects that record.
+- The current CSV reader splits rows at CRLF and cells at commas. Quoting does not protect embedded commas.
+
+### 9.6 Outstanding XLSX decisions
+
+The placement of source and subsource rows, required column order, independent provenance ingestion and incremental updates remain open. Review this schema when the DSL or semantic mappings change.

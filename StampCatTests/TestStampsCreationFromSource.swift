@@ -640,6 +640,29 @@ final class TestCSVImport: XCTestCase {
         }
     }
 
+    func testOnlyFullLineCommentsAreSkipped() throws {
+        let csv = ["\u{FEFF}# introduction", "*CONTENTS,SHEET", "# between directives",
+                   "*POSTOFFICEID,C", "*SOURCEID,ID", "*DEFAULTS",
+                   "# default", "COUNTRY,GB", "*SYNONYMS", "# alias",
+                   "Shade,COLOUR", "V,Violet", "*HEADERS",
+                   "# explanation", "ID,NOTES,#unused,Shade", "# record",
+                   "S-000001,Ref #42,IgnoreMe,V", "# end"].joined(separator: "\r\n")
+        let expected = ["*CONTENTS,SHEET", "*SOURCEID,ID", "*DEFAULTS", "COUNTRY,GB",
+                        "*HEADERS", "ID,NOTES,COLOUR", "S-000001,Ref #42,Violet"].joined(separator: "\r\n")
+        let output = try SourceRecordsCollection.parseCSV(csv)
+        XCTAssertEqual(output, try SourceRecordsCollection.parseCSV(expected))
+        XCTAssertTrue(output.contains("Ref #42"))
+        XCTAssertTrue(output.contains("Violet"))
+    }
+
+    func testCommentsPreservePhysicalRowNumbers() throws {
+        let csv = ["# start", "*CONTENTS,SHEET", "*SOURCEID,ID", "*HEADERS",
+                   "# heading", "ID,COLOUR", "# record", ",Violet"].joined(separator: "\r\n")
+        var errors: [String] = []
+        _ = try SourceRecordsCollection.parseCSV(csv) { errors.append($0) }
+        XCTAssertEqual(errors, ["CSV row 8 - Rejected. Missing SOURCEID in column 1."])
+    }
+
     func testCSVHeaderSynonymsAndPane() throws {
         let csv = ["*CONTENTS,BOOKLET", "*SOURCEID,MBPCCAT", "*PANEID,MBPCPANECAT",
                    "*SYNONYMS", "Method,PRINTING-METHOD", "ShortName,# ", "*HEADERS",

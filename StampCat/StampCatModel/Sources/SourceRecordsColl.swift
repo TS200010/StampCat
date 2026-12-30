@@ -314,17 +314,18 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
         synonyms[ "TCTT" ] = "LEFT TORN RIGHT CUT TOP TORN BOTTOM TORN"
         
         
-        // Split into Rows
-        var rows = data.components( separatedBy: "\r\n" )
-        var currRow: Int = 0
-        
-        // Remove UTF-8 BOM if present
-        if rows[0].first == "\u{FEFF}" {
-            rows[0].removeFirst()
+        // Skip full-line comments without changing physical row numbers for diagnostics.
+        var rows = data.components(separatedBy: "\r\n")
+        if rows[0].first == "\u{FEFF}" { rows[0].removeFirst() }
+        var currRow = 0
+        func skipComments() {
+            while currRow < rows.count && rows[currRow].first == "#" { currRow += 1 }
         }
-        
+
         // Search for and process Preprocessor Directives (Starred)
-        while currRow < rows.count && rows[ currRow ].first == "*" {
+        while currRow < rows.count {
+            skipComments()
+            guard currRow < rows.count, rows[currRow].first == "*" else { break }
             let rowContents = rows[ currRow ].components( separatedBy: "," )
             
             switch rowContents[ 0 ] {
@@ -352,6 +353,7 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
                 if isDefaults { strWIP += "DEFAULTS\n" }
 
                 while currRow < rows.count && rows[currRow].first != "*" {
+                    if rows[currRow].first == "#" { currRow += 1; continue }
                     let cells = rows[currRow].components(separatedBy: ",").map {
                         $0.trimmingCharacters(in: .whitespaces)
                     }
@@ -391,6 +393,7 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
             case "*HEADERS":
                 // Skip Preprocessor command and get next row
                 currRow += 1
+                skipComments()
                 guard currRow < rows.count else { throw StampCatError.noHeadersDefined }
                 originalHeaders = rows[currRow].components(separatedBy: ",")
                 headers = originalHeaders.map { raw in
@@ -401,7 +404,7 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
                 continue
                 
             case "*POSTOFFICEID":
-                postOfficeID = rowContents[ 1 ]
+                postOfficeID = rowContents.dropFirst().first ?? ""
                 currRow += 1
                 continue
                 
@@ -463,11 +466,8 @@ final class SourceRecordsCollection: CompilerConstructable, EnumAccessibleRecord
                 continue
             }
             
-            // Skip Comments
-            if cols[ 0 ].first == "#" {
-                continue
-            }
-            
+            if cols[0].first == "#" { continue }
+
             // Skip TODO's
             if cols[ 0 ].hasPrefix("TODO") {
                 continue
