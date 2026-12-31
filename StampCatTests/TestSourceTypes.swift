@@ -18,13 +18,21 @@ final class TestSourceTypes: XCTestCase {
         source.recordKey = "S-000001"
         let originalID = source.id
         let unclassified = try encoder.encode(source)
-        XCTAssertNil(try decoder.decode(SourceRecord.self, from: unclassified).sourceClass)
+        XCTAssertEqual(source.sourceClass, .unset)
+        XCTAssertFalse(source.sourceClass.isSet())
+        var legacy = try XCTUnwrap(JSONSerialization.jsonObject(with: unclassified) as? [String: Any])
+        legacy.removeValue(forKey: "sourceClass")
+        let legacyData = try JSONSerialization.data(withJSONObject: legacy)
+        XCTAssertEqual(try decoder.decode(SourceRecord.self, from: legacyData).sourceClass, .unset)
         XCTAssertEqual(source.getFieldValueAsStringFromEnum(field: .sourceClass), gUnset)
         XCTAssertTrue(EnumAccessibleFieldID.sourceRecordFields.contains(.sourceClass))
         XCTAssertEqual(StampRecord().getFieldValueAsStringFromEnum(field: .sourceClass),
                        EnumAccessibleFieldID.fieldNotUsed)
 
-        for classification in SourceClass.allCases {
+        for classification in sourceClasses.allCases {
+            XCTAssertEqual(sourceClasses.createEnum(from: classification.rawValue.uppercased()), classification)
+            XCTAssertEqual(classification.isSet(), classification != .unset)
+            XCTAssertEqual(sourceClasses.reCreateFromCompactCode(val: classification.getOrdinalValue), classification)
             source.setFieldValueFromStringFromEnum(field: .sourceClass, to: classification.rawValue)
             XCTAssertEqual(source.sourceClass, classification)
             XCTAssertEqual(source.getFieldValueAsStringFromEnum(field: .sourceClass), classification.rawValue)
@@ -33,7 +41,7 @@ final class TestSourceTypes: XCTestCase {
             XCTAssertEqual(try decoder.decode(SourceRecord.self, from: stored), source)
         }
         source.setFieldValueFromStringFromEnum(field: .sourceClass, to: gUnset)
-        XCTAssertNil(source.sourceClass)
+        XCTAssertEqual(source.sourceClass, .unset)
     }
 
     func testSourceClassStaysWithBookletWhenSharingPane() {
@@ -44,7 +52,7 @@ final class TestSourceTypes: XCTestCase {
         second.recordKey = "S-000002"
         second.paneID = first.paneID
         second.copyUnsetFields(from: first)
-        XCTAssertNil(second.sourceClass)
+        XCTAssertEqual(second.sourceClass, .unset)
         second.sourceClass = .barcode
         second.copyUnsetFields(from: first)
         XCTAssertEqual(second.sourceClass, .barcode)

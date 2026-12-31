@@ -171,6 +171,7 @@
 		45DAD2D22A2B8EDC00F1B59C /* Sizes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92AD8CA72A06E10600BD0D55 /* Sizes.swift */; };
 		45DAD2D32A2B8EDC00F1B59C /* Denomination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92AD549929E7E84500ABB50C /* Denomination.swift */; };
 		45DAD2D42A2B8EDC00F1B59C /* Gums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E357629E54C4F002EF9EE /* Gums.swift */; };
+		5D344BBF715F46B8B4CE5032 /* SourceClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69EB18486AF741C7B9AD2759 /* SourceClasses.swift */; };
 		45DAD2D52A2B8EDC00F1B59C /* SourceTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E356A29E5496E002EF9EE /* SourceTypes.swift */; };
 		45DAD2D62A2B8EDC00F1B59C /* Countries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E357029E54A29002EF9EE /* Countries.swift */; };
 		45DAD2D72A2B8EDC00F1B59C /* SecurityCodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92AD8CAF2A09040700BD0D55 /* SecurityCodes.swift */; };
@@ -359,6 +360,7 @@
 		929E009B2B2DF64100060C14 /* HasDiscriminator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 928077EC2B2327A9003E0A1D /* HasDiscriminator.swift */; };
 		929E009C2B2DF69C00060C14 /* StampStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DA5D7B2B10FCC600BFE7A9 /* StampStore.swift */; };
 		929E009D2B2E023300060C14 /* TaxonomiesList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4597CAD02AE50F3F0076E8AB /* TaxonomiesList.swift */; };
+		0B9949944C6146BEBF41DF27 /* SourceClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69EB18486AF741C7B9AD2759 /* SourceClasses.swift */; };
 		929E356B29E5496E002EF9EE /* SourceTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E356A29E5496E002EF9EE /* SourceTypes.swift */; };
 		929E356F29E549B3002EF9EE /* Papers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E356E29E549B3002EF9EE /* Papers.swift */; };
 		929E357129E54A29002EF9EE /* Countries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E357029E54A29002EF9EE /* Countries.swift */; };
@@ -723,6 +725,7 @@
 		929E00882B2DD59200060C14 /* StampRecordsColl+CompactCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StampRecordsColl+CompactCode.swift"; sourceTree = "<group>"; };
 		929E008A2B2DD65B00060C14 /* StampRecordsColl+HasDiscriminatorPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StampRecordsColl+HasDiscriminatorPolicy.swift"; sourceTree = "<group>"; };
 		929E008C2B2DF0E600060C14 /* StampRecordsColl+HasSelectorPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StampRecordsColl+HasSelectorPolicy.swift"; sourceTree = "<group>"; };
+		69EB18486AF741C7B9AD2759 /* SourceClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceClasses.swift; sourceTree = "<group>"; };
 		929E356A29E5496E002EF9EE /* SourceTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceTypes.swift; sourceTree = "<group>"; };
 		929E356E29E549B3002EF9EE /* Papers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Papers.swift; sourceTree = "<group>"; };
 		929E357029E54A29002EF9EE /* Countries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Countries.swift; sourceTree = "<group>"; };
@@ -1311,6 +1314,7 @@
 				4565B9B92A2F3B34009F5EE0 /* ScreenedValues.swift */,
 				92AD8CA72A06E10600BD0D55 /* Sizes.swift */,
 				4565B9C52A2FAEAC009F5EE0 /* SourceLayout */,
+				69EB18486AF741C7B9AD2759 /* SourceClasses.swift */,
 				929E356A29E5496E002EF9EE /* SourceTypes.swift */,
 				45B021392A3484700009FC0F /* StampCatDate */,
 				922079272A44A42A00CD017E /* StampList */,
@@ -1807,6 +1811,7 @@
 				925971912A8C19BF00BE4808 /* Navigators.swift in Sources */,
 				920C7B412A614E200023C18F /* EnumAccessable.swift in Sources */,
 				457514D82A2BCCCE00CA0955 /* StampRecordsColl.swift in Sources */,
+				0B9949944C6146BEBF41DF27 /* SourceClasses.swift in Sources */,
 				929E356B29E5496E002EF9EE /* SourceTypes.swift in Sources */,
 				4565B9B52A2F2738009F5EE0 /* HeadTypes.swift in Sources */,
 				929C68462A26513600843E5F /* XYGridCell.swift in Sources */,
@@ -2077,6 +2082,7 @@
 				4565B9A62A2E3CB9009F5EE0 /* RegionalSymbolType.swift in Sources */,
 				92A5C61D2ABDA4680045964B /* WorkflowNavigator.swift in Sources */,
 				9228E4292A6590E10069C369 /* BaseDate.swift in Sources */,
+				5D344BBF715F46B8B4CE5032 /* SourceClasses.swift in Sources */,
 				45DAD2D52A2B8EDC00F1B59C /* SourceTypes.swift in Sources */,
 				929E009A2B2DF63A00060C14 /* DiscriminatorPolicyStore.swift in Sources */,
 				929C68552A26513D00843E5F /* FieldsSelectionData.swift in Sources */,

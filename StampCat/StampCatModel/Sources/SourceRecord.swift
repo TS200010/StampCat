@@ -80,7 +80,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
     
     var size = sizes()
     
-    var sourceClass: SourceClass?
+    var sourceClass = sourceClasses()
 
     var sourceFileName = String( gUnset )
     
@@ -449,12 +449,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
             size = sizes.createEnum(from: value)
             
         case .sourceClass:
-            let text = value.trimmingCharacters(in: .whitespacesAndNewlines)
-            if text.isEmpty || text == gUnset {
-                sourceClass = nil
-            } else if let classification = SourceClass(rawValue: text.uppercased()) {
-                sourceClass = classification
-            }
+            sourceClass = sourceClasses.createEnum( from: value.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() )
 
         case .sourceFileName:
             sourceFileName = value
@@ -571,7 +566,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
             
         case .securityCode:             return securityCode.description
             
-        case .sourceClass:              return sourceClass?.rawValue ?? gUnset
+        case .sourceClass:              return sourceClass.description
 
         case .sourceFileName:           return String( sourceFileName )
                 
@@ -642,3 +637,9 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
 
 }
 
+// Earlier source records omitted this key when the class was unknown.
+extension KeyedDecodingContainer {
+    func decode(_ type: sourceClasses.Type, forKey key: Key) throws -> sourceClasses {
+        try decodeIfPresent(type, forKey: key) ?? .unset
+    }
+}

@@ -69,7 +69,8 @@ extension perfTop                  { static let mask: UInt64 = 0b0000_0000_0000_
 extension perfBottom               { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_1100_0000 }
 
 // MARK: --- To Categorise
-// Note this is a feature of a Source not a Stamp.
+// Source-only fields.
+extension sourceClasses           { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0111_0000 }
 extension sourceTypes             { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_1111 }
 
 
