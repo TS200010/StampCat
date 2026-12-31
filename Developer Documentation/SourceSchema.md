@@ -1,17 +1,18 @@
 # StampCat source schema
 
-This is the logical input schema for physical-source research, derived from the compiled [DSL grammar](../Resources/StampsGrammer.txt), the [semantic analyser](../StampCat/StampSourceCompilerFIles/StampSourceCompilerSemantics.swift), the [source record](../StampCat/StampCatModel/Sources/SourceRecord.swift) and its [field types](../StampCat/StampCatModel/SourceAndStampFields/). It describes the field vocabulary and valid values at commit `e6e0257`. The older copies of the grammar are not authoritative.
+This is the logical input schema for physical-source research, derived from the compiled [DSL grammar](../Resources/StampsGrammer.txt), the [semantic analyser](../StampCat/StampSourceCompilerFIles/StampSourceCompilerSemantics.swift), the [source record](../StampCat/StampCatModel/Sources/SourceRecord.swift) and its [field types](../StampCat/StampCatModel/SourceAndStampFields/). The compiled grammar is authoritative for current DSL syntax.
 
-The column names below select one canonical spelling from the DSL, rather than creating a separate column for every alias. Enumerated values are the canonical DSL spellings verified against the corresponding semantic mappings. Alternate accepted spellings in the grammar are mapped to the same value; they are not additional varieties. The schema is a first definition for review, not yet an implemented XLSX importer or validator.
+The column names below select one canonical spelling from the DSL, rather than creating a separate column for every alias. Enumerated values are the canonical DSL spellings verified against the corresponding semantic mappings. Alternate accepted spellings in the grammar are mapped to the same value; they are not additional varieties. Sections 1, 8 and 9 describe the agreed workbook specification for [#99](https://github.com/TS200010/StampCat/issues/99). [Section 9.7](#97-current-csv-implementation) identifies differences in the current CSV implementation.
 
 ## 1. Physical-source identity and metadata
 
 A source row describes a physical production source. Use the following logical metadata alongside its DSL attributes.
 
-| Column | Type / values | Meaning and implementation |
+| Metadata | Type / values | Meaning and implementation |
 | --- | --- | --- |
 | SourceID | Non-empty text | Immutable physical-source identifier; emitted as the identifier following the source-type keyword. The Open Machin ID format is specified below. |
-| SourceType | Enumeration: `SHEET`, `BOOKLET`, `MULTIVALUEBOOKLET`, `PRESTIGEBOOKLET`, `COIL`, `MULTIVALUECOIL` | Selects the corresponding DSL entry. In current StampCat, the booklet kinds denote panes. |
+| SourceType (from `*CONTENTS`) | Enumeration: `SHEET`, `BOOKLET`, `MULTIVALUEBOOKLET`, `PRESTIGEBOOKLET`, `COIL`, `MULTIVALUECOIL` | Selects the corresponding DSL entry. A BOOKLET record describes one Machin pane together with its booklet details. |
+| SourceClass (from `*CONTENTS`) | Optional enumeration, see [section 9.2](#92-directive-syntax) | Classifies a source within its source type. The current CSV importer ignores column C. |
 | Provenance | Text | Open Machin evidence references. Initially `Ref-nn`; on later field additions or amendments, `<Ref-nn><Field>`. Not currently a DSL keyword or a stored SourceRecord field. |
 
 The Open Machin source ID convention uses `S-` followed by six decimal digits (starting at `S-000001`). The DSL lexer recognises this form as an identifier, preserving all six digits. Allocation and uniqueness validation remain the responsibility of the research/import workflow.
@@ -146,7 +147,7 @@ The compiler collects catalogue and reference strings; these fields are distinct
 
 ## 8. Research completeness versus compilation completeness
 
-CSV research imports require a nonempty ID in the column named by *SOURCEID, a VALUE, an ISSUEDATE and a COLOUR. Other research fields may be incomplete. When CURRENCY is absent, the importer uses the amount notation to parse VI values and leaves the currency field unset.
+Each research row must have its own identifier in the column named by `*SOURCEID`. After applying defaults, the record must have a `VALUE`, an `ISSUEDATE` and a `COLOUR`. Any or all of these three fields may come from `*DEFAULTS`. For `BOOKLET`, the row must also identify the pane using the column selected by `*PANEID`. Other research fields may be incomplete. When CURRENCY is absent, the importer uses the amount notation to parse VI values and leaves the currency field unset.
 
 The current DSL semantic checks require a number of attributes for a complete source (including value/colour, country, currency, printer, printing method, gum, size, perforation and a layout; phosphor information is conditional on the paper). A valid research workbook may not yet contain all of them.
 
@@ -156,11 +157,16 @@ Do not treat a partial research row as a fully validated compiled source. Requir
 
 ## 9. Preprocessor directives
 
-The [current importer](../StampCat/StampCatModel/Sources/SourceRecordsColl.swift) reads directives at the top of a CSV file before converting the data rows to DSL. The examples use spreadsheet cells so the layout is visible. XLSX support is still under discussion.
+The preprocessor lets researchers import existing spreadsheets with as little editing as possible. Different researchers may use different column headings, abbreviations and codes for the same information. Directives at the top of the spreadsheet tell StampCat how to translate that terminology into its domain-specific language (DSL) while leaving the original headings and data in place.
+
+- **Defaults** supply values shared by records. If every source is from Great Britain, set `COUNTRY` to `GB` once in `*DEFAULTS`. The spreadsheet can then omit the `COUNTRY` column entirely.
+- **Synonyms** translate headings and cell values into DSL terms. If a researcher uses a column called `Shade` and records violet as `V`, define both translations once in `*SYNONYMS`. StampCat reads `Shade` as `COLOUR` and `V` as `Violet` wherever those mappings apply.
+
+The examples below show spreadsheet cells. The [current importer](../StampCat/StampCatModel/Sources/SourceRecordsColl.swift) reads a CSV export and generates DSL. Direct XLSX import is planned.
 
 ### 9.1 Minimum layout
 
-Start in cell A1. Enter each directive exactly as shown, with the asterisk first and no leading spaces. Put its argument in column B on the same row. `*HEADERS` takes the **next non-comment row** as the column headings.
+In this example the first directive is in A1. Enter each directive exactly as shown, with the asterisk first and no leading spaces. Put the first argument in column B on the same row. On the `*CONTENTS` row, use column C for the source class when known. `*HEADERS` takes the **next row after skipping blanks and comments** as the column headings.
 
 | Row | A | B | C | D |
 | --- | --- | --- | --- | --- |
@@ -174,17 +180,54 @@ Here `SHEET` applies to every record. Omit the `SourceType` column. Keep the `ID
 
 ### 9.2 Directive syntax
 
-| Column A | Required | Column B or following rows | Effect |
+| Column A | Required | Arguments or following rows | Effect |
 | --- | --- | --- | --- |
-| `*CONTENTS` | Yes | Source type in B, e.g. `SHEET` | Starts each DSL record with this type. |
-| `*SOURCEID` | Yes | Column name in B, e.g. `ID` | Uses the first matching column as the source identifier. |
+| `*CONTENTS` | Yes | Source type in B and source class in C when known. | Applies to every record in the worksheet. |
+| `*SOURCEID` | Yes | Column name in B, e.g. `ID` | Selects the column containing each source identifier. |
 | `*DEFAULTS` | No | Following rows contain field in A and default value in B | Writes a DSL defaults block. |
-| `*SYNONYMS` | No | Following rows contain alias in A and replacement in B | Replaces matching headings and ordinary data values. |
-| `*PANEID` | No | Column name in B | Also emits the original non-empty cell as `PANEID` when processing that field. The original field is retained. |
+| `*SYNONYMS` | No | Following rows contain alias in A and replacement in B | Translates headings, data values and default values. |
+| `*PANEID` | Yes for `BOOKLET` | Column name in B, e.g. `MBPCPANECAT` | Selects the column containing the pane identifier. |
 | `*POSTOFFICEID` | No | Code in B, e.g. `C`, `S` or `T` | The importer accepts the directive and reads the code without applying it to records. The meanings are under investigation in [#98](https://github.com/TS200010/StampCat/issues/98). |
-| `*HEADERS` | Yes | Column headings on the next non-comment row | Defines the columns used to interpret data rows. |
+| `*HEADERS` | Yes | Column headings on the next nonblank, non-comment row | Defines the columns used to interpret data rows. |
 
-Use the order shown in the example below. The importer also accepts `*SOURCEID` before `*CONTENTS`. Keep directive rows together. Outside a block or the heading row, the first non-comment row without a leading `*` ends directive processing, even if it is blank.
+Each directive may appear only once. Put multiple defaults or synonyms in a single block of each kind. Either `*SOURCEID` or `*CONTENTS` may come first. Put `*HEADERS` last. Blank rows and full-line comments are ignored throughout the worksheet, including before the first directive and between `*HEADERS` and the headings.
+
+#### Source type and source class
+
+The **source type** determines how StampCat processes a record. The **source class** distinguishes kinds of source within that type. For example, a counter sheet and a miniature sheet are both sheets. Recording their class lets a researcher find miniature sheets without having to infer the class from each source name.
+
+Each row below is an alternative example of the single `*CONTENTS` directive in a worksheet.
+
+| A | B · Source type | C · Source class | Meaning |
+| --- | --- | --- | --- |
+| `*CONTENTS` | SHEET | COUNTER | Counter sheet |
+| `*CONTENTS` | SHEET | MINIATURE | Miniature sheet |
+| `*CONTENTS` | BOOKLET | WINDOW | Window booklet |
+| `*CONTENTS` | BOOKLET | STITCHED | Stitched booklet |
+| `*CONTENTS` | BOOKLET | BARCODE | Barcode booklet |
+
+The five classes above form the initial enumeration. Further classes can be added as research progresses. Leave C blank when the class is unknown. Preserve the supplied `NAME` as the individual source description. Any computed display name is a separate design decision.
+
+#### Selecting the booklet and pane identifiers
+
+A pane is a page of stamps in a booklet. For now, one `BOOKLET` row describes the booklet and its one Machin pane. The layout and stamp characteristics describe that pane.
+
+On the `*CONTENTS` row, B1 identifies the source as a `BOOKLET` and C1 gives its source class. In this example, `WINDOW` applies to every booklet in the worksheet.
+
+`*SOURCEID` and `*PANEID` select the columns containing the individual identifiers.
+
+| Row | A | B | C |
+| --- | --- | --- | --- |
+| 1 | `*CONTENTS` | BOOKLET | WINDOW |
+| 2 | `*SOURCEID` | MBPCCAT | |
+| 3 | `*PANEID` | MBPCPANECAT | |
+| 4 | `*HEADERS` | | |
+| 5 | MBPCCat | MBPCPaneCat | |
+| 6 | DB20(1) | DP119 | |
+
+This example illustrates an existing catalogue spreadsheet. Only the identifier columns are shown. Open Machin workbooks use the independent source IDs defined in section 1. In row 6, `DB20(1)` identifies the booklet and `DP119` identifies its pane. StampCat also retains `DP119` as the catalogue reference `MBPCPANECAT`. A dedicated pane column can instead have its own heading.
+
+For `*CONTENTS,BOOKLET`, a missing or empty `*PANEID` directive or a nominated column absent from the headings stops the import before any records are read. Even a column headed `PANEID` must be selected explicitly. Other source types may omit this directive. A blank pane ID in a booklet row rejects that row. Different booklets can share the same pane ID. Emit a single `PANEID` per booklet, including when the selected heading is itself `PANEID`.
 
 ### 9.3 Defaults and synonyms
 
@@ -203,7 +246,13 @@ Each block needs at least one entry. Fill only A and B on each entry row. Both v
 | 9 | ID | VALUE | Shade | ISSUEDATE |
 | 10 | S-000001 | VI 3d | V | 1967-08-08 |
 
-This sets the default country to `GB`. The heading `Shade` becomes `COLOUR` and the cell `V` becomes `Violet`. Define heading aliases before `*HEADERS`. Matching is case-sensitive and applies across columns. The importer trims headings before lookup and uppercases the result. It looks up ordinary data values exactly as entered. Use the resolved heading in `*SOURCEID` and `*PANEID`.
+For source `S-000001`, StampCat uses the default country `GB` and generates `COLOUR: Violet` from the single cell C10 under `Shade`.
+
+Define heading aliases before `*HEADERS`. A synonym replaces an exact, case-sensitive match for the whole heading or cell value. The same mapping applies across columns. The importer trims headings before lookup and uppercases the result. It looks up ordinary data values exactly as entered. Use the resolved heading in `*SOURCEID` and `*PANEID`.
+
+Apply synonyms to default values as well as data cells. For example, the mapping `V` to `Violet` also translates a default of `COLOUR` with value `V`. An explicit data value overrides the default. An empty cell or omitted column leaves the default in effect.
+
+Define each default field once. Repeating a default is an error even when the value is unchanged. A synonym may repeat the same translation, but assigning two different replacements to the same alias is an error.
 
 ### 9.4 Comments
 
@@ -215,12 +264,38 @@ A heading such as `#unused` in a later column skips only that column. The synony
 
 ### 9.5 Validation and data rows
 
-- Unknown directives, missing or empty required settings, a missing nominated source ID column, malformed blocks and unsupported field headings stop the import.
-- A dedicated ID column may have an arbitrary name. If a recognised field outside column A supplies the ID, the importer also emits that field. Empty headings are ignored as fields.
-- Blank data rows and rows beginning with `TODO` in column A are skipped. Empty cells emit no field. A missing, invalid or duplicate ID rejects the individual record.
-- An invalid date in a defaults block stops the import. An invalid date in a data row rejects that record.
-- The current CSV reader splits rows at CRLF and cells at commas. Quoting does not protect embedded commas.
+Validate the worksheet structure before processing any records. Columns may appear in any order. Resolve synonyms and DSL aliases before checking for duplicate fields. For example, if `Shade` translates to `COLOUR`, headings `Shade` and `COLOUR` would both supply the same field.
 
-### 9.6 Outstanding XLSX decisions
+A dedicated identifier column may have an arbitrary heading. Retain a recognised catalogue field when it also supplies a pane ID. Ignore columns with empty headings. Skip rows beginning with `TODO` in column A.
 
-The placement of source and subsource rows, required column order, independent provenance ingestion and incremental updates remain open. Review this schema when the DSL or semantic mappings change.
+| Scope | Examples | Action |
+| --- | --- | --- |
+| Worksheet | Unknown or repeated directive, missing required directive or argument, missing nominated column, unsupported or duplicate resolved heading | Stop before importing records. Identify the directive or column. |
+| Defaults and synonyms | Empty or malformed block, duplicate default, conflicting synonym, invalid default date | Stop the import. Identify the offending entry. |
+| Record | Missing, invalid or duplicate source ID, missing booklet pane ID, invalid date, missing minimum fields after defaults | Reject and log the affected record. Continue with subsequent rows. |
+
+Include the workbook, worksheet, original row number and column in diagnostics where applicable. Identify the source when its ID is available.
+
+### 9.6 Direct XLSX import
+
+[Direct XLSX import](https://github.com/TS200010/StampCat/issues/91) uses the directive layout illustrated by the 1967 sheet workbook. Legacy layouts are outside scope.
+
+- **Worksheet selection.** Read the worksheet containing the directives. Report an error if none qualifies. If several qualify, list their names and report the ambiguity.
+- **Cell values.** Preserve column positions, including gaps. Read the calculated value of a formula cell. For example, a formula in `NAME` supplies its resulting text.
+- **Dates.** Reuse the CSV date parser and validation rules in [section 3](#3-dates). Preserve partial dates. Read a four-digit year as a year. For Excel date cells, use the workbook’s date system to convert the stored value before validation.
+- **Provenance.** Preserve the original source-specific evidence text as specified in [#90](https://github.com/TS200010/StampCat/issues/90). Sharing a pane must not transfer evidence between sources.
+
+The placement of subsource rows and the rules for incremental updates remain open.
+
+### 9.7 Current CSV implementation
+
+The [CSV reader](../StampCat/StampCatModel/Sources/SourceRecordsColl.swift) at commit `2c443f2` supports full-line comments, source ID selection, heading and value synonyms, defaults and date validation. The following differences matter when testing the specification.
+
+| Area | Current behaviour |
+| --- | --- |
+| Input | Reads CSV exports, splits rows at CRLF and cells at commas. It cannot select worksheets or evaluate formulas. |
+| Source class | Ignores column C of `*CONTENTS`. |
+| Structure | Blank rows can end directive processing. Repeated directives and duplicate resolved headings are not consistently rejected. |
+| Identifiers | Column A receives special handling when it supplies the source ID. Booklets can omit the pane selector, nominated column or pane value. A custom pane heading can fail validation and a literal `PANEID` heading can produce duplicate output. |
+| Blocks | Default values bypass synonym translation. The reader does not check for duplicate defaults or conflicting synonym definitions. |
+| Provenance | The DSL and source record still lack a dedicated provenance field. |
