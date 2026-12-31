@@ -311,6 +311,7 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         case .screenedValue:            screenedValue = .unset
         case .securityCode:             securityCode = .unset
         case .size:                     size = .unset
+        case .sourceClass:              return // Not used by Stamps
         case .sourceFileName:           return // Not used by Stamps
         case .sourceName:               sourceName = gUnset
         case .sourceList:              return // Not used by Stamps
@@ -366,6 +367,7 @@ struct StampRecord: EnumAccessibleRecord, HasDiscriminator, /*HasSelector,*/ Equ
         case .securityCode:             return securityCode.description
         case .screenedValue:            return screenedValue.description
         case .size:                     return size.description
+        case .sourceClass:              return EnumAccessibleFieldID.fieldNotUsed
         case .sourceFileName:           return EnumAccessibleFieldID.fieldNotUsed
         case .sourceName:               return sourceName
         case .sourceLayout:             return EnumAccessibleFieldID.fieldNotUsed

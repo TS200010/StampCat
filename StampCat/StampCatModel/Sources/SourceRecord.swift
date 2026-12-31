@@ -80,17 +80,18 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
     
     var size = sizes()
     
+    var sourceClass: SourceClass?
+
     var sourceFileName = String( gUnset )
     
     var sourceName = String( gUnset )
     
-    // Position-specific stamp records; the layout starts unset.
-    
-    var subSources = SubSourceStore()
-    
     var sourceType = sourceTypes()
 
     var stampsCreated = StampsCreated()
+
+    // Position-specific stamp records; the layout starts unset.
+    var subSources = SubSourceStore()
     
     var valuePositionHorizontal = valuePositionsHorizontal()
     
@@ -245,6 +246,10 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
             case .size:
                 if !size.isSet() { size = from.size }
                 
+            case .sourceClass:
+                // A shared pane does not determine the class of the booklet containing it.
+                break
+
             case .sourceFileName:
                 if !sourceFileName.isSet() { sourceFileName = from.sourceFileName }
                 
@@ -332,9 +337,8 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
 
     // TODO: Can we put this in EnumAccessibleRecord?
     mutating func setFieldValueFromStringFromEnum( field: EnumAccessibleFieldID, to value: String ) -> Void {
-        // TODO: THis has not been tested and will need all the enums to be modified for it to work
-        // ... not sure we need this its a lot of work
-        assert(false)
+        // The other string setters are still untested.
+        assert(field == .sourceClass)
         switch field {
             
         case .recordKey:
@@ -444,6 +448,14 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
         case .size:
             size = sizes.createEnum(from: value)
             
+        case .sourceClass:
+            let text = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            if text.isEmpty || text == gUnset {
+                sourceClass = nil
+            } else if let classification = SourceClass(rawValue: text.uppercased()) {
+                sourceClass = classification
+            }
+
         case .sourceFileName:
             sourceFileName = value
             
@@ -559,6 +571,8 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
             
         case .securityCode:             return securityCode.description
             
+        case .sourceClass:              return sourceClass?.rawValue ?? gUnset
+
         case .sourceFileName:           return String( sourceFileName )
                 
         case .sourceName:               return String( sourceName )
@@ -598,6 +612,7 @@ struct SourceRecord: EnumAccessibleRecord, Equatable, Identifiable, Codable {
         var copy = self
         copy.recordKey = defaults.recordKey
         copy.name = defaults.name
+        copy.sourceClass = defaults.sourceClass
         copy.sourceName = defaults.sourceName
         copy.notes = defaults.notes
         copy.catalogueEntry = defaults.catalogueEntry

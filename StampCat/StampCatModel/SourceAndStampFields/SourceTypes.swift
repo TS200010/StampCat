@@ -56,3 +56,12 @@ extension sourceTypes {
         }
     }
 }
+
+/// Optional classification within a source type. The raw values match the workbook vocabulary.
+enum SourceClass: String, CaseIterable, Codable {
+    case barcode = "BARCODE"
+    case counter = "COUNTER"
+    case miniature = "MINIATURE"
+    case stitched = "STITCHED"
+    case window = "WINDOW"
+}

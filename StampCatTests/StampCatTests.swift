@@ -399,6 +399,7 @@ final class PhilatelicSignatureTests: XCTestCase {
             "sourceName": { $0.sourceName = "Example" },
             "notes": { $0.notes = "Example" },
             "catalogueEntry": { $0.catalogueEntry.add(element: "C1") },
+            "sourceClass": { $0.sourceClass = .counter },
             "sourceFileName": { $0.sourceFileName = "example.csv" },
             "equivalentSourceList": { $0.equivalentSourceList.add(element: "S2") },
             "referencesEntry": { $0.referencesEntry.add(element: "R1") },

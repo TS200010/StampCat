@@ -53,6 +53,7 @@ enum EnumAccessibleFieldID: String, CaseIterable, Identifiable, CustomStringConv
     case screenedValue              = "Screened Value"
     case securityCode               = "Security Code"
     case size                       = "Size"
+    case sourceClass                = "Source Class"
     case sourceFileName             = "Source Filename"
     case sourceName                 = "Source Name"
     case sourceType                 = "Source Type"
