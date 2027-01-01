@@ -373,6 +373,7 @@
 		929E358329E68640002EF9EE /* TestPapers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E358229E68640002EF9EE /* TestPapers.swift */; };
 		929E358529E68810002EF9EE /* TestCountries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E358429E68810002EF9EE /* TestCountries.swift */; };
 		929E358729E68BA2002EF9EE /* TestGums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E358629E68BA2002EF9EE /* TestGums.swift */; };
+		C63CDFD4688B4DCB8AFC10EC /* TestSourceClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2547F0E20104A26BE1023F0 /* TestSourceClasses.swift */; };
 		929E358929E68EE5002EF9EE /* TestSourceTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929E358829E68EE5002EF9EE /* TestSourceTypes.swift */; };
 		929ED5692B482EB9001EDFCB /* Constructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929ED5682B482EB9001EDFCB /* Constructor.swift */; };
 		929ED56A2B482EB9001EDFCB /* Constructor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929ED5682B482EB9001EDFCB /* Constructor.swift */; };
@@ -738,6 +739,7 @@
 		929E358229E68640002EF9EE /* TestPapers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestPapers.swift; sourceTree = "<group>"; };
 		929E358429E68810002EF9EE /* TestCountries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestCountries.swift; sourceTree = "<group>"; };
 		929E358629E68BA2002EF9EE /* TestGums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestGums.swift; sourceTree = "<group>"; };
+		F2547F0E20104A26BE1023F0 /* TestSourceClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSourceClasses.swift; sourceTree = "<group>"; };
 		929E358829E68EE5002EF9EE /* TestSourceTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSourceTypes.swift; sourceTree = "<group>"; };
 		929ED5682B482EB9001EDFCB /* Constructor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constructor.swift; sourceTree = "<group>"; };
 		929ED56B2B48A16B001EDFCB /* TokenStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenStack.swift; sourceTree = "<group>"; };
@@ -1177,6 +1179,7 @@
 				92AD8CAD2A08F30100BD0D55 /* TestSecurity.swift */,
 				92AD8CA92A06EB0D00BD0D55 /* TestSizes.swift */,
 				45B021312A310D6B0009FC0F /* TestSourceLayouts.swift */,
+				F2547F0E20104A26BE1023F0 /* TestSourceClasses.swift */,
 				929E358829E68EE5002EF9EE /* TestSourceTypes.swift */,
 				92A6ABDD29E92B2F0094E885 /* TestValues.swift */,
 				45BAD16C2A36314500230D0B /* TestVariants.swift */,
@@ -2016,6 +2019,7 @@
 				457514E52A2C8AB000CA0955 /* FieldPickerSample.swift in Sources */,
 				45B6A83D2AD776B900D07B25 /* Pattern.swift in Sources */,
 				457514D12A2B9FAD00CA0955 /* StampCatApp.swift in Sources */,
+				C63CDFD4688B4DCB8AFC10EC /* TestSourceClasses.swift in Sources */,
 				929E358929E68EE5002EF9EE /* TestSourceTypes.swift in Sources */,
 				929E009D2B2E023300060C14 /* TaxonomiesList.swift in Sources */,
 				92CA246E2B47034600F804FF /* Production.swift in Sources */,

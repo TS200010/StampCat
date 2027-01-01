@@ -249,7 +249,11 @@ final class TestCompactCoding: XCTestCase {
         check(valuePositionsHorizontal.self, valuePositionsHorizontal.mask)
         check(valuePositionsVertical.self, valuePositionsVertical.mask)
         check(valueShapes.self, valueShapes.mask)
-        check(sourceTypes.self, sourceTypes.mask)
+    }
+
+    func testSourceFieldsUseNoStampBits() {
+        XCTAssertEqual(sourceClasses.mask, 0)
+        XCTAssertEqual(sourceTypes.mask, 0)
     }
 
     func testMaskOverlap() {

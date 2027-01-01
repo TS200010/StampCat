@@ -68,12 +68,6 @@ extension perfRight                { static let mask: UInt64 = 0b0000_0000_0000_
 extension perfTop                  { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0011_0000 }
 extension perfBottom               { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_1100_0000 }
 
-// MARK: --- To Categorise
-// Source-only fields.
-extension sourceClasses           { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0111_0000 }
-extension sourceTypes             { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_1111 }
-
-
 // MARK: --- Errors
 //extension missingPh                { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000 }
 //extension displacedPh              { static let mask: UInt64 = 0b0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000_0000 }
@@ -90,4 +84,9 @@ extension sourceTypes             { static let mask: UInt64 = 0b0000_0000_0000_0
 // Glossy or Dull surface finish
 // Coating (Silicone, Silicone Omitted)
 
+
+// MARK: --- For CompactCodable conformance only
+// Source-only fields - its only stamps that are compact coded.
+extension sourceTypes             { static let mask: UInt64 = 0 }
+extension sourceClasses           { static let mask: UInt64 = 0 }
 

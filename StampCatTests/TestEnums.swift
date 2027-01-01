@@ -567,32 +567,6 @@ final class TestEnums: XCTestCase {
         // TODO: *****************
 
         
-        // MARK: Source Types
-        do {
-            testSimpleEnum( strIn: "UNSET",             expectedStr: "Unset",
-                                                                enumIn: sourceTypes.unset,                      expectedEnumCCVal: 0 )
-            testSimpleEnum( strIn: "BOOKLET",           expectedStr: "Booklet Pane",
-                                                                enumIn: sourceTypes.bookletPane,                expectedEnumCCVal: 1 )
-            testSimpleEnum( strIn: "MULTIVALUEBOOKLET", expectedStr: "MultiValue Booklet Pane",
-                                                                enumIn: sourceTypes.multiValueBookletPane,      expectedEnumCCVal: 2 )
-            testSimpleEnum( strIn: "MVBOOKLET",         expectedStr: "MultiValue Booklet Pane",
-                                                                enumIn: sourceTypes.multiValueBookletPane,      expectedEnumCCVal: 2 )
-            testSimpleEnum( strIn: "SHEET",             expectedStr: "Sheet",
-                                                                enumIn: sourceTypes.sheet,                      expectedEnumCCVal: 3 )
-            testSimpleEnum( strIn: "COIL",              expectedStr: "Coil",
-                                                                enumIn: sourceTypes.coil,                       expectedEnumCCVal: 4 )
-            testSimpleEnum( strIn: "MULTIVALUECOIL",    expectedStr: "MultiValue Coil",
-                                                                enumIn: sourceTypes.multiValueCoil,             expectedEnumCCVal: 5 )
-            testSimpleEnum( strIn: "MVCOIL",            expectedStr: "MultiValue Coil",
-                                                                enumIn: sourceTypes.multiValueCoil,             expectedEnumCCVal: 5 )
-            testSimpleEnum( strIn: "PRESTIGEBOOKLET",   expectedStr: "Prestige Booklet Pane",
-                                                                enumIn: sourceTypes.prestigeBookletPane,        expectedEnumCCVal: 6 )
-            // NOTE: val below is 8 because internal case "defaults" occupies value 7
-            let e = sourceTypes.reCreateFromCompactCode(val: 8)         // Out of range... e will be .unset
-            let e1: sourceTypes = sourceTypes()        // Init sets to .unset
-            XCTAssert(e==e1)
-        }
-        
         // MARK: Value Position Horizontal
         do {
             testSimpleEnum( strIn: "UNSET",     expectedStr: "Unset",  enumIn: valuePositionsHorizontal.unset,           expectedEnumCCVal: 0 )
@@ -698,6 +672,57 @@ final class TestEnums: XCTestCase {
         XCTAssertNotEqual(phInks.violetGreenYellow, .greenYellow)
         XCTAssertNotEqual(phInks.none, .notRelavent)
         XCTAssertNotEqual(phInks.none, .unset)
+    }
+
+    func testSourceClassMappings() {
+        let mappings: [(input: String, expected: sourceClasses, label: String)] = [
+            ("UNSET", .unset, "Unset"),
+            ("BARCODE", .barcode, "Barcode"),
+            ("COUNTER", .counter, "Counter"),
+            ("MINIATURE", .miniature, "Miniature"),
+            ("STITCHED", .stitched, "Stitched"),
+            ("WINDOW", .window, "Window")
+        ]
+
+        XCTAssertEqual(sourceClasses(), .unset)
+        XCTAssertEqual(sourceClasses.createEnum(from: ""), .unset)
+        XCTAssertEqual(sourceClasses.createEnum(from: "UNKNOWN"), .unset)
+        XCTAssertEqual(Set(mappings.map { $0.expected }), Set(sourceClasses.allCases))
+        for mapping in mappings {
+            let value = sourceClasses.createEnum(from: mapping.input)
+            XCTAssertEqual(value, mapping.expected, mapping.input)
+            XCTAssertEqual(value.rawValue, mapping.label)
+            XCTAssertEqual(value.description, mapping.label)
+            XCTAssertEqual(value.isSet(), mapping.expected != .unset)
+        }
+    }
+
+    func testSourceTypeMappings() {
+        let mappings: [(input: String, expected: sourceTypes, label: String)] = [
+            ("UNSET", .unset, "Unset"),
+            ("BOOKLET", .bookletPane, "Booklet Pane"),
+            ("COIL", .coil, "Coil"),
+            ("MULTIVALUEBOOKLET", .multiValueBookletPane, "MultiValue Booklet Pane"),
+            ("MULTIVALUECOIL", .multiValueCoil, "MultiValue Coil"),
+            ("MVBOOKLET", .multiValueBookletPane, "MultiValue Booklet Pane"),
+            ("MVCOIL", .multiValueCoil, "MultiValue Coil"),
+            ("PRESTIGEBOOKLET", .prestigeBookletPane, "Prestige Booklet Pane"),
+            ("SHEET", .sheet, "Sheet")
+        ]
+
+        XCTAssertEqual(sourceTypes(), .unset)
+        XCTAssertEqual(sourceTypes.createEnum(from: ""), .unset)
+        XCTAssertEqual(sourceTypes.createEnum(from: "UNKNOWN"), .unset)
+        // Defaults is an internal compiler record, not an input source type.
+        XCTAssertEqual(sourceTypes.createEnum(from: "DEFAULTS"), .unset)
+        XCTAssertEqual(Set(mappings.map { $0.expected }), Set(sourceTypes.allCases).subtracting([.defaults]))
+        for mapping in mappings {
+            let value = sourceTypes.createEnum(from: mapping.input)
+            XCTAssertEqual(value, mapping.expected, mapping.input)
+            XCTAssertEqual(value.rawValue, mapping.label)
+            XCTAssertEqual(value.description, mapping.label)
+            XCTAssertEqual(value.isSet(), mapping.expected != .unset)
+        }
     }
 
     func testDSLReconciliationAliases() throws {
